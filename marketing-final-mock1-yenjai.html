@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Marketing Final Mock 1: Yenjai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: #FFFFFF; background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six > div > span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: #FFFFFF; background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+.eq-route{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.eq-route figcaption{font-weight:600;color:var(--accent-ink);margin-bottom:14px}
+.eq-route-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:6px}
+.eq-route-steps>div{min-width:0;border-top:3px solid var(--accent);background:var(--bg);padding:12px 10px}
+.eq-step{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:5px}
+.eq-route-steps b{display:block;font-size:.9rem}.eq-route-steps p{font-size:.86rem;line-height:1.65;margin:8px 0;color:var(--muted)}
+.eq-route-steps a{display:block;font-size:.75rem;line-height:1.6}.eq-route-steps>i{align-self:center;font-style:normal;color:var(--accent)}
+.eq-route-result{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:10px;background:var(--tint);border-radius:7px;font-size:.86rem}
+@media(max-width:720px){.eq-route-steps{grid-template-columns:minmax(0,1fr);gap:5px}.eq-route-steps>i{text-align:center;transform:rotate(90deg)}.eq-route-steps>div{padding:10px 12px}}
+
+
+.doc a.case-text-link{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;font-weight:500}.doc a.case-text-link:hover{text-decoration-color:var(--accent-ink)}.doc a.case-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+
+.six > div > p{flex:1;min-width:0;margin:0}.steps > li{align-items:flex-start}.steps > li > .step-copy{flex:1;min-width:0;margin:0}
+
+.zhp { color: var(--accent-ink); background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .93rem; margin: .5rem 0 1rem; }
+.zi { display: block; color: var(--accent-ink); font-size: .86rem; margin-top: 3px; }
+body.nozh .zhp, body.nozh .zh, body.nozh .zi { display: none !important; }
+.zbtn { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.zbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+body.practice .pm { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+body.practice .pm.shown { filter: none; }
+.pat { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: .5rem 0; }
+.pat .lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.pat .en { font-family: var(--serif); font-size: 1.02rem; }
+.blank { color: var(--accent-ink); font-weight: 700; }
+.ex { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: .5rem 0 1rem; font-size: .95rem; }
+.ex b.lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .8rem 0 1.2rem; }
+.kc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.kc h4 { margin: 0 0 4px; font-size: 1rem; }
+.kc h4 small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.kc .q { font-size: .9rem; color: var(--muted); margin: 0 0 6px; }
+.kc .say { font-family: var(--serif); margin: 6px 0 0; font-size: .97rem; }
+.kc .chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.kc .chips span { font-size: .8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 1px 9px; }
+.line3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.line3 div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.line3 div b { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--accent-ink); }
+.line3 div span.k { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill li { margin: .6rem 0; }
+.drill .ans { display: block; margin-top: 4px; font-family: var(--serif); }
+@media (max-width: 700px) { .cards, .line3 { grid-template-columns: minmax(0, 1fr); } }
+
+
+.fwc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: .6rem 0 1.4rem; }
+.fwc .op { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 10px; }
+.fwc .op .lab, .fwc .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; display: block; margin-bottom: 2px; }
+.fwc .op .en { font-family: var(--serif); font-size: 1.02rem; }
+.fwc .sec { margin: 12px 0 4px; color: var(--muted); }
+.fwc ul { margin: 0; padding-left: 1.2em; }
+.fwc li { margin: .35rem 0; }
+.fwc li .en { font-family: var(--serif); }
+.fwc .about { margin: 0; }
+.fwc .trap { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.fwc .trap b { color: var(--dwl); }
+.src2 { font-size: .72rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+.skel { counter-reset: k; list-style: none; padding-left: 0 !important; }
+.skel li { counter-increment: k; position: relative; padding-left: 2.1em; margin: .6rem 0; }
+.skel li::before { content: counter(k); position: absolute; left: 0; top: .15em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem/1.5em var(--sans); text-align: center; }
+.tmpl { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: .6rem 0 1rem; }
+.tmpl h4 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.tmpl p { margin: .3rem 0; }
+.tmpl .en { font-family: var(--serif); }
+
+body.nozh .zi{display:none!important}.zi{font-family:var(--sans);font-weight:400}
+.tools{margin-bottom:4px}.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 20px 14px}
+.case h3{margin-top:.8rem}.qbox{background:var(--tint);border-radius:10px;padding:12px 16px}.qbox p{margin:.3rem 0}
+.stepl{font-weight:700;color:var(--accent-ink);margin:1.4rem 0 .4rem}
+details.ansd{background:var(--paper);border:1px solid var(--accent);border-radius:10px;margin:1rem 0;padding:0 16px}
+details.ansd summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0}
+details.ansd .en{font-family:var(--serif)}
+.src2,.skel li::before,.zbtn.on{color:var(--paper)!important}
+@media(max-width:560px){.doc th,.doc td{padding:8px 9px}}
+@media(max-width:900px){.rail{overflow:auto}}
+.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wb{margin:1rem 0}.wb textarea{width:100%;min-height:130px;font:400 1rem/1.7 var(--sans);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.wb div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.frame{margin-bottom:14px;background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:8px 16px}.frame p{margin:.5rem 0;font-family:var(--serif)}.frame .zi{font-family:var(--sans)}
+u{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}</style></head><body class="nozh"><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Final exams</a><span>/</span><b>Marketing · Final mock 1</b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents</button><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="zbtn" id="zBtn" type="button" aria-pressed="false">中文 OFF</button><button class="zbtn" id="pBtn" type="button" aria-pressed="false">Practice mode OFF</button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">Strategic Marketing · Final · Mock 1</p><h1>Marketing Final Mock 1: Yenjai</h1><p class="lead">A news case and five questions, 7 points each, with help for finding the concept and building the answer.<span class="zi" lang="zh-Hant">新聞案例加五題，每題 7 分，附找概念和組答案的步驟。</span></p><p class="note-small">Practice mode blurs the sentences. Say one yourself, then click to check.<span class="zi" lang="zh-Hant">練習模式會把句子弄模糊，自己先說，再點開核對。</span></p></div>
+<h2 id="case">The case</h2><p class="note-small">Practice case. Yenjai, its people and all numbers are invented.<span class="zi" lang="zh-Hant">練習案例，公司、人物、數字都是虛構的。</span></p><div class="case"><h3>Yenjai looks beyond the green tube</h3><p>Yenjai, a 45-year-old Thai maker of herbal inhalers, will spend 150 million baht next year to win younger customers. Sales at home have stayed at about 1.2 billion baht for three years.<span class="zi" lang="zh-Hant">45 年的泰國草本吸鼻劑品牌 Yenjai，明年花 1.5 億銖搶年輕客群。國內銷售三年停在約 12 億銖。</span></p><p>The inhaler sells for 25 baht in small shops, pharmacies and convenience stores all over Thailand. Nine in ten Thais can name the brand when they see its green tube with a white heron. Yet people aged 18 to 30 bring in only 9% of sales, while people over 45 bring in 64%. “Young people know us,” said marketing director Pim Suwan, “but they think of their grandmother’s handbag.” In a group interview, one student said, “I like the smell when I study late, but I hide it on the BTS.”<span class="zi" lang="zh-Hant">一支 25 銖，到處都有賣。九成泰國人看到白鷺綠管就認得，但 18 到 30 歲只佔 9% 銷售，45 歲以上佔 64%。年輕人覺得是阿嬤的東西。有學生說：「熬夜念書時喜歡這味道，但在 BTS 上會藏起來。」</span></p><p><b>New products</b></p><p>Three ideas are being discussed, all under the Yenjai name. The first is a lavender-scented inhaler. The second is a roll-on herbal oil for headaches and tired necks. Pharmacists say many office workers ask for something like it after a day at the computer. The third is a herbal soft drink, and 28 of 40 Yenjai employees who tasted it said they would buy it.<span class="zi" lang="zh-Hant">三個新品，都掛 Yenjai。一、薰衣草香吸鼻劑。二、舒緩頭痛和脖子痠的滾珠草本油，藥師說很多上班族來問。三、草本汽水，40 位員工試喝，28 位說會買。</span></p><p>The company has tried new scents before. In 2023 it launched an orange inhaler. Orange sold 20 million baht in its first year, but sales of the original fell by 17 million baht.<span class="zi" lang="zh-Hant">2023 年推過橘子味，第一年賣 2000 萬，但原味少賣 1700 萬。</span></p><p>The sales director also wants to launch Yenjai Gold, the same inhaler in a metal case, at 250 baht in department stores. “The margin is excellent,” he said, “and a higher price will give us a better image.”<span class="zi" lang="zh-Hant">業務主管還想推 Yenjai Gold：同樣內容換金屬殼，百貨賣 250 銖，說毛利好、價格高形象就好。</span></p><p><b>A price battle</b></p><p>Last year a large supermarket chain began selling its own inhaler for 19 baht and placed it at eye level, with Yenjai on the shelf below. Yenjai has answered with a one-week buy-one-get-one-free offer almost every month, and it pays for the free unit. In a normal week it sells 1 million inhalers. In a promotion week it moves 1.6 million, including the free ones. The following week it sells 700,000, and then sales return to normal. Yenjai sells each inhaler to shops for 15 baht and makes it for 9 baht.<span class="zi" lang="zh-Hant">大型超市推 19 銖自有品牌，擺在視線高度，Yenjai 在下層。Yenjai 幾乎每月一週買一送一，贈品自己吸收。平常週賣 100 萬支；促銷週出 160 萬支（含贈品）；下一週掉到 70 萬，再回到平常。賣店家 15 銖，成本 9 銖。</span></p><p><b>Trouble in Vietnam</b></p><p>In Vietnam, one exclusive distributor sells Yenjai in 40 pharmacies in two cities for the equivalent of 50 baht. It also imports the product, trains pharmacists and pays for local posters. Traders now buy Yenjai in Thailand and sell it online in Vietnam for 38 baht. In a small survey, seven in ten online buyers said no shop near them sells it. The distributor says its sales are down by a quarter and has threatened to stop promoting the brand.<span class="zi" lang="zh-Hant">越南由一家獨家經銷商在兩個城市 40 家藥局賣約 50 銖，負責進口、訓練藥師、出海報錢。有人從泰國買去網路賣 38 銖。小調查：七成網購者說附近沒店賣。經銷商業績少四分之一，揚言不再推廣。</span></p><p><b>A star and a rumor</b></p><p>To reach people aged 18 to 30, Yenjai plans a 60-million-baht evening television campaign with pop star Mint, who already appears in ads for six other brands. Its own data show that this age group spends most evenings on short-video apps.<span class="zi" lang="zh-Hant">打算花 6000 萬在晚間電視找已代言六個品牌的歌手 Mint。但公司資料顯示這群人晚上多在滑短影音。</span></p><p>Meanwhile, a lifestyle vlogger’s video, now at three million views, claims that Yenjai contains a banned chemical. The vlogger shows no test. Two store managers have asked whether they should take the product off the shelf. The company says the claim is untrue, based on its own tests, but it has not answered in public.<span class="zi" lang="zh-Hant">一位網紅影片（三百萬觀看）說 Yenjai 含禁用化學物，但沒有檢驗證據。兩位店長問要不要下架。公司自己檢驗說不實，還沒公開回應。</span></p></div><h2 id="paper">The paper</h2><p>Five questions, 7 points each. First try with the case only. If you are stuck, open the boxes in order: 2 finds the concept, 3 fills it in, 4 gives you sentences with blanks. Open 5 last.<span class="zi" lang="zh-Hant">5 題各 7 分。先只看題幹寫。卡住就照順序打開：2 找概念、3 套題幹、4 填空寫，最後才看 5。</span></p><ol><li>Yenjai can launch only one of the three new products next year. Which one do you recommend? Say what type of extension each product is, and give at least two reasons.<span class="zi" lang="zh-Hant">三個新品只能推一個，推哪個？說明各是哪種延伸，至少兩個理由。</span></li><li>Should the company launch Yenjai Gold? Why or why not? Give at least two reasons, and suggest one better way to win younger customers.<span class="zi" lang="zh-Hant">該不該推 Yenjai Gold？至少兩個理由，並建議一個更好的年輕化做法。</span></li><li>Should Yenjai keep using buy-one-get-one-free to fight the store brand? Give at least two reasons, and suggest two other actions.<span class="zi" lang="zh-Hant">要不要繼續用買一送一對抗自有品牌？至少兩個理由，另給兩個做法。</span></li><li>Is the reselling in Vietnam good or bad for Yenjai? How should the company change its distribution there? Give at least two reasons.<span class="zi" lang="zh-Hant">越南的轉賣對 Yenjai 是好是壞？當地通路怎麼改？至少兩個理由。</span></li><li>(a) Should Yenjai hire Mint for the TV campaign? (b) What campaign would you recommend for people aged 18 to 30, and how would you measure it? (c) How should Yenjai respond to the video?<span class="zi" lang="zh-Hant">(a) 該找 Mint 拍電視廣告嗎？(b) 對 18 到 30 歲你建議什麼活動、怎麼衡量？(c) 怎麼回應那支影片？</span></li></ol><h2 id="find">Stuck on the concept? Ask these three things</h2><ol class="skel"><li><b>What is the company about to change?</b> The product or brand, the price, where it sells, or what it says. This gives you the P.<span class="zi" lang="zh-Hant">公司要改什麼？產品品牌、價格、通路、還是溝通。先定是哪個 P。</span></li><li><b>What is going wrong in the case?</b> Look for a number that fell, a complaint, or two facts that clash.<span class="zi" lang="zh-Hant">題幹哪裡出問題？找下滑的數字、抱怨、互相矛盾的事實。</span></li><li><b>Which concept explains why it goes wrong?</b> If it only gives the problem a name, keep looking for the one that gives you a reason.<span class="zi" lang="zh-Hant">哪個概念能解釋「為什麼」？只能取名、說不出理由的，就換一個。</span></li></ol><h2 id="q1">Q1 · Choose one new product<span class="zi" lang="zh-Hant">選一個新品</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>Yenjai can launch only one of the three new products next year. Which one do you recommend? Say what type of extension each product is, and give at least two reasons.<span class="zi" lang="zh-Hant">三個新品只能推一個，推哪個？說明各是哪種延伸，至少兩個理由。</span></p></div><p class="stepl"><b>1. What to hand in</b><span class="zi" lang="zh-Hant">這題要交什麼</span></p><ul><li>One product<span class="zi" lang="zh-Hant">選一個</span></li><li>The type of all three<span class="zi" lang="zh-Hant">三個各是什麼延伸</span></li><li>At least two reasons<span class="zi" lang="zh-Hant">至少兩個理由</span></li></ul><div class="wb" data-q="1" data-text="Yenjai can launch only one of the three new products next year. Which one do you recommend? Say what type of extension each product is, and give at least two reasons."><textarea aria-label="Your answer to question 1" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>2. How to find the concept 怎麼看出要用哪個概念</summary><p><b>Words that give it away:</b> “new products”, “<u>type of extension</u>”.<span class="zi" lang="zh-Hant">題目直接寫 type of extension。</span></p><p>The company is changing the <b>product</b>. The case tells you what went wrong before: orange sold 20 million, but the original lost 17 million. You need a concept that explains this. A line extension often takes sales from the same brand.<span class="zi" lang="zh-Hant">改的是產品。題幹給了前車之鑑：橘子賣 2000 萬，原味少 1700 萬。能解釋這件事的是產品線延伸會自我蠶食。</span></p><div class="tbl"><table><thead><tr><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>The question it answers<span class="zi" lang="zh-Hant">它回答什麼</span></th><th>Use it here?<span class="zi" lang="zh-Hant">這題用嗎</span></th></tr></thead><tbody><tr><td><b>Line vs brand extension</b></td><td>Does the new product fit the name, and will it add sales?<span class="zi" lang="zh-Hant">合不合品牌、會不會多賣</span></td><td><b>Yes, main concept</b><span class="zi" lang="zh-Hant">主概念</span></td></tr><tr><td>New product benefit<span class="zi" lang="zh-Hant">新品有沒有好處</span></td><td>Do customers need it?<span class="zi" lang="zh-Hant">顧客需要嗎</span></td><td>One sentence of support<span class="zi" lang="zh-Hant">輔助一句</span></td></tr><tr><td>Growth grid (Ansoff)</td><td>How risky is this direction?<span class="zi" lang="zh-Hant">這方向多冒險</span></td><td>No. It does not test brand fit.<span class="zi" lang="zh-Hant">不用，看不出合不合品牌</span></td></tr></tbody></table></div><p>Playbook: <a href="marketing-final-playbook.html#f-ext">Line vs brand extension</a> · <a href="marketing-final-playbook.html#f-npd">New product benefit</a></p></details><details class="ansd"><summary>3. Use it on the case 套進題幹</summary><div class="tbl"><table><thead><tr><th>Product<span class="zi" lang="zh-Hant">產品</span></th><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>Fits the brand’s benefit?<span class="zi" lang="zh-Hant">好處合嗎</span></th><th>Evidence in the case<span class="zi" lang="zh-Hant">題幹證據</span></th></tr></thead><tbody><tr><td>Lavender inhaler<span class="zi" lang="zh-Hant">薰衣草</span></td><td>Line extension<span class="zi" lang="zh-Hant">產品線延伸</span></td><td>Yes, the same<span class="zi" lang="zh-Hant">一樣</span></td><td>Orange: +20 million, original -17 million. Only 3 million was new.<span class="zi" lang="zh-Hant">橘子只多賺 300 萬</span></td></tr><tr><td><b>Roll-on oil</b><span class="zi" lang="zh-Hant">滾珠油</span></td><td>Brand extension<span class="zi" lang="zh-Hant">品牌延伸</span></td><td>Yes, herbal relief<span class="zi" lang="zh-Hant">合，草本舒緩</span></td><td>Office workers already ask pharmacists for it<span class="zi" lang="zh-Hant">上班族已在問藥師</span></td></tr><tr><td>Soft drink<span class="zi" lang="zh-Hant">汽水</span></td><td>Brand extension<span class="zi" lang="zh-Hant">品牌延伸</span></td><td>No<span class="zi" lang="zh-Hant">不合</span></td><td>28 of 40 said yes, but they are employees<span class="zi" lang="zh-Hant">28/40，但都是員工</span></td></tr></tbody></table></div><p>Do the sum: 20 - 17 = 3 million baht of new sales.<span class="zi" lang="zh-Hant">算一下：20 − 17 = 3，真正多賣的只有 300 萬。</span></p></details><details class="ansd"><summary>4. Fill in the blanks first 先填空寫一次</summary><div class="frame"><p>I recommend that Yenjai launch ___.<span class="zi" lang="zh-Hant">選一個</span></p><p>A line extension is ___. A brand extension is ___. The ___ is a line extension, while ___ and ___ are brand extensions.<span class="zi" lang="zh-Hant">定義＋分類</span></p><p>First, ___ fits the brand because both ___. The case shows that ___.<span class="zi" lang="zh-Hant">理由一：好處一樣</span></p><p>Second, it can bring new sales. When Yenjai launched ___, sales of ___ fell by ___, so only ___ was new.<span class="zi" lang="zh-Hant">理由二：不蠶食，用數字</span></p><p>I would not choose ___ because ___.<span class="zi" lang="zh-Hant">為什麼不選另外的</span></p><p>The risk is ___. I would test it in ___ and measure ___.<span class="zi" lang="zh-Hant">風險和衡量</span></p></div></details><details class="ansd"><summary>5. Exam answer 考場答案（308 words）</summary><p class="note-small">The labels show what each paragraph does. Do not copy them in the exam.<span class="zi" lang="zh-Hant">標籤說明每段的作用，考試不用寫。</span></p><p><span class="lab2">Decision</span><span class="en pm">I recommend that Yenjai launch the roll-on herbal oil.</span><span class="zi" lang="zh-Hant">決定</span></p><p><span class="lab2">Concept</span><span class="en pm">A line extension is a new version of a product in the same category. A brand extension uses the same brand name in a new category. The lavender inhaler is a line extension, because it is still an inhaler. The roll-on oil and the soft drink are brand extensions, because Yenjai does not sell oils or drinks today.</span><span class="zi" lang="zh-Hant">定義加分類</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, the oil fits what people already believe about Yenjai. A brand extension works best when the new product offers the same benefit as the original. People use the inhaler to feel better quickly with herbs, and the oil does the same thing for headaches and tired necks. There is also a real need. The case shows that many office workers ask pharmacists for a product like this, so Yenjai does not have to create the demand.</span><span class="zi" lang="zh-Hant">好處相同，而且真的有需求</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, the oil is more likely to bring new sales. Most line extensions cannibalize the original product, which means that they take its customers. Yenjai has already seen this. The orange inhaler sold 20 million baht, but the original lost 17 million baht, so only 3 million baht was really new. Lavender would probably have the same result. The oil solves a different problem, so one customer can buy both products.</span><span class="zi" lang="zh-Hant">不會蠶食，用橘子的數字證明</span></p><p><span class="lab2">Why not</span><span class="en pm">I would not choose the soft drink. People connect Yenjai with a medicine smell, so they may not want to drink it, and a failure could dilute the brand. The taste test is also weak evidence, because employees may say yes to be polite.</span><span class="zi" lang="zh-Hant">汽水不合；員工試喝不可信</span></p><p><span class="lab2">Risk</span><span class="en pm">The main risk is that people try the oil once and stop. I would first sell it in pharmacies and convenience stores near Bangkok offices for three months. I would measure repeat purchase and total Yenjai sales, to make sure that the oil adds sales to the whole brand.</span><span class="zi" lang="zh-Hant">先小規模，看回購和全品牌銷量</span></p></details><p class="stepl"><b>6. Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Choosing lavender because it is cheap and easy, without using the orange numbers.<span class="zi" lang="zh-Hant">選薰衣草卻沒用橘子的數字</span></li><li>Believing the employee taste test.<span class="zi" lang="zh-Hant">相信員工試喝</span></li><li>Labeling only the product you chose.<span class="zi" lang="zh-Hant">只標了自己選的那個</span></li></ul><h2 id="q2">Q2 · Yenjai Gold<span class="zi" lang="zh-Hant">要不要出 Gold</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>Should the company launch Yenjai Gold? Why or why not? Give at least two reasons, and suggest one better way to win younger customers.<span class="zi" lang="zh-Hant">該不該推 Yenjai Gold？至少兩個理由，並建議一個更好的年輕化做法。</span></p></div><p class="stepl"><b>1. What to hand in</b><span class="zi" lang="zh-Hant">這題要交什麼</span></p><ul><li>Yes or no<span class="zi" lang="zh-Hant">要或不要</span></li><li>At least two reasons<span class="zi" lang="zh-Hant">兩個理由</span></li><li>One better way to win younger customers<span class="zi" lang="zh-Hant">一個更好的做法</span></li></ul><div class="wb" data-q="2" data-text="Should the company launch Yenjai Gold? Why or why not? Give at least two reasons, and suggest one better way to win younger customers."><textarea aria-label="Your answer to question 2" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>2. How to find the concept 怎麼看出要用哪個概念</summary><p><b>Words that give it away:</b> “Gold”, “<u>same inhaler</u> in a metal case”, “250 baht”.<span class="zi" lang="zh-Hant">Gold、內容一樣、250 銖。</span></p><p>The company is adding a more expensive version, so this is <b>stretching up</b>. Then ask why it goes wrong: it costs ten times more with nothing new inside. Reference price explains that. The last part (younger customers) is about the brand’s image, so it needs <b>repositioning</b>.<span class="zi" lang="zh-Hant">出貴的版本＝往上延伸。哪裡不對？貴十倍但內容一樣，用參考價解釋。最後一問講形象，用重新定位。</span></p><div class="tbl"><table><thead><tr><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>The question it answers<span class="zi" lang="zh-Hant">它回答什麼</span></th><th>Use it here?<span class="zi" lang="zh-Hant">這題用嗎</span></th></tr></thead><tbody><tr><td><b>Stretching up</b><span class="zi" lang="zh-Hant">往上延伸</span></td><td>Can this name sell at a higher level?<span class="zi" lang="zh-Hant">這名字能賣貴嗎</span></td><td><b>Yes, main concept</b><span class="zi" lang="zh-Hant">主概念</span></td></tr><tr><td><b>Reference price</b><span class="zi" lang="zh-Hant">參考價</span></td><td>Will customers accept this price?<span class="zi" lang="zh-Hant">顧客接受嗎</span></td><td>Yes, reason 1<span class="zi" lang="zh-Hant">理由一</span></td></tr><tr><td><b>Repositioning</b><span class="zi" lang="zh-Hant">重新定位</span></td><td>How can the image change?<span class="zi" lang="zh-Hant">形象怎麼變</span></td><td>Yes, for the better idea<span class="zi" lang="zh-Hant">用在更好的做法</span></td></tr><tr><td>Skimming<span class="zi" lang="zh-Hant">吸脂</span></td><td>Should an innovation start at a high price?<span class="zi" lang="zh-Hant">創新品要不要高價上市</span></td><td>No. Gold is not an innovation.<span class="zi" lang="zh-Hant">不用，Gold 不是創新</span></td></tr></tbody></table></div><p>Playbook: <a href="marketing-final-playbook.html#f-stretch">Stretching up</a> · <a href="marketing-final-playbook.html#f-limits">Reference price</a> · <a href="marketing-final-playbook.html#f-repos">Repositioning</a> · <a href="marketing-final-playbook.html#f-dba">Brand assets</a></p></details><details class="ansd"><summary>3. Use it on the case 套進題幹</summary><div class="tbl"><table><thead><tr><th>What the sales director says<span class="zi" lang="zh-Hant">主管說</span></th><th>What the case shows<span class="zi" lang="zh-Hant">題幹</span></th><th>What it means<span class="zi" lang="zh-Hant">代表</span></th></tr></thead><tbody><tr><td>The margin is excellent.<span class="zi" lang="zh-Hant">毛利好</span></td><td>25 baht and 250 baht, same inhaler<span class="zi" lang="zh-Hant">內容一樣</span></td><td>A margin means nothing if nobody buys<span class="zi" lang="zh-Hant">沒人買就沒毛利</span></td></tr><tr><td>A higher price gives a better image.<span class="zi" lang="zh-Hant">貴就有形象</span></td><td>Young people say “grandmother”<span class="zi" lang="zh-Hant">年輕人覺得老</span></td><td>The problem is age. It is not a cheap image.<span class="zi" lang="zh-Hant">問題是老，不是廉價</span></td></tr><tr><td>Sell in department stores<span class="zi" lang="zh-Hant">放百貨</span></td><td>People buy it in small shops<span class="zi" lang="zh-Hant">大家在小店買</span></td><td>Harder to find, for a cheap everyday need<span class="zi" lang="zh-Hant">日常小東西變難買</span></td></tr></tbody></table></div><p>For the better idea, start from the student’s words: she likes it when she studies late but hides it on the BTS. The use is there. The image is the problem.<span class="zi" lang="zh-Hant">點子從學生那句話來：她會用，只是怕丟臉。要改的是形象。</span></p></details><details class="ansd"><summary>4. Fill in the blanks first 先填空寫一次</summary><div class="frame"><p>No. I recommend that Yenjai ___.<span class="zi" lang="zh-Hant">決定</span></p><p>Launching Gold is stretching up, which means ___. This is difficult for ___ because ___.<span class="zi" lang="zh-Hant">概念</span></p><p>First, the price ___. Customers have a reference price of about ___, but Gold costs ___ and the product inside is ___.<span class="zi" lang="zh-Hant">理由一</span></p><p>Second, it does not solve ___. The case shows that young people think ___, but nobody says ___.<span class="zi" lang="zh-Hant">理由二</span></p><p>A better way is to reposition ___ as ___. The company should keep ___ because ___.<span class="zi" lang="zh-Hant">更好的做法</span></p><p>The risk is ___, so I would measure ___.<span class="zi" lang="zh-Hant">風險</span></p></div></details><details class="ansd"><summary>5. Exam answer 考場答案（305 words）</summary><p class="note-small">The labels show what each paragraph does. Do not copy them in the exam.<span class="zi" lang="zh-Hant">標籤說明每段的作用，考試不用寫。</span></p><p><span class="lab2">Decision</span><span class="en pm">No. I recommend that the company does not launch Yenjai Gold.</span><span class="zi" lang="zh-Hant">決定</span></p><p><span class="lab2">Concept</span><span class="en pm">Launching Gold is called stretching up, because it adds a product above the current price range under the same name. This is difficult for a mass brand, because customers do not see the name as premium. Toyota, for example, created the separate name Lexus when it moved up.</span><span class="zi" lang="zh-Hant">往上延伸很難，Toyota 用 Lexus</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, customers will not accept the price. People have a reference price, which is the normal price for a product in their mind. For a Yenjai inhaler, it is about 25 baht. Gold costs 250 baht, ten times more, but the inhaler inside is exactly the same. The sales director says the margin is excellent, but a high margin does not help if few people buy.</span><span class="zi" lang="zh-Hant">參考價 25，貴十倍內容一樣</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, Gold does not solve the real problem. Yenjai wants younger customers, and they bring in only 9% of sales. The case shows that they think of their grandmother’s handbag. They do not say that the product is too cheap. A metal case makes the product more expensive, but it does not make it feel younger.</span><span class="zi" lang="zh-Hant">問題是老氣，不是便宜</span></p><p><span class="lab2">Better idea</span><span class="en pm">A better way is to reposition the 25-baht inhaler. Repositioning means changing the image in customers’ minds without changing the name. The case shows that a student already likes the smell when she studies late, so Yenjai can become “the quick reset for long days”. It can show students and office workers using it openly at a desk or on the BTS. It should keep the green tube and the white heron. They are distinctive brand assets, because nine in ten Thais know the brand by them.</span><span class="zi" lang="zh-Hant">重新定位成「長日子的快速充電」，保留綠管白鷺</span></p><p><span class="lab2">Risk</span><span class="en pm">The risk is that customers over 45, who bring in 64% of sales, feel the brand is no longer for them. I would keep the same product and price, and track repeat purchase in both age groups.</span><span class="zi" lang="zh-Hant">風險是老客人流失，兩群都追蹤</span></p></details><p class="stepl"><b>6. Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Agreeing that a high price creates a good image, with no new benefit.<span class="zi" lang="zh-Hant">以為貴就有形象</span></li><li>Changing the green tube to look modern.<span class="zi" lang="zh-Hant">為了現代感換掉綠管</span></li><li>Forgetting the last part: one better way.<span class="zi" lang="zh-Hant">漏了「更好的做法」</span></li></ul><h2 id="q3">Q3 · Buy one, get one free<span class="zi" lang="zh-Hant">買一送一</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>Should Yenjai keep using buy-one-get-one-free to fight the store brand? Give at least two reasons, and suggest two other actions.<span class="zi" lang="zh-Hant">要不要繼續用買一送一對抗自有品牌？至少兩個理由，另給兩個做法。</span></p></div><p class="stepl"><b>1. What to hand in</b><span class="zi" lang="zh-Hant">這題要交什麼</span></p><ul><li>Continue or stop<span class="zi" lang="zh-Hant">繼續或停</span></li><li>At least two reasons<span class="zi" lang="zh-Hant">兩個理由</span></li><li>Two other actions<span class="zi" lang="zh-Hant">兩個做法</span></li></ul><div class="wb" data-q="3" data-text="Should Yenjai keep using buy-one-get-one-free to fight the store brand? Give at least two reasons, and suggest two other actions."><textarea aria-label="Your answer to question 3" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>2. How to find the concept 怎麼看出要用哪個概念</summary><p><b>Words that give it away:</b> “<u>buy-one-get-one-free</u>”, “fight the store brand”.<span class="zi" lang="zh-Hant">買一送一、對抗自有品牌。</span></p><p>The company is changing the <b>price</b> for a short time, so this is <b>sales promotion</b>. The case gives weekly sales and costs. Whenever a case gives numbers like these, use them in your answer.<span class="zi" lang="zh-Hant">短期改價格＝促銷。題幹給了每週銷量和成本，就是要你算。</span></p><div class="tbl"><table><thead><tr><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>The question it answers<span class="zi" lang="zh-Hant">它回答什麼</span></th><th>Use it here?<span class="zi" lang="zh-Hant">這題用嗎</span></th></tr></thead><tbody><tr><td><b>Sales promotion</b><span class="zi" lang="zh-Hant">促銷</span></td><td>What happens to profit and habits after a deal?<span class="zi" lang="zh-Hant">利潤和習慣會怎樣</span></td><td><b>Yes, main concept</b><span class="zi" lang="zh-Hant">主概念</span></td></tr><tr><td>Private label<span class="zi" lang="zh-Hant">自有品牌</span></td><td>Why is the retailer a strong rival?<span class="zi" lang="zh-Hant">零售商為什麼強</span></td><td>Yes, to choose the actions<span class="zi" lang="zh-Hant">用來想做法</span></td></tr><tr><td>Penetration pricing<span class="zi" lang="zh-Hant">滲透定價</span></td><td>Should a new product start cheap?<span class="zi" lang="zh-Hant">新品要不要低價</span></td><td>No. Yenjai is 45 years old.<span class="zi" lang="zh-Hant">不用，已是老品牌</span></td></tr></tbody></table></div><p>Playbook: <a href="marketing-final-playbook.html#f-cut">Price cuts and sales promotions</a> · <a href="marketing-final-playbook.html#f-owner">Private label</a> · <a href="marketing-final-playbook.html#f-mix">Bundles</a></p></details><details class="ansd"><summary>3. Use it on the case 套進題幹</summary><div class="tbl"><table><thead><tr><th>Two weeks<span class="zi" lang="zh-Hant">兩週</span></th><th>Week 1<span class="zi" lang="zh-Hant">第一週</span></th><th>Week 2<span class="zi" lang="zh-Hant">第二週</span></th><th>Profit<span class="zi" lang="zh-Hant">利潤</span></th></tr></thead><tbody><tr><td>Without the offer<span class="zi" lang="zh-Hant">不促銷</span></td><td>1 million × 6 baht = 6 million</td><td>1 million × 6 baht = 6 million</td><td><b>12 million baht</b></td></tr><tr><td>With the offer<span class="zi" lang="zh-Hant">促銷</span></td><td>0.8 million pairs × -3 baht = -2.4 million</td><td>0.7 million × 6 baht = 4.2 million</td><td><b>1.8 million baht</b></td></tr></tbody></table></div><p>Normal profit: 15 - 9 = 6 baht. One pair: 15 - 18 = -3 baht. So each promotion costs about 10.2 million baht of profit. This assumes every unit that week is part of a pair. <span class="as">Assumption</span><span class="zi" lang="zh-Hant">平常一支賺 6；一組賠 3。每次促銷約少賺 1020 萬。假設那週全是買一送一。</span></p></details><details class="ansd"><summary>4. Fill in the blanks first 先填空寫一次</summary><div class="frame"><p>No. Yenjai should ___.<span class="zi" lang="zh-Hant">決定</span></p><p>A sales promotion is ___. It tells customers “___”.<span class="zi" lang="zh-Hant">概念</span></p><p>First, each offer loses money. Yenjai normally earns ___ baht per inhaler. In the offer, it receives ___ for two inhalers that cost ___, so it loses ___.<span class="zi" lang="zh-Hant">理由一：算數</span></p><p>Second, the extra sales do not last. Sales rise to ___ but fall to ___ the week after. This shows that customers ___.<span class="zi" lang="zh-Hant">理由二</span></p><p>Third, the retailer ___, so Yenjai cannot ___.<span class="zi" lang="zh-Hant">理由三</span></p><p>Instead, Yenjai should first ___. Second, it should ___.<span class="zi" lang="zh-Hant">兩個做法</span></p><p>The risk is ___. I would compare ___.<span class="zi" lang="zh-Hant">風險</span></p></div></details><details class="ansd"><summary>5. Exam answer 考場答案（322 words）</summary><p class="note-small">The labels show what each paragraph does. Do not copy them in the exam.<span class="zi" lang="zh-Hant">標籤說明每段的作用，考試不用寫。</span></p><p><span class="lab2">Decision</span><span class="en pm">No. Yenjai should stop the monthly buy-one-get-one-free offer.</span><span class="zi" lang="zh-Hant">決定</span></p><p><span class="lab2">Concept</span><span class="en pm">This offer is a sales promotion, a short-term reason to buy. Advertising says “buy it, it’s good”, but a sales promotion says “buy it, it’s cheap”. It can raise sales quickly, but it cuts the margin and does not build the brand.</span><span class="zi" lang="zh-Hant">促銷的定義和問題</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, Yenjai loses money on every pair. It normally earns 6 baht per inhaler, because it sells at 15 baht and the cost is 9 baht. In the offer, it receives 15 baht for two inhalers that cost 18 baht, so it loses 3 baht. Over two weeks, normal profit is 12 million baht. With the offer it is about 1.8 million baht.</span><span class="zi" lang="zh-Hant">算：12 百萬變 1.8 百萬</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, the extra sales do not last. Sales rise from 1 million to 1.6 million, but fall to 700,000 the next week. This suggests that customers buy early and then use what they have at home. Because the offer comes almost every month, they also learn to wait for it.</span><span class="zi" lang="zh-Hant">提早買、學會等</span></p><p><span class="lab2">Reason 3</span><span class="en pm">Third, Yenjai cannot win a price fight with a retailer. The supermarket owns the shelf, sells at 19 baht and has put its own brand at eye level. If Yenjai cuts its price, the store can cut again.</span><span class="zi" lang="zh-Hant">打不贏擁有貨架的人</span></p><p><span class="lab2">Actions</span><span class="en pm">Instead, Yenjai should first give shoppers a reason to ask for the brand. It can spend the promotion money on displays and ads with the green tube and white heron, which a store brand cannot copy. If shoppers ask for Yenjai, the retailer needs it on a better shelf. Second, it can sell the inhaler with the new roll-on oil as a set for 79 baht. <span class="as">Assumption</span> A bundle raises the total sale and helps a new product get trial, but the price of the inhaler stays the same.</span><span class="zi" lang="zh-Hant">一、讓顧客指名；二、組合包</span></p><p><span class="lab2">Risk</span><span class="en pm">The risk is that some price-sensitive customers move to the store brand. I would compare total profit for three months before and after the change. Units sold would not show the real result.</span><span class="zi" lang="zh-Hant">看三個月總利潤</span></p></details><p class="stepl"><b>6. Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Writing “it reduces margin” without the sum.<span class="zi" lang="zh-Hant">沒算數</span></li><li>Offering another discount as the other action.<span class="zi" lang="zh-Hant">替代方案還是打折</span></li><li>Giving one action when the question asks for two.<span class="zi" lang="zh-Hant">只給一個做法</span></li></ul><h2 id="q4">Q4 · Vietnam<span class="zi" lang="zh-Hant">越南通路</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>Is the reselling in Vietnam good or bad for Yenjai? How should the company change its distribution there? Give at least two reasons.<span class="zi" lang="zh-Hant">越南的轉賣對 Yenjai 是好是壞？當地通路怎麼改？至少兩個理由。</span></p></div><p class="stepl"><b>1. What to hand in</b><span class="zi" lang="zh-Hant">這題要交什麼</span></p><ul><li>Good or bad<span class="zi" lang="zh-Hant">好或壞</span></li><li>A change in distribution<span class="zi" lang="zh-Hant">通路怎麼改</span></li><li>At least two reasons<span class="zi" lang="zh-Hant">兩個理由</span></li></ul><div class="wb" data-q="4" data-text="Is the reselling in Vietnam good or bad for Yenjai? How should the company change its distribution there? Give at least two reasons."><textarea aria-label="Your answer to question 4" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>2. How to find the concept 怎麼看出要用哪個概念</summary><p><b>Words that give it away:</b> “<u>reselling</u>”, “<u>distribution</u>”.<span class="zi" lang="zh-Hant">轉賣、通路。</span></p><p>The question has two parts, so it needs two concepts. “Reselling” real goods from a cheaper country is a <b>grey market</b>. “Change its distribution” asks how many outlets and who runs them, which is <b>distribution intensity</b>.<span class="zi" lang="zh-Hant">兩問兩個概念。跨國轉賣真品＝灰色市場；通路怎麼改＝密集度。</span></p><div class="tbl"><table><thead><tr><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>The question it answers<span class="zi" lang="zh-Hant">它回答什麼</span></th><th>Use it here?<span class="zi" lang="zh-Hant">這題用嗎</span></th></tr></thead><tbody><tr><td><b>Grey market</b><span class="zi" lang="zh-Hant">灰色市場</span></td><td>Why does reselling happen, and who is hurt?<span class="zi" lang="zh-Hant">為什麼有人轉賣、誰受害</span></td><td><b>Yes, part 1</b><span class="zi" lang="zh-Hant">第一問</span></td></tr><tr><td><b>Distribution intensity</b><span class="zi" lang="zh-Hant">通路密集度</span></td><td>How many outlets does this product need?<span class="zi" lang="zh-Hant">需要多少點</span></td><td><b>Yes, part 2</b><span class="zi" lang="zh-Hant">第二問</span></td></tr><tr><td>Channel conflict<span class="zi" lang="zh-Hant">通路衝突</span></td><td>How can we keep the partner?<span class="zi" lang="zh-Hant">怎麼留住夥伴</span></td><td>One sentence<span class="zi" lang="zh-Hant">一句</span></td></tr><tr><td>Counterfeits<span class="zi" lang="zh-Hant">仿冒</span></td><td>How do we stop fakes?<span class="zi" lang="zh-Hant">怎麼擋假貨</span></td><td>No. These are real Yenjai products.<span class="zi" lang="zh-Hant">不用，是真品</span></td></tr></tbody></table></div><p>Playbook: <a href="marketing-final-playbook.html#f-grey">Grey market</a> · <a href="marketing-final-playbook.html#f-intens">Distribution intensity</a> · <a href="marketing-final-playbook.html#f-inter">Channel conflict</a></p></details><details class="ansd"><summary>3. Use it on the case 套進題幹</summary><div class="tbl"><table><thead><tr><th>Choice<span class="zi" lang="zh-Hant">選擇</span></th><th>What it means here<span class="zi" lang="zh-Hant">在這裡</span></th><th>Fits a cheap, low-involvement product?<span class="zi" lang="zh-Hant">適合嗎</span></th></tr></thead><tbody><tr><td>Exclusive (now)<span class="zi" lang="zh-Hant">獨家（現在）</span></td><td>One distributor, 40 pharmacies, two cities<span class="zi" lang="zh-Hant">一家、40 藥局</span></td><td>No. Seven in ten online buyers have no shop nearby.<span class="zi" lang="zh-Hant">不適合</span></td></tr><tr><td>Selective<span class="zi" lang="zh-Hant">選擇性</span></td><td>Chosen pharmacy chains in more cities<span class="zi" lang="zh-Hant">更多城市的連鎖藥局</span></td><td>A good first step<span class="zi" lang="zh-Hant">好的第一步</span></td></tr><tr><td><b>Intensive</b><span class="zi" lang="zh-Hant">密集</span></td><td>Pharmacies, convenience stores and an official online shop<span class="zi" lang="zh-Hant">藥局、超商、官方網店</span></td><td>Yes, this is the goal<span class="zi" lang="zh-Hant">目標</span></td></tr></tbody></table></div><p>The case shows two causes: a <b>price gap</b> (50 and 38 baht) and <b>poor access</b>. A good answer fixes both.<span class="zi" lang="zh-Hant">兩個原因：價差和買不到。兩個都要解決。</span></p></details><details class="ansd"><summary>4. Fill in the blanks first 先填空寫一次</summary><div class="frame"><p>Overall it is ___ for Yenjai, although ___.<span class="zi" lang="zh-Hant">判斷</span></p><p>This is a grey market, which means ___. It is different from ___.<span class="zi" lang="zh-Hant">概念</span></p><p>One benefit is ___. However, ___ and ___.<span class="zi" lang="zh-Hant">好處和壞處</span></p><p>I recommend moving from ___ to ___ distribution.<span class="zi" lang="zh-Hant">通路決定</span></p><p>First, an inhaler is ___, so customers ___. The case shows that ___.<span class="zi" lang="zh-Hant">理由一</span></p><p>Second, the price gap ___. If ___, traders ___.<span class="zi" lang="zh-Hant">理由二</span></p><p>Yenjai should keep the distributor and ___, because ___.<span class="zi" lang="zh-Hant">夥伴</span></p><p>The risk is ___. I would track ___.<span class="zi" lang="zh-Hant">風險</span></p></div></details><details class="ansd"><summary>5. Exam answer 考場答案（341 words）</summary><p class="note-small">The labels show what each paragraph does. Do not copy them in the exam.<span class="zi" lang="zh-Hant">標籤說明每段的作用，考試不用寫。</span></p><p><span class="lab2">Decision</span><span class="en pm">Overall, the reselling is bad for Yenjai, although it also shows an opportunity. I recommend moving from exclusive to more intensive distribution in Vietnam.</span><span class="zi" lang="zh-Hant">整體不好但有機會；改密集</span></p><p><span class="lab2">Concept</span><span class="en pm">This is a grey market. Real products are bought in a cheaper country and resold outside the official channel. The products are not fakes, and a grey market is not illegal by definition.</span><span class="zi" lang="zh-Hant">灰色市場：真品、非官方、不等於違法</span></p><p><span class="lab2">Good side</span><span class="en pm">There is one good side. Yenjai still earns money when traders buy in Thailand, and the online sales show that more people in Vietnam want the product.</span><span class="zi" lang="zh-Hant">好處：還是有賺，證明有需求</span></p><p><span class="lab2">Bad side</span><span class="en pm">However, the damage is larger. The distributor has lost a quarter of its sales and may stop promoting the brand. If that happens, nobody will train the pharmacists or pay for posters. Yenjai also loses control of its price, because customers see 38 baht online and 50 baht in the pharmacy.</span><span class="zi" lang="zh-Hant">壞處：經銷商要走、價格失控</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, exclusive distribution does not fit this product. It works for luxury products, because customers are willing to travel. An inhaler is a cheap, low-involvement product, and people buy it where they happen to be. Yenjai is in only 40 pharmacies in two cities, and seven in ten online buyers say no shop near them sells it. They buy from traders because they have no other choice.</span><span class="zi" lang="zh-Hant">便宜低涉入不適合獨家</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, wider distribution can help to close the price gap. If the product sells in more places, the distributor can earn less on each unit but sell many more. The official price could then fall to about 42 baht. <span class="as">Assumption</span> Traders would have little reason to resell, and customers would prefer an official shop.</span><span class="zi" lang="zh-Hant">量大就能降價，價差縮小</span></p><p><span class="lab2">Action</span><span class="en pm">Yenjai should do this with the current distributor. It should let the distributor supply pharmacy chains first, then convenience stores and an official online shop. Someone must do the import, training and delivery work, and this partner already knows how. Because it gains from the new outlets, there will be less channel conflict.</span><span class="zi" lang="zh-Hant">讓經銷商一起做，減少衝突</span></p><p><span class="lab2">Risk</span><span class="en pm">The risk is that more outlets are harder to control. I would check official sales and online prices every month, and expand to the next city only if the gap is getting smaller.</span><span class="zi" lang="zh-Hant">風險是難控管，每月檢查</span></p></details><p class="stepl"><b>6. Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Answering “bad” and stopping there. The question also asks about distribution.<span class="zi" lang="zh-Hant">只答壞就停了</span></li><li>Calling the goods fake or illegal.<span class="zi" lang="zh-Hant">說成假貨或違法</span></li><li>Replacing the distributor without saying who will do its work.<span class="zi" lang="zh-Hant">換掉經銷商沒說誰接手</span></li></ul><h2 id="q5">Q5 · Mint, the campaign and the video<span class="zi" lang="zh-Hant">代言、活動與謠言</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>(a) Should Yenjai hire Mint for the TV campaign? (b) What campaign would you recommend for people aged 18 to 30, and how would you measure it? (c) How should Yenjai respond to the video?<span class="zi" lang="zh-Hant">(a) 該找 Mint 拍電視廣告嗎？(b) 對 18 到 30 歲你建議什麼活動、怎麼衡量？(c) 怎麼回應那支影片？</span></p></div><p class="stepl"><b>1. What to hand in</b><span class="zi" lang="zh-Hant">這題要交什麼</span></p><ul><li>(a) Yes or no, with reasons<span class="zi" lang="zh-Hant">要不要加理由</span></li><li>(b) One campaign and how to measure it<span class="zi" lang="zh-Hant">一個活動加衡量</span></li><li>(c) A response to the video<span class="zi" lang="zh-Hant">回應影片</span></li></ul><div class="wb" data-q="5" data-text="(a) Should Yenjai hire Mint for the TV campaign? (b) What campaign would you recommend for people aged 18 to 30, and how would you measure it? (c) How should Yenjai respond to the video?"><textarea aria-label="Your answer to question 5" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>2. How to find the concept 怎麼看出要用哪個概念</summary><p><b>Words that give it away:</b> “hire Mint” (<u>who</u> says it), “campaign… measure” (<u>goal</u>), “respond to the video” (<u>rumor</u>).<span class="zi" lang="zh-Hant">誰來說、目標、謠言。</span></p><p>Everything here is <b>promotion</b>, but each part asks something different. Find the clash in each one. (a) A star for seven brands. (b) Everyone knows the brand, but young people do not buy it. (c) The company denies it, but nobody outside has tested it.<span class="zi" lang="zh-Hant">都是推廣，但每小題不同。找矛盾：(a) 一個明星代言七個牌子；(b) 都知道但不買；(c) 公司否認但沒外部檢驗。</span></p><div class="tbl"><table><thead><tr><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>The question it answers<span class="zi" lang="zh-Hant">它回答什麼</span></th><th>Use it here?<span class="zi" lang="zh-Hant">這題用嗎</span></th></tr></thead><tbody><tr><td><b>Presenter, vampire effect</b><span class="zi" lang="zh-Hant">代言人、吸血鬼效應</span></td><td>Will people remember the brand?<span class="zi" lang="zh-Hant">記得品牌嗎</span></td><td><b>Yes, part (a)</b></td></tr><tr><td><b>Objective and IMC</b><span class="zi" lang="zh-Hant">目標與整合</span></td><td>What should the campaign do, with one message?<span class="zi" lang="zh-Hant">要達成什麼、訊息一致</span></td><td><b>Yes, part (b)</b></td></tr><tr><td><b>PR and crisis</b><span class="zi" lang="zh-Hant">公關危機</span></td><td>Who will people believe?<span class="zi" lang="zh-Hant">大家信誰</span></td><td><b>Yes, part (c)</b></td></tr><tr><td>Event sponsorship<span class="zi" lang="zh-Hant">贊助活動</span></td><td>Does an event fit the brand?<span class="zi" lang="zh-Hant">活動合不合</span></td><td>Optional idea for (b)<span class="zi" lang="zh-Hant">(b) 可用可不用</span></td></tr></tbody></table></div><p>Playbook: <a href="marketing-final-playbook.html#f-presenter">Presenter</a> · <a href="marketing-final-playbook.html#f-adobj">Objective</a> · <a href="marketing-final-playbook.html#f-imc">IMC</a> · <a href="marketing-final-playbook.html#f-media">Measurement</a> · <a href="marketing-final-playbook.html#f-pr">PR and crisis</a></p></details><details class="ansd"><summary>3. Use it on the case 套進題幹</summary><div class="tbl"><table><thead><tr><th>Part<span class="zi" lang="zh-Hant">小題</span></th><th>Case facts<span class="zi" lang="zh-Hant">題幹</span></th><th>So<span class="zi" lang="zh-Hant">所以</span></th></tr></thead><tbody><tr><td>(a)</td><td>Six other brands; evening TV; the target is on short-video apps<span class="zi" lang="zh-Hant">六個牌子、電視、目標在滑短影音</span></td><td>Wrong person and wrong place<span class="zi" lang="zh-Hant">人不對、地方不對</span></td></tr><tr><td>(b)</td><td>Nine in ten know it; 9% of sales; “I hide it on the BTS”<span class="zi" lang="zh-Hant">九成認得、9% 銷售、會藏起來</span></td><td>Goal = trial, and make it normal to use in public<span class="zi" lang="zh-Hant">目標是試用，讓公開使用變正常</span></td></tr><tr><td>(c)</td><td>Three million views; no test; only in-house tests; stores asking<span class="zi" lang="zh-Hant">沒證據、只有自家檢驗、店家在問</span></td><td>Fast answer + outside proof + tell the stores<span class="zi" lang="zh-Hant">快、第三方、通知店家</span></td></tr></tbody></table></div></details><details class="ansd"><summary>4. Fill in the blanks first 先填空寫一次</summary><div class="frame"><p>(a) No. A celebrity can ___, but Mint ___. This is the vampire effect, which means ___. Also, TV ___ because the target ___.<span class="zi" lang="zh-Hant">(a)</span></p><p>(b) The objective is ___, because the case shows that ___. My theme is “___”. I would use ___, ___ and ___, and all of them ___. This is IMC because ___.<span class="zi" lang="zh-Hant">(b) 活動</span></p><p>To measure it, I would ___. I would not use ___ because ___.<span class="zi" lang="zh-Hant">(b) 衡量</span></p><p>(c) Yenjai should reply ___, because ___. First, ___. Second, ask ___ to ___. An outside test is better because ___. It should also tell ___.<span class="zi" lang="zh-Hant">(c)</span></p></div></details><details class="ansd"><summary>5. Exam answer 考場答案（382 words）</summary><p class="note-small">The labels show what each paragraph does. Do not copy them in the exam.<span class="zi" lang="zh-Hant">標籤說明每段的作用，考試不用寫。</span></p><p><span class="lab2">(a)</span><span class="en pm">No, Yenjai should not hire Mint for this campaign. A celebrity can get attention, but Mint already appears in ads for six other brands. People may remember Mint and forget Yenjai. This is called the vampire effect. She also has no clear link to a herbal inhaler, so she is not very credible.</span><span class="zi" lang="zh-Hant">吸血鬼效應、不可信</span></p><p><span class="lab2">(a) more</span><span class="en pm">The medium is also wrong. The target is aged 18 to 30, and the company’s data show that this group spends most evenings on short-video apps. Spending 60 million of the 150-million-baht budget on evening television would mainly reach people who already buy Yenjai. <span class="as">Assumption</span></span><span class="zi" lang="zh-Hant">媒體也不對</span></p><p><span class="lab2">(b) Goal</span><span class="en pm">The objective should be trial and repeat purchase among people aged 18 to 30. They do not need more awareness, because nine in ten Thais already know the brand, yet this group brings in only 9% of sales.</span><span class="zi" lang="zh-Hant">目標是試用和回購，不是知名度</span></p><p><span class="lab2">(b) Plan</span><span class="en pm">I would use one theme: “Reset in one breath.” Real students and office workers would make short videos of the moments when they use it, such as a late study night or a crowded BTS ride. Posters on the BTS would repeat the same line, so using the inhaler in public looks normal. During exam weeks, Yenjai would give samples at universities. Sampling is usually best for new brands, but it makes sense here because few young people buy Yenjai now. Every piece would show the green tube. This is integrated marketing communications (IMC), because all the media repeat one message.</span><span class="zi" lang="zh-Hant">一個主題，短影片、BTS、校園試用，都露綠管</span></p><p><span class="lab2">(b) Measure</span><span class="en pm">To measure it, I would put a different QR code in each medium. Each code gives a small first-purchase gift, so Yenjai can count first purchases and repeat purchases from each one. I would not judge the campaign by views, because views do not prove sales.</span><span class="zi" lang="zh-Hant">不同 QR code，算首購回購</span></p><p><span class="lab2">(c)</span><span class="en pm">Yenjai should answer within a day or two, because silence lets the video tell the story, and two stores are already asking questions. First, it should check its facts. Second, it should ask an independent laboratory to test the product and publish the result on the same app. People do not fully trust a company that tests itself, so outside proof is more credible. Colgate did this when it faced a rumor. Third, it should send the result to stores and pharmacists, so they keep the product on the shelf. It should stay calm and should not attack the vlogger.</span><span class="zi" lang="zh-Hant">快速、第三方檢驗、通知店家、不攻擊</span></p></details><p class="stepl"><b>6. Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Writing a lot for (a) and one line for (b) or (c).<span class="zi" lang="zh-Hant">(a) 寫很多，後面一句帶過</span></li><li>Choosing awareness as the goal. The case says nine in ten already know the brand.<span class="zi" lang="zh-Hant">目標寫知名度</span></li><li>Saying “the product is safe” with only the company’s own test.<span class="zi" lang="zh-Hant">只用自家檢驗就說安全</span></li></ul><h2 id="check">Check before you hand in</h2><ol class="skel"><li>Is the decision in the first sentence?<span class="zi" lang="zh-Hant">第一句就有決定嗎</span></li><li>Is the concept named and defined?<span class="zi" lang="zh-Hant">有點名並定義概念嗎</span></li><li>Does each reason go from a case fact to what it means?<span class="zi" lang="zh-Hant">每個理由都從題幹事實講到代表什麼嗎</span></li><li>Did I answer every part and give the right number?<span class="zi" lang="zh-Hant">每一部分、數量都對嗎</span></li><li>Is there a risk and a measure other than views?<span class="zi" lang="zh-Hant">有風險、有觀看數以外的指標嗎</span></li></ol>
+</article></main></div><script>(()=>{const b=document.getElementById('zBtn');b.onclick=()=>{const off=document.body.classList.toggle('nozh');b.classList.toggle('on',!off);b.setAttribute('aria-pressed',!off);b.textContent='中文 '+(off?'OFF':'ON')};const p=document.getElementById('pBtn');if(p){p.onclick=()=>{const on=document.body.classList.toggle('practice');p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);p.textContent='Practice mode '+(on?'ON':'OFF');document.querySelectorAll('.pm.shown').forEach(e=>e.classList.remove('shown'))};document.addEventListener('click',e=>{const t=e.target.closest('.pm');if(t&&document.body.classList.contains('practice'))t.classList.toggle('shown')})}})()</script>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); all.textContent = open ? 'Hide all answers' : 'Show all answers';
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script><script>(()=>{document.querySelectorAll('.wb').forEach(w=>{const t=w.querySelector('textarea'),c=w.querySelector('.wc'),b=w.querySelector('button'),k=location.pathname.split('/').pop()+':'+w.dataset.q;
+const n=()=>{const m=t.value.trim();c.textContent=(m?m.split(/\s+/).length:0)+' words'};
+try{t.value=localStorage.getItem(k)||''}catch(e){}n();
+t.addEventListener('input',()=>{n();try{localStorage.setItem(k,t.value)}catch(e){}});
+b.addEventListener('click',()=>{const x=document.title+' | Q'+w.dataset.q+'\nQuestion: '+w.dataset.text+'\n\nMy answer:\n'+t.value;const ok=()=>{b.textContent='Copied 已複製';setTimeout(()=>b.textContent='Copy for feedback 複製去批改',1500)};
+const fb=()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(ok,fb);else fb()})})})()</script></body></html>
