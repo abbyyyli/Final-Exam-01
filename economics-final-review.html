@@ -1,0 +1,797 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Final Review S7–S12 · Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--tone-ffffff); }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: var(--tone-ffffff); background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+.spectrum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 1rem 0 .2rem; font-weight: 700; font-size: .9rem; }
+.spectrum .bar { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--tone-d9674f), var(--tone-e5c171), var(--tone-a7cdb6)); }
+.spec-l { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-bottom: 1rem; }
+.no, .yes { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.no { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .yes { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+table.oil { font-variant-numeric: tabular-nums; }
+table.oil th, table.oil td { text-align: right; padding: 6px 8px; white-space: nowrap; }
+table.oil th:first-child, table.oil td:first-child { text-align: left; font-weight: 700; }
+table.oil td.hi { background: var(--tint); color: var(--accent-ink); font-weight: 700; }
+
+.g-assume{margin:4px 2px 0;font-size:.74rem;line-height:1.5;color:var(--muted)}
+
+.up{color:#2f7d55}.dn{color:#b4435e}
+.cdef{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:0;margin:1rem 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.cdef dt,.cdef dd{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.6}
+.cdef dt:first-of-type,.cdef dt:first-of-type+dd{border-top:0}
+.cdef dt{font-weight:700;color:var(--accent-ink);background:var(--tint)}
+.cdef dt .zh{display:block;font-weight:500}
+@media (max-width:640px){.cdef{grid-template-columns:1fr}.cdef dd{border-top:0}}
+.fig{margin:1.2rem 0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+.fig svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.fig figcaption{font-size:.84rem;color:var(--muted);text-align:center;margin-top:4px}
+.fig .ax line{stroke:var(--fg);stroke-width:1.4}
+.fig .axl{font-size:12px;fill:var(--muted)}
+.fig .tk text{font-size:11px;fill:var(--muted);text-anchor:middle}
+.fig .lras{stroke:var(--fg);stroke-width:2.2}
+.fig .ad{stroke:var(--demand,#3f5675);stroke-width:2.4}
+.fig .ad.alt{stroke:#7a8fb0}
+.fig .sr{stroke:var(--accent,#c06c84);stroke-width:2.4}
+.fig .old{stroke-dasharray:6 5;opacity:.7}
+.fig .gd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.fig .pt circle{fill:var(--fg)}
+.fig .lb{font-size:11.5px;fill:var(--fg);font-weight:600}
+.fig .ad-t{fill:var(--demand,#3f5675)}.fig .sr-t{fill:var(--accent-ink,#9c4862)}
+.fig .pl{font-size:12px;font-weight:700;fill:var(--fg)}
+</style>
+<style id="system-theme">
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fce3dd: #fce3dd;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-b2c4e3: #667C96;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fce3dd: #412B28;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+</style>
+
+<style>
+body{margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0}
+.three>div,.method{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.three b,.method>b{color:var(--accent-ink)}.three p,.method p{margin:4px 0 0;font-size:.92rem}
+.method{margin:12px 0}.endnote{margin-top:32px}
+.plot-legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin:4px 0 14px;font-size:.78rem;color:var(--muted)}
+.plot-legend span{display:inline-flex;gap:6px;align-items:center}
+svg .tk{font-size:11.5px}svg .axl{font-size:12px}.g-plot svg{overflow:visible}
+.seg{display:flex;flex-wrap:wrap;gap:2px;max-width:100%}.seg button{flex:1 1 auto;white-space:normal}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.best-row{background:var(--tint);font-weight:700;color:var(--accent-ink)}
+.g-ctrl [hidden]{display:none!important}.sl label{gap:12px}.sl label span{min-width:0}
+.sl output{flex-shrink:0}.g-note:empty{display:none}.doc p,.doc li{overflow-wrap:break-word}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.graph{padding:14px 12px}.st dd{white-space:normal;text-align:right;max-width:60%}.top-in{gap:8px 12px}}
+@media(max-width:420px){.top-in{align-items:center}.sessions{margin-left:0}.crumbs{flex:1 1 100%;font-size:.8rem}.toc-btn{order:2;margin-left:auto}.sessions{order:1}.rail{inset:108px 0 0}.graph.wide .g-side{gap:14px}.doc h2{font-size:1.4rem}}
+@media print{.top,.rail,.g-ctrl,.qa-tools{display:none}.wrap{display:block}.qa details p{display:block}.graph{break-inside:avoid}body{background:#fff}.doc{max-width:none}}
+</style>
+
+<style>
+.extra,.graph-guide,.number-readout{background:var(--paper);border:1px solid var(--line);border-radius:9px;margin:1rem 0;padding:0 14px}
+.extra>summary,.graph-guide>summary,.number-readout>summary{cursor:pointer;padding:11px 0;color:var(--accent-ink);font-size:.87rem;font-weight:500}
+.extra[open]>summary,.graph-guide[open]>summary,.number-readout[open]>summary{border-bottom:1px dashed var(--line)}
+.extra>p,.graph-guide>p{font-size:.9rem}.graph-guide .steps{font-size:.91rem;line-height:1.65}.graph-guide .steps li{margin:12px 0}
+.g-reading{min-width:0}.g-reading .g-note{margin:0}.number-readout{margin:12px 0 0;padding:0 10px}.number-readout .g-stats{border-top:0;padding-bottom:10px}
+</style>
+<style>
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0}
+.four>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.four b{color:var(--accent-ink)}.four p{margin:4px 0 0;font-size:.9rem;line-height:1.55}
+@media (max-width:980px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.four{grid-template-columns:minmax(0,1fr)}}
+.ring-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0 4px}
+.ring-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;font-size:.86rem;line-height:1.45;color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.ring-card:hover{border-color:var(--accent)}
+.ring-card.done{background:var(--tint);border-color:var(--accent)}
+.ring-card.off-reg{border-style:dashed}.ring-card.off-reg .rc-t{text-decoration:line-through;color:var(--muted)}
+.rc-amt{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+.rc-tag{font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--accent-ink)}.rc-tag:empty{display:none}
+.sort-tools{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:6px}.sort-tools .g-btn+.g-btn{margin-top:0}
+.g-btn:disabled{opacity:.45;cursor:default}
+.ladder{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rung{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.rung-1{margin-left:14px}.rung-2{margin-left:28px;background:var(--tint)}.rung-3{margin-left:42px;background:var(--tint);border-color:var(--accent)}
+.rung-n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.rung-b p{margin:0}.rung-q{font-size:.85rem;color:var(--muted)}.rung-a{font-family:var(--serif);font-weight:700;font-size:1.06rem;margin:2px 0 4px!important}.rung-ex{font-size:.92rem;line-height:1.6}
+@media (max-width:560px){.rung-1{margin-left:6px}.rung-2{margin-left:12px}.rung-3{margin-left:18px}}
+.timeline{list-style:none;margin:12px 0 12px 8px;padding:0 0 0 18px!important;border-left:2px solid var(--line)}
+.timeline li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:6px 0;margin:0}
+.timeline li::before{content:"";position:absolute;left:-25px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline li.what-if::before{background:var(--paper);border:2px dashed var(--accent);width:8px;height:8px}
+.timeline li.what-if>span{color:var(--muted);font-style:italic}
+.timeline b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--accent-ink);font-weight:500}
+</style>
+<style id="bilingual-support">/* Optional, distraction-free thinking prompts; hidden unless Practice mode is on. */
+.practice-toolbar{display:flex;justify-content:flex-end;margin-top:11px}
+.practice-toggle{font:500 .78rem var(--sans);padding:5px 11px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.practice-toggle:hover,.practice-toggle:focus-visible{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent-ink)}
+.practice-toggle .mode-state{font-weight:700}
+.practice-prompt[hidden]{display:none!important}
+.practice-prompt{border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--paper);padding:11px 15px;margin:1rem 0 1.7rem;font-size:.91rem;line-height:1.65}
+.practice-prompt strong{display:block;color:var(--accent-ink);font-size:.81rem;margin-bottom:2px}
+.practice-prompt p{margin:0}
+@media(prefers-reduced-motion:reduce){.practice-toggle{transition:none}}
+
+
+
+/* Full Chinese support is additive; existing short Chinese aides remain. */
+body:not(.show-zh) .zh-full,body:not(.show-zh) .zh-svg{display:none!important}
+.zh-full{display:none;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important;letter-spacing:normal;text-transform:none;min-width:0;min-height:0;width:auto;height:auto;color:var(--accent-ink);font-family:var(--sans);font-size:.88em;font-weight:400;line-height:1.7;margin-top:5px;overflow-wrap:anywhere;white-space:normal}
+body.show-zh .zh-full{display:block}
+.zh-svg{display:none;font-size:9px;font-family:var(--sans);font-weight:400}
+body.show-zh .zh-svg{display:inline}
+.doc h1>.zh-full,.doc h2>.zh-full,.doc h3>.zh-full{font-size:.65em;line-height:1.5;font-weight:500}
+.doc h4>.zh-full{font-size:.78em}
+.top .zh-full{color:var(--accent-ink)}
+.top .zh-full,.rail .zh-full{font-size:.78em;line-height:1.4;margin-top:2px}
+button .zh-full,label .zh-full,.pb .zh-full{font-size:.78em;line-height:1.5;margin-top:2px}
+body.show-zh .pb{grid-template-columns:minmax(84px,112px) minmax(0,1fr) 76px}
+body.show-zh .g-stats dt{display:block}
+body.show-zh .g-stats dd{overflow-wrap:anywhere;white-space:normal}
+body.show-zh .g-stats dd .zh-full{font-size:.68em}
+body.show-zh .sl label{align-items:flex-start}
+body.show-zh .sl output{white-space:normal;text-align:right}
+body.show-zh .flow>span,body.show-zh .chapterline>span{white-space:normal;height:auto}
+body.show-zh .g-kicker .zh-full,body.show-zh .tag .zh-full{font-size:.9em}
+body.show-zh .chip{height:auto}
+body.show-zh .chip em .zh-full{color:inherit}
+body.show-zh .cmp-sel select{max-width:100%}
+.seg button[aria-checked="true"] .zh-full,.tabs button[aria-selected="true"] .zh-full{color:inherit}
+.topswitch{display:inline-flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap;color:var(--muted);font:500 .72rem var(--sans)}
+.topswitch input{appearance:none;width:28px;height:16px;border:1px solid var(--tone-d5c6ca);border-radius:999px;background:var(--tone-eee6e8);position:relative;cursor:pointer;flex:none}
+.topswitch input:after{content:"";position:absolute;width:10px;height:10px;left:2px;top:2px;background:var(--tone-ffffff);border-radius:50%;box-shadow:0 1px 2px var(--tone-77777755)}
+.topswitch input:checked{background:var(--accent)}
+.topswitch input:checked:after{left:14px}
+.topswitch input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:560px){.top-in .crumbs{flex-basis:100%}.top-in .toc-btn{order:1}.top-in .topswitch{order:2;margin-left:0}.top-in .sessions{order:3;margin-left:auto}.top-in .sessions .pill{padding:3px 9px}body.show-zh .pb{grid-template-columns:85px minmax(0,1fr) 65px;gap:5px}.topswitch{font-size:.68rem}.top-in{gap:8px}}
+@media print{.topswitch{display:none}.zh-full{break-inside:avoid}}
+
+/* Shared reading rhythm, with room for each chapter's own teaching tools. */
+.doc select{font-family:var(--sans);font-size:.88rem}
+html{scroll-padding-top:calc(var(--header-height,64px) + 12px)}
+@media(max-width:900px){.rail.open{top:var(--header-height,64px);bottom:0;inset-inline:0;max-height:calc(100vh - var(--header-height,64px))}}
+body.show-zh .legend>span,body.show-zh .steps li,body.show-zh .six>div,body.show-zh .qa summary,body.show-zh .chk{flex-wrap:wrap}
+body.show-zh .legend>span>.zh-full,body.show-zh .steps li>.zh-full,body.show-zh .six>div>.zh-full,body.show-zh .qa summary>.zh-full,body.show-zh .chk>.zh-full{flex:0 0 100%;min-width:0}
+body.show-zh .steps li{display:list-item;list-style:none}
+body.show-zh .steps li:before{display:inline-block;margin-right:10px;vertical-align:middle}
+body.show-zh .six>div>.zh-full{margin-left:34px;flex-basis:calc(100% - 34px)}
+body.show-zh .seg{flex-wrap:wrap;max-width:100%}
+body.show-zh .seg button{min-width:0;white-space:normal}
+body.show-zh .spectrum{min-width:0}
+body.show-zh .spectrum>span{min-width:0;overflow-wrap:anywhere}
+body.show-zh .formula>.zh-full{white-space:normal;font-family:var(--sans)}
+body.show-zh .mw .tabs button,body.show-zh .mw .qz-o,body.show-zh .graph .g-btn{overflow-wrap:anywhere}
+body.show-zh .funnel-level{height:auto;min-height:68px;flex-direction:column;gap:1px;white-space:normal;line-height:1.3}
+body.show-zh .funnel-level .zh-full{color:inherit;margin-top:0;font-size:.75em}
+body.show-zh .decision-step{height:auto;min-height:100px}
+body.show-zh .m-control label{flex-wrap:wrap}
+body.show-zh .m-control label .zh-full{flex-basis:100%;text-align:left}
+body.show-zh .decision-step>.zh-full{font-size:.8em;line-height:1.45}
+body.show-zh .score .up b:after{content:'改善'}
+body.show-zh .score .down b:after{content:'惡化'}
+@media(max-width:560px){body.show-zh .spectrum{grid-template-columns:minmax(0,1fr)}body.show-zh .m-choices button{min-height:65px}}
+
+.page-tools{display:flex;align-items:center;gap:14px;margin-left:8px;flex-shrink:0}
+.page-tools .topswitch{margin-left:0}.page-tools .practice-toggle{font-size:.72rem;padding:5px 10px}
+.page-tools .practice-toggle>.zh-full{display:none!important}
+body.show-zh .page-tools .practice-toggle{white-space:normal}
+body.show-zh .seg button[aria-pressed=true] .zh-full{color:inherit}
+body.show-zh .steps li>span{min-width:0;flex:1}.formula>.zh-full{font-family:var(--sans)}
+body.show-zh .sl output{max-width:50%;white-space:normal;text-align:right}
+.plot-legend>span{align-items:flex-start;flex-wrap:wrap}.plot-legend .zh-full{flex-basis:100%;margin-top:1px}
+svg .zh-svg{fill:currentColor;font-size:10px}.g-plot svg text{color:var(--muted)}
+html{scroll-padding-top:calc(var(--header-height,64px) + 12px)}
+@media(max-width:900px){.rail.open{top:var(--header-height,64px);bottom:0;inset-inline:0;max-height:calc(100vh - var(--header-height,64px))}}
+@media(max-width:560px){.top-in .page-tools{order:3;flex-basis:100%;margin-left:0;justify-content:flex-end;padding-bottom:3px;gap:14px}.top-in{row-gap:6px}}
+@media(prefers-color-scheme:dark){.topswitch input{background:var(--panel);border-color:var(--line)}.topswitch input:after{background:var(--fg)}}
+@media print{.page-tools{display:none}}
+</style><style>:root{--tone-d5c6ca:#d5c6ca;--tone-eee6e8:#eee6e8;--tone-77777755:#77777755}</style><style>svg .a-faded{opacity:.28}.map .mbox{min-width:0}</style><style>.is-ok{border-color:var(--accent);background:var(--tint);opacity:1;font-weight:700}.is-no{text-decoration:line-through;opacity:.7}</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dwlHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dwl);fill-opacity:.12"/><rect width="2.2" height="6" style="fill:var(--dwl);fill-opacity:.75"/></pattern></defs></svg>
+<header class="top"><div class="top-in">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Final exams</a><span>/</span><b>Economics · Final review</b></nav>
+<button class="toc-btn" type="button" id="tocBtn" aria-expanded="false" aria-controls="rail">Contents</button>
+<nav aria-label="Sessions" class="sessions"><a class="pill" href="#s7">S7</a><a class="pill" href="#s8">S8</a><a class="pill" href="#s9">S9</a><a class="pill" href="#s10">S10</a><a class="pill" href="#s11">S11</a><a class="pill" href="#s12">S12</a></nav>
+<div aria-label="Reading tools" class="page-tools" role="group"><label class="topswitch" for="zhToggle" title="完整中文對照；英文與原有短註解保留"><input aria-label="顯示完整繁體中文對照" id="zhToggle" role="switch" type="checkbox"/>中文 <span id="zhModeLabel">OFF</span></label><button aria-pressed="false" class="practice-toggle" id="practiceToggle" title="Show or hide short questions within chapters" type="button">Practice mode <span class="mode-state" id="practiceState">Off</span><span class="zh-full" lang="zh-Hant">練習模式：關閉</span></button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside>
+<main><article class="doc"><div class="hero"><p class="kick">MGMG515 · Final exam review<span class="zh-full" lang="zh-Hant">MGMG515 · 期末考複習</span></p><h1>Final Review: Sessions 7–12<span class="zh-full" lang="zh-Hant">期末複習：第 7–12 堂</span></h1><p class="lead">Everything after the midterm on one page, in session order. Sections marked ★ are the comparisons and cause-and-effect tables to know best: what moves each curve, what moves interest rates, and how the central bank and the government respond. They also match the four final exam questions.<span class="zh-full" lang="zh-Hant">期中考之後的內容全部放在這一頁，照堂次排列。標 ★ 的是最要熟的比較和因果表：什麼移動哪條線、什麼讓利率變動、央行和政府怎麼回應，也對應期末四題。</span></p></div>
+<h2 id="map">The big picture<span class="zh-full" lang="zh-Hant">整體架構</span></h2>
+<div class="map"><div class="mcol"><div class="mbox ask"><b>Long run: S7<span class="zh-full" lang="zh-Hant">長期：S7</span></b><span>How rich a country gets depends on capital, ideas and institutions. This sets potential growth, the LRAS line.<span class="zh-full" lang="zh-Hant">國家能多富有，取決於資本、技術和制度。這決定潛在成長，也就是 LRAS。</span></span></div></div><div class="marrow">→</div><div class="mcol"><div class="mbox"><b>Plumbing: S8, S9<span class="zh-full" lang="zh-Hant">管線：S8、S9</span></b><span>The financial system prices money over time (the interest rate). Money growth sets long-run inflation (M × V = P × Y).<span class="zh-full" lang="zh-Hant">金融體系為「跨時間的錢」定價（利率）。貨幣成長決定長期通膨（M × V = P × Y）。</span></span></div><div class="mbox"><b>Short run: S10<span class="zh-full" lang="zh-Hant">短期：S10</span></b><span>Spending shocks move AD; real shocks move LRAS. Sticky wages let spending change growth for a while.<span class="zh-full" lang="zh-Hant">支出衝擊移動 AD；實質衝擊移動 LRAS。工資僵固讓支出能暫時改變成長。</span></span></div></div><div class="marrow">→</div><div class="mcol"><div class="mbox good"><b>Policy: S11, S12<span class="zh-full" lang="zh-Hant">政策：S11、S12</span></b><span>Monetary policy moves AD through M. Fiscal policy moves AD through v. Neither can fix a real shock.<span class="zh-full" lang="zh-Hant">貨幣政策透過 M 移動 AD，財政政策透過 v 移動 AD。兩者都修不好實質衝擊。</span></span></div></div></div>
+<p class="key">One sentence holds most of the course: <b>spending changes growth only in the short run; in the long run growth comes from real things, and money only decides inflation.</b> Almost every final question is a version of "which curve moved, what happens now, and what happens later?"<span class="zh-full" lang="zh-Hant">整門課幾乎可以濃縮成一句話：支出只在短期改變成長；長期成長來自實質因素，錢只決定通膨。期末大部分題目都是「哪條線動了、現在會怎樣、之後會怎樣」的變化題。</span></p>
+<h2 id="s7">★ 1. Session 7 · GDP and economic growth<span class="zh-full" lang="zh-Hant">1. 第 7 堂 · GDP 與經濟成長</span></h2>
+<dl class="cdef"><dt>GDP <span class="zh">GDP</span></dt><dd>Market value of all <b>final</b> goods and services produced <b>within a country</b> in a year. Count the bread, not the flour. Capital goods (a tractor) count. Used goods and share trades do not. A Korean factory in Chonburi counts for Thailand; Thais' income abroad is GNI.<span class="zh-full" lang="zh-Hant">一國境內一年內生產的所有「最終」商品與服務的市場價值。算麵包，不算麵粉。資本財（曳引機）要算。二手貨和買賣股票不算。韓國在春武里的工廠算泰國 GDP；泰國人在國外賺的是 GNI。</span></dd><dt>Y = C + I + G + NX <span class="zh">支出四分法</span></dt><dd>C consumption (largest, ~63% of US GDP); I = <b>new capital goods</b>, not buying shares; G = government purchases, not pensions or other transfers; NX = exports − imports. Imports are subtracted because they were made abroad, not because they are bad.<span class="zh-full" lang="zh-Hant">C 消費（最大，約占美國 GDP 63%）；I 是「新的資本財」，不是買股票；G 是政府購買，不含退休金等移轉支付；NX = 出口 − 進口。減掉進口是因為它在國外生產，不是因為進口不好。</span></dd><dt>Nominal vs real GDP <span class="zh">名目 vs 實質 GDP</span></dt><dd>Nominal uses this year's prices; real uses fixed base-year prices, so it shows whether we produced more. Deflator = nominal ÷ real × 100. Real growth ≈ nominal growth − inflation.<span class="zh-full" lang="zh-Hant">名目用當年價格；實質用固定基期價格，才看得出產量有沒有變多。平減指數 = 名目 ÷ 實質 × 100。實質成長 ≈ 名目成長 − 通膨。</span></dd><dt>GDP per capita <span class="zh">每人 GDP</span></dt><dd>Real GDP ÷ population. Indonesia's economy is the biggest in ASEAN, but spread over a huge population. It misses distribution (Nigeria vs Honduras), leisure, home work and pollution, yet good things tend to come with it.<span class="zh-full" lang="zh-Hant">實質 GDP ÷ 人口。印尼經濟是東協最大，但分給很多人。它看不到分配（奈及利亞 vs 宏都拉斯）、休閒、家務、污染，但好東西通常跟著它一起來。</span></dd><dt>PPP <span class="zh">購買力平價</span></dt><dd>Value every country's output at the same prices. PPP rate = local price of the basket ÷ US price (฿1,200 ÷ $100 = ฿12/$). Use PPP to compare living standards; use market rates for buying oil, chips or paying foreign debt.<span class="zh-full" lang="zh-Hant">用同一套價格衡量各國產出。PPP 匯率 = 一籃商品的本地價格 ÷ 美國價格（฿1,200 ÷ $100 = ฿12/$）。比生活水準用 PPP；比買石油、晶片或還外債用市場匯率。</span></dd><dt>Balassa-Samuelson <span class="zh">巴拉薩－薩繆爾森效應</span></dt><dd>Tradable goods are pulled to one price by arbitrage. Services cannot move, and their price follows local wages. High productivity in factories → high wages → barber's opportunity cost up → haircuts dear. So poor countries have a lower price level.<span class="zh-full" lang="zh-Hant">可貿易品被套利拉成同價；服務搬不走，價格跟著本地工資。工廠生產力高 → 工資高 → 理髮師機會成本高 → 理髮變貴。所以窮國物價水準較低。</span></dd><dt>Rule of 70 <span class="zh">70 法則</span></dt><dd>Years to double ≈ 70 ÷ growth %. 2% → 35 years, 7% → 10 years. Japan (about 8.5% a year) went from half of Argentina's living standard in 1950 to twice it by 2015.<span class="zh-full" lang="zh-Hant">翻倍年數 ≈ 70 ÷ 成長率%。2% → 35 年，7% → 10 年。日本（每年約 8.5%）從 1950 年只有阿根廷一半，到 2015 年變成兩倍。</span></dd><dt>Catch-up growth <span class="zh">追趕成長</span></dt><dd>Poor countries can copy existing technology and add capital where it is scarce, so they can grow faster. Possible, not automatic.<span class="zh-full" lang="zh-Hant">窮國可以模仿現有技術、在資本稀少處增加資本，所以能長更快。是可能，不是必然。</span></dd></dl>
+<h3 id="s7-layers">★ Why some countries are rich: the Puzzle of Growth in layers<span class="zh-full" lang="zh-Hant">為什麼有些國家富有：成長之謎分層回答</span></h3>
+<div class="tbl"><table><thead><tr><th>Layer<span class="zh-full" lang="zh-Hant">層次</span></th><th>Answer<span class="zh-full" lang="zh-Hant">答案</span></th><th>Case<span class="zh-full" lang="zh-Hant">例子</span></th></tr></thead><tbody><tr><td>1 · Immediate<span class="zh-full" lang="zh-Hant">1 · 直接原因</span></td><td>Productive workers: physical capital, human capital, technology, organized by entrepreneurs.<span class="zh-full" lang="zh-Hant">有生產力的勞工：實體資本、人力資本、技術，由企業家組織起來。</span></td><td>Japan, Korea, China catching up<span class="zh-full" lang="zh-Hant">日本、韓國、中國追趕</span></td></tr><tr><td>2 · Incentives<span class="zh-full" lang="zh-Hant">2 · 誘因</span></td><td>People build those factors only if they keep the reward.<span class="zh-full" lang="zh-Hant">人只有在能保有成果時才會累積這些要素。</span></td><td>Potato test: on a 100-person collective, one more bag gives you 1/100 bag<span class="zh-full" lang="zh-Hant">馬鈴薯測試：100 人集體農場，多種一袋只拿到 1/100 袋</span></td></tr><tr><td>3 · Institutions<span class="zh-full" lang="zh-Hant">3 · 制度</span></td><td>Property rights, honest government, political stability, dependable legal system, competitive and open markets.<span class="zh-full" lang="zh-Hant">財產權、誠實政府、政治穩定、可靠的法律制度、競爭開放的市場。</span></td><td>North vs South Korea; Mumbai café (10–12 licenses, no bribes, 3 months closed)<span class="zh-full" lang="zh-Hant">南北韓；孟買咖啡館（10–12 張許可、不行賄、關了 3 個月）</span></td></tr><tr><td>4 · Ultimate<span class="zh-full" lang="zh-Hant">4 · 根本原因</span></td><td>History, ideas, culture, geography, luck. Being landlocked is a "natural tariff".<span class="zh-full" lang="zh-Hant">歷史、思想、文化、地理、運氣。內陸國像被課「天然關稅」。</span></td><td>US founding; coasts and rivers<span class="zh-full" lang="zh-Hant">美國建國；海岸與河流</span></td></tr></tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>先會量（實質、每人、PPP），再會比（差距約 90 倍），最後會解釋：差距來自長期成長率，成長率來自誘因，誘因來自五大制度。答題時一層一層往下問「為什麼」。</span></p>
+<h2 id="s8">2. Session 8 · The financial system<span class="zh-full" lang="zh-Hant">2. 第 8 堂 · 金融體系</span></h2>
+<dl class="cdef"><dt>Why people save and borrow <span class="zh">為什麼存錢和借錢</span></dt><dd>Life-cycle theory: borrow when young, save in working years, dissave when retired, to smooth consumption. Also time preference, nudges (default enrolment) and big investments.<span class="zh-full" lang="zh-Hant">生命週期理論：年輕借、工作時存、退休時花，讓消費平滑。另外還有時間偏好、推力（預設加入退休計畫）和大筆投資。</span></dd><dt>Loanable funds market <span class="zh">可貸資金市場</span></dt><dd>Supply of savings slopes up, demand to borrow slopes down, the interest rate is the price. The rate that matters for decisions is the real rate.<span class="zh-full" lang="zh-Hant">儲蓄供給正斜率、借款需求負斜率，利率是價格。真正影響決策的是實質利率。</span></dd><dt>Banks <span class="zh">銀行</span></dt><dd>Pay interest, screen borrowers, pool and spread risk, keep fractional reserves; earn the spread (2% deposit, 7% loan). They turn deposits you can withdraw today into long loans (liquidity and maturity transformation). Useful and fragile: open to runs even when sound (Diamond and Dybvig, Nobel 2022).<span class="zh-full" lang="zh-Hant">付利息、篩選借款人、匯集並分散風險、只留部分準備；賺利差（存款 2%、放款 7%）。它把隨時可領的存款變成長期貸款（流動性與期限轉換）。有用但脆弱：就算體質好也可能被擠兌（Diamond 與 Dybvig，2022 諾貝爾）。</span></dd><dt>Stocks <span class="zh">股票</span></dt><dd>Ownership. Only the primary market (IPO, new issues) gives the firm money; secondary trading on the SET only changes owners. Buying shares is not "I" in GDP.<span class="zh-full" lang="zh-Hant">所有權。只有初級市場（IPO、新股）讓公司拿到錢；在 SET 的次級交易只是換手。買股票不是 GDP 裡的 I。</span></dd><dt>Bonds <span class="zh">債券</span></dt><dd>An IOU. Bondholders are lenders and are paid before shareholders. Main risk: default. Ratings AAA to D; below BBB− is junk. Riskier borrowers pay higher yields; equally risky assets pay the same return.<span class="zh-full" lang="zh-Hant">借據。債券持有人是放款人，比股東先拿錢。主要風險是違約。評等從 AAA 到 D，BBB− 以下是垃圾債。風險越高殖利率越高；同樣風險的資產報酬相同。</span></dd><dt>Crowding out <span class="zh">排擠效果</span></dt><dd>Government borrowing shifts D right and raises the rate (7% → 9%). Saving rises by 50 (so consumption falls 50) and private investment falls by 50. Smaller in a recession or with foreign savers.<span class="zh-full" lang="zh-Hant">政府借錢讓 D 右移、利率上升（7% → 9%）。儲蓄增加 50（所以消費減 50），民間投資減 50。衰退時或有外國資金時排擠較小。</span></dd></dl>
+<figure class="fig"><svg viewBox="0 0 520 345" role="img" aria-label="Loanable funds crowding out">
+<g class="ax"><line x1="60" y1="300" x2="480" y2="300"/><line x1="60" y1="300" x2="60" y2="40"/></g>
+<text class="axl" x="480" y="338" text-anchor="end">Quantity of loanable funds ($bn)</text><text class="axl" x="66" y="36">Interest rate (%)</text>
+<g class="tk"><text x="240" y="316">150</text><text x="300" y="316">200</text><text x="360" y="316">250</text><text x="52" y="164" text-anchor="end">7</text><text x="52" y="124" text-anchor="end">9</text></g>
+<line class="sr" x1="180" y1="240" x2="450" y2="60"/><text class="lb sr-t" x="452" y="58">S (savings)</text>
+<line class="ad old" x1="180" y1="80" x2="450" y2="260"/><text class="lb ad-t" x="400" y="248">D₁ private</text>
+<line class="ad" x1="300" y1="80" x2="480" y2="200"/><text class="lb ad-t" x="310" y="72">D₂ = D₁ + gov 100</text>
+<line class="gd" x1="60" y1="160" x2="300" y2="160"/><line class="gd" x1="60" y1="120" x2="360" y2="120"/>
+<line class="gd" x1="300" y1="160" x2="300" y2="300"/><line class="gd" x1="360" y1="120" x2="360" y2="300"/><line class="gd" x1="240" y1="120" x2="240" y2="300"/>
+<g class="pt"><circle cx="300" cy="160" r="5"/><circle cx="360" cy="120" r="5"/><circle cx="240" cy="120" r="4"/></g>
+<text class="pl" x="308" y="176">E₁</text><text class="pl" x="366" y="114">E₂</text><text class="pl" x="150" y="112">private at 9%</text>
+</svg><figcaption>Government borrows 100: rate 7% → 9%. Total lending 200 → 250, private borrowing 200 → 150.<span class="zh-full" lang="zh-Hant">政府借 100：利率 7% → 9%。總借貸 200 → 250，民間借款 200 → 150。</span></figcaption></figure>
+<h3 id="rates-market">★ What moves the market interest rate: loanable funds<span class="zh-full" lang="zh-Hant">什麼移動市場利率：可貸資金市場</span></h3>
+<p>First ask: does the event change how much people want to <b>save</b> (shift S) or how much they want to <b>borrow</b> (shift D)? The government is a borrower, so its borrowing shifts D.<span class="zh-full" lang="zh-Hant">先問：這件事改變的是大家想「存」多少（移 S），還是想「借」多少（移 D）？政府是借款人，所以政府借錢是移 D。</span></p>
+<div class="tbl"><table><thead><tr><th>Event<span class="zh-full" lang="zh-Hant">事件</span></th><th>Curve<span class="zh-full" lang="zh-Hant">哪條線</span></th><th>Interest rate<span class="zh-full" lang="zh-Hant">利率</span></th><th>Quantity lent<span class="zh-full" lang="zh-Hant">借貸量</span></th><th>Why<span class="zh-full" lang="zh-Hant">為什麼</span></th></tr></thead><tbody><tr><td>Households save more (ageing Thailand, South Korea, China)<span class="zh-full" lang="zh-Hant">家庭存更多（泰國高齡化、南韓、中國）</span></td><td>S right<span class="zh-full" lang="zh-Hant">S 右移</span></td><td><b class="dn">↓</b></td><td><b class="up">↑</b></td><td>More money on offer makes borrowing cheaper.<span class="zh-full" lang="zh-Hant">可借的錢變多，借錢變便宜。</span></td></tr><tr><td>Households save less (spend now)<span class="zh-full" lang="zh-Hant">家庭存更少（現在就花）</span></td><td>S left<span class="zh-full" lang="zh-Hant">S 左移</span></td><td><b class="up">↑</b></td><td><b class="dn">↓</b></td><td>Less money on offer.<span class="zh-full" lang="zh-Hant">可借的錢變少。</span></td></tr><tr><td>Firms become optimistic, new projects look profitable<span class="zh-full" lang="zh-Hant">企業變樂觀，新投資看起來有賺頭</span></td><td>D right<span class="zh-full" lang="zh-Hant">D 右移</span></td><td><b class="up">↑</b></td><td><b class="up">↑</b></td><td>More people want to borrow.<span class="zh-full" lang="zh-Hant">想借錢的人變多。</span></td></tr><tr><td>Firms become pessimistic (weaker exports)<span class="zh-full" lang="zh-Hant">企業變悲觀（出口變差）</span></td><td>D left<span class="zh-full" lang="zh-Hant">D 左移</span></td><td><b class="dn">↓</b></td><td><b class="dn">↓</b></td><td>Fewer projects worth borrowing for.<span class="zh-full" lang="zh-Hant">值得借錢去做的計畫變少。</span></td></tr><tr><td>Government gives an investment tax credit<span class="zh-full" lang="zh-Hant">政府給投資抵稅</span></td><td>D right<span class="zh-full" lang="zh-Hant">D 右移</span></td><td><b class="up">↑</b></td><td><b class="up">↑</b></td><td>Projects pay more after tax, so firms borrow more.<span class="zh-full" lang="zh-Hant">計畫稅後更賺錢，企業借更多。</span></td></tr><tr><td>Government runs a deficit and borrows<span class="zh-full" lang="zh-Hant">政府赤字、舉債</span></td><td>D right<span class="zh-full" lang="zh-Hant">D 右移</span></td><td><b class="up">↑</b></td><td>Total ↑, private ↓<span class="zh-full" lang="zh-Hant">總量 ↑，民間 ↓</span></td><td>Crowding out: 100 of government borrowing pushes the rate from 7% to 9% and displaces 50 of investment and 50 of consumption.<span class="zh-full" lang="zh-Hant">排擠效果：政府借 100，利率從 7% 升到 9%，擠掉 50 的投資和 50 的消費。</span></td></tr><tr><td>Inflation is expected to rise<span class="zh-full" lang="zh-Hant">預期通膨上升</span></td><td>Lenders add it on<span class="zh-full" lang="zh-Hant">放款人加碼</span></td><td>Nominal <b class="up">↑</b><span class="zh-full" lang="zh-Hant">名目 <b class="up">↑</b></span></td><td>–</td><td>Fisher effect: expect 10% inflation, want 5% real, so charge 15%.<span class="zh-full" lang="zh-Hant">費雪效果：預期通膨 10%、想要實質 5%，就收 15%。</span></td></tr><tr><td>A borrower's credit rating is cut (A to BBB)<span class="zh-full" lang="zh-Hant">借款人信用評等被調降（A 到 BBB）</span></td><td>That borrower<span class="zh-full" lang="zh-Hant">該借款人</span></td><td>Its rate <b class="up">↑</b><span class="zh-full" lang="zh-Hant">它的利率 <b class="up">↑</b></span></td><td><b class="dn">↓</b></td><td>More default risk must be paid for. Its existing bonds fall in price.<span class="zh-full" lang="zh-Hant">違約風險變高要付更多。它已發行的債券價格下跌。</span></td></tr><tr><td>Loan has collateral (mortgage)<span class="zh-full" lang="zh-Hant">有擔保品的貸款（房貸）</span></td><td>–<span class="zh-full" lang="zh-Hant">–</span></td><td>Lower than unsecured<span class="zh-full" lang="zh-Hant">比無擔保的低</span></td><td>–</td><td>The bank can take the house, so it is less risky.<span class="zh-full" lang="zh-Hant">銀行可以收走房子，風險較低。</span></td></tr><tr><td>Government caps loan rates below the market rate<span class="zh-full" lang="zh-Hant">政府把貸款利率上限訂在市場利率以下</span></td><td>Price ceiling<span class="zh-full" lang="zh-Hant">價格上限</span></td><td>Forced <b class="dn">↓</b><span class="zh-full" lang="zh-Hant">被壓 <b class="dn">↓</b></span></td><td><b class="dn">↓</b></td><td>Shortage of credit: demand 250, supply 150, so actual lending falls 200 to 150. Risky borrowers are shut out.<span class="zh-full" lang="zh-Hant">信用短缺：需求 250、供給 150，實際借貸從 200 降到 150。高風險借款人被排除。</span></td></tr><tr><td>Panic, defaults rising (2008)<span class="zh-full" lang="zh-Hant">恐慌、違約上升（2008）</span></td><td>Lenders flee<span class="zh-full" lang="zh-Hant">放款人逃離</span></td><td>Risky rates <b class="up">↑</b><span class="zh-full" lang="zh-Hant">高風險利率 <b class="up">↑</b></span></td><td><b class="dn">↓</b></td><td>Credit crunch: lenders refuse to roll over short-term loans.<span class="zh-full" lang="zh-Hant">信用緊縮：放款人不再續借短期資金。</span></td></tr></tbody></table></div>
+<p class="key">Bond prices and interest rates move in <b>opposite</b> directions. The face value is fixed, so the only way to offer a higher yield is to sell for less. A $1,000 one-year bond selling for $871 yields 129 ÷ 871 = 14.8%. A high yield is a sign of high risk, not a bargain.<span class="zh-full" lang="zh-Hant">債券價格和利率反方向走。面額固定，所以要給更高殖利率只能賣更便宜。面額 1,000 美元、一年期的債券賣 871，殖利率是 129 ÷ 871 = 14.8%。殖利率高代表風險高，不是撿便宜。</span></p>
+<h3 id="s8-fail">Four reasons the bridges fail<span class="zh-full" lang="zh-Hant">金融橋樑斷掉的四個原因</span></h3>
+<div class="tbl"><table><thead><tr><th>Reason<span class="zh-full" lang="zh-Hant">原因</span></th><th>What it destroys<span class="zh-full" lang="zh-Hant">破壞什麼</span></th><th>Example<span class="zh-full" lang="zh-Hant">例子</span></th></tr></thead><tbody><tr><td>Insecure property rights<span class="zh-full" lang="zh-Hant">財產權不安全</span></td><td>Willingness to save<span class="zh-full" lang="zh-Hant">儲蓄意願</span></td><td>Cyprus seized deposits 2013; Argentina froze them<span class="zh-full" lang="zh-Hant">賽普勒斯 2013 年沒收存款；阿根廷凍結存款</span></td></tr><tr><td>Interest rate controls<span class="zh-full" lang="zh-Hant">利率管制</span></td><td>The price signal → credit shortage<span class="zh-full" lang="zh-Hant">價格訊號 → 信用短缺</span></td><td>Usury cap below the market rate<span class="zh-full" lang="zh-Hant">低於市場利率的高利貸上限</span></td></tr><tr><td>Politicized lending<span class="zh-full" lang="zh-Hant">政治化放款</span></td><td>Screening by merit<span class="zh-full" lang="zh-Hant">依實力篩選</span></td><td>Japan's zombie banks, lost decade<span class="zh-full" lang="zh-Hant">日本殭屍銀行、失落十年</span></td></tr><tr><td>Runs, panics, scandals<span class="zh-full" lang="zh-Hant">擠兌、恐慌、醜聞</span></td><td>Trust<span class="zh-full" lang="zh-Hant">信任</span></td><td>Half of US banks failed in the Depression; Enron, Madoff<span class="zh-full" lang="zh-Hant">大蕭條時近半美國銀行倒閉；Enron、Madoff</span></td></tr></tbody></table></div>
+<p>Fix for runs: deposit insurance (FDIC). Its cost is <b>moral hazard</b>: insured depositors stop watching the bank, so insurance comes with regulation.<span class="zh-full" lang="zh-Hant">擠兌的解方：存款保險（FDIC）。代價是道德風險：有保險的存款人不再盯銀行，所以保險要搭配監理。</span></p>
+<h3 id="s8-2008">The Great Recession: four weights and a nudge<span class="zh-full" lang="zh-Hant">大衰退：四個重物加最後一推</span></h3>
+<div class="tbl"><table><thead><tr><th>Weight<span class="zh-full" lang="zh-Hant">重物</span></th><th>Point<span class="zh-full" lang="zh-Hant">重點</span></th></tr></thead><tbody><tr><td>Homeowner leverage<span class="zh-full" lang="zh-Hant">屋主槓桿</span></td><td>Leverage = mortgage ÷ owner's equity. 20% down: 80,000 ÷ 20,000 = 4. 5% down: 95,000 ÷ 5,000 = 19, so a 5% price fall wipes out the equity (underwater).<span class="zh-full" lang="zh-Hant">槓桿 = 房貸 ÷ 屋主權益。頭期 20%：80,000 ÷ 20,000 = 4。頭期 5%：95,000 ÷ 5,000 = 19，房價跌 5% 權益就歸零（溺水屋）。</span></td></tr><tr><td>Bank leverage<span class="zh-full" lang="zh-Hant">銀行槓桿</span></td><td>Lehman rose from about 20 to 44; a 2.2% fall in assets wipes out equity. Bankrupt 15 Sep 2008. Causes: overconfidence and bonus incentives.<span class="zh-full" lang="zh-Hant">Lehman 從約 20 升到 44；資產跌 2.2% 權益就沒了。2008 年 9 月 15 日破產。原因：過度自信和獎金誘因。</span></td></tr><tr><td>Securitization<span class="zh-full" lang="zh-Hant">證券化</span></td><td>Bundled mortgages rated AA or AAA turned out riskier. A useful tool; the failure was quality, opacity and ratings.<span class="zh-full" lang="zh-Hant">打包的房貸被評 AA、AAA，結果風險更高。工具本身有用，問題在品質、不透明和評等。</span></td></tr><tr><td>Shadow banking<span class="zh-full" lang="zh-Hant">影子銀行</span></td><td>Borrow short, lend long, no deposit insurance. Lenders run fast. 2008 was a run on shadow banks, not ordinary deposits.<span class="zh-full" lang="zh-Hant">借短放長、沒有存款保險，資金一有風吹草動就跑。2008 年是影子銀行被擠兌，不是一般存款。</span></td></tr><tr><td>The nudge<span class="zh-full" lang="zh-Hant">最後一推</span></td><td>House prices fall in 2007 → defaults → securities lose value → banks near insolvency → short-term lenders run → fire sales → credit crunch.<span class="zh-full" lang="zh-Hant">2007 年房價下跌 → 違約 → 證券貶值 → 銀行接近資不抵債 → 短期資金逃跑 → 拋售 → 信用緊縮。</span></td></tr></tbody></table></div>
+<details class="opt"><summary>Optional: personal money and the Thai bond market<span class="zh-full" lang="zh-Hant">選讀：個人理財與泰國債市</span></summary><p><b>Personal money (EMH):</b> prices already reflect public information, past winners rarely repeat (31 of 1,000 coin flippers stay perfect for five years), so buy a diversified, low-fee index fund and avoid your employer's stock (Enron). Diversification removes firm risk, not market risk. Thailand after 1997 built a bond market: 12% → 94% of GDP; about 72% of bonds are government-related.<span class="zh-full" lang="zh-Hant">個人理財（效率市場假說）：價格已反映公開資訊，過去的贏家很少能重複（1,000 個擲硬幣的人裡，約 31 個能五年全對），所以買分散、低費用的指數基金，避免持有自己公司的股票（Enron）。分散化去掉的是個別公司風險，不是整體市場風險。泰國 1997 年後發展債券市場：占 GDP 從 12% 升到 94%，約 72% 是政府相關債券。</span></p></details>
+<p class="hint"><b>中文邏輯</b><span>利率是錢的價格；銀行、債市、股市是把錢從存款人送到借款人的橋。2008 年是四層脆弱疊在一起：屋主槓桿、銀行槓桿、看不懂的證券、沒保險的影子銀行。房價一跌，短期資金一夜抽走，橋就斷了。</span></p>
+<h2 id="s9">3. Session 9 · Inflation and the quantity theory<span class="zh-full" lang="zh-Hant">3. 第 9 堂 · 通膨與貨幣數量學說</span></h2>
+<dl class="cdef"><dt>Inflation, deflation, disinflation <span class="zh">通膨、通縮、通膨放緩</span></dt><dd>Inflation: the average price level rises (the elevator, not one ping pong ball). Deflation: the level falls. Disinflation: inflation slows but prices still rise (US 14% in 1980 → 3% in 1983).<span class="zh-full" lang="zh-Hant">通膨：平均物價上升（電梯上升，不是一顆乒乓球彈高）。通縮：物價水準下降。通膨放緩：通膨變慢但物價仍在漲（美國 1980 年 14% → 1983 年 3%）。</span></dd><dt>CPI and the inflation rate <span class="zh">CPI 與通膨率</span></dt><dd>CPI = weighted average price of a consumer basket (rent counts more than toothbrushes). Inflation = (P₂ − P₁) ÷ P₁ × 100. Index 120 → 126 gives 5%.<span class="zh-full" lang="zh-Hant">CPI = 消費籃的加權平均價格（房租比牙刷權重大）。通膨率 = (P₂ − P₁) ÷ P₁ × 100。指數 120 → 126 就是 5%。</span></dd><dt>M × V = P × Y <span class="zh">M × V = P × Y</span></dt><dd>Money × velocity = price level × real GDP; both sides equal nominal GDP. It is an identity, true by definition. The theory adds the fact that V and Y move slowly, so big lasting inflation comes from M.<span class="zh-full" lang="zh-Hant">貨幣 × 流通速度 = 物價 × 實質 GDP；兩邊都等於名目 GDP。這是恆等式，本身不說因果。理論加上的是：V 和 Y 變動很慢，所以長期大幅通膨來自 M。</span></dd><dt>Growth rule <span class="zh">成長率版本</span></dt><dd>Inflation ≈ money growth + velocity growth − real GDP growth. Money 8%, v 0, growth 3% → about 5%. Thailand: M1 grew ~7% a year 2017–2026 yet inflation stayed low, because output grew and velocity fell.<span class="zh-full" lang="zh-Hant">通膨 ≈ 貨幣成長 + 流通速度成長 − 實質成長。貨幣 8%、v 0、成長 3% → 約 5%。泰國 M1 2017–2026 年每年約成長 7%，通膨卻很低，因為產出成長而且流通速度下降。</span></dd><dt>Three principles <span class="zh">三個原則</span></dt><dd>(1) Money is neutral in the long run. (2) Inflation is "always and everywhere a monetary phenomenon" (Friedman). (3) Central banks control money, so they control inflation. Zimbabwe and Peru: money and prices rose together.<span class="zh-full" lang="zh-Hant">(1) 貨幣長期中立。(2) 通膨「永遠且在任何地方都是貨幣現象」（Friedman）。(3) 央行控制貨幣，所以控制通膨。辛巴威、秘魯：貨幣和物價一起暴漲。</span></dd><dt>Why inflation is costly <span class="zh">通膨為什麼有代價</span></dt><dd>Not because prices rise (wages rise too) but because it is unpredictable: price confusion (signals get noisy), money illusion, arbitrary redistribution, and long-term lending breaks down.<span class="zh-full" lang="zh-Hant">不是因為物價漲（工資也漲），而是因為猜不準：價格混淆（訊號變雜訊）、貨幣幻覺、任意的財富重分配、長期借貸消失。</span></dd><dt>Real interest rate and Fisher effect <span class="zh">實質利率與費雪效果</span></dt><dd>Real = nominal − inflation. 12% mortgage with 10% inflation = 2% real. Nominal rates rise with <b>expected</b> inflation; only surprises redistribute.<span class="zh-full" lang="zh-Hant">實質 = 名目 − 通膨。12% 房貸、通膨 10% = 實質 2%。名目利率會隨「預期」通膨上升；只有意外的部分會重分配財富。</span></dd><dt>Tax on nominal interest <span class="zh">對名目利息課稅</span></dt><dd>Even expected inflation hurts savers: 12% nominal, 9% inflation, 33% tax → 8% after tax → −1% real.<span class="zh-full" lang="zh-Hant">就算通膨被預期到，存款人還是吃虧：名目 12%、通膨 9%、稅 33% → 稅後 8% → 實質 −1%。</span></dd><dt>Why governments inflate <span class="zh">政府為什麼製造通膨</span></dt><dd>As a tax when nothing else works (Zimbabwe), and for a short-run boost (the baker parable). The boost fades once people expect it, and stopping costs a recession (US 1981–82). Stagflation: high inflation and high unemployment together, late 1970s.<span class="zh-full" lang="zh-Hant">當成稅收（辛巴威），以及短期刺激（麵包師寓言）。大家預期到之後刺激就沒了，要停下來還得付出衰退（美國 1981–82）。停滯性通膨：高通膨加高失業，1970 年代末。</span></dd><dt>India 2016 demonetization <span class="zh">印度 2016 廢鈔</span></dt><dd>86% of cash withdrawn overnight: usable M fell suddenly. Activity fell about 3 points in Dec 2016, then recovered. Money is not neutral in the short run. A natural experiment (districts got new notes at different speeds).<span class="zh-full" lang="zh-Hant">一夜收回 86% 現金：可用的 M 突然下降。2016 年 12 月活動下降約 3 個百分點，之後恢復。貨幣短期不中立。這是自然實驗（各地拿到新鈔的速度不同）。</span></dd></dl>
+<p class="hint"><b>中文邏輯</b><span>錢變多、東西沒變多，每張鈔票能買的就變少。P 只有三個來源：M、V、Y；Y 和 V 動不了多少，所以長期大幅通膨幾乎都是印太多錢。通膨可怕的是「猜不到」：意外通膨讓借款人賺、放款人虧。</span></p>
+<h3 id="rates-who">★ Who gains when rates or prices move<span class="zh-full" lang="zh-Hant">利率或物價變動時誰得利</span></h3>
+<div class="tbl"><table><thead><tr><th>Change<span class="zh-full" lang="zh-Hant">變化</span></th><th>Gains<span class="zh-full" lang="zh-Hant">得利</span></th><th>Loses<span class="zh-full" lang="zh-Hant">受損</span></th></tr></thead><tbody><tr><td>Interest rates rise<span class="zh-full" lang="zh-Hant">利率上升</span></td><td>New savers and lenders<span class="zh-full" lang="zh-Hant">新存款人、放款人</span></td><td>Borrowers; holders of existing bonds (prices fall); firms planning investment<span class="zh-full" lang="zh-Hant">借款人；持有舊債券的人（價格下跌）；打算投資的企業</span></td></tr><tr><td>Interest rates fall<span class="zh-full" lang="zh-Hant">利率下降</span></td><td>Borrowers, home buyers, holders of existing bonds<span class="zh-full" lang="zh-Hant">借款人、買房的人、持有舊債券的人</span></td><td>Savers living on interest<span class="zh-full" lang="zh-Hant">靠利息過活的存款人</span></td></tr><tr><td>Inflation <b>higher</b> than expected<span class="zh-full" lang="zh-Hant">通膨<b>高於</b>預期</span></td><td>Borrowers (repay in cheaper money)<span class="zh-full" lang="zh-Hant">借款人（用變薄的錢還債）</span></td><td>Lenders, cash savers, fixed incomes (1946 retiree)<span class="zh-full" lang="zh-Hant">放款人、存現金的人、固定收入者（1946 年退休者）</span></td></tr><tr><td>Inflation <b>lower</b> than expected, or deflation<span class="zh-full" lang="zh-Hant">通膨<b>低於</b>預期或通縮</span></td><td>Lenders (1981 18% mortgage became 13% real)<span class="zh-full" lang="zh-Hant">放款人（1981 年 18% 房貸變成實質 13%）</span></td><td>Borrowers (1893 farmer; 1930s debtors)<span class="zh-full" lang="zh-Hant">借款人（1893 年農夫；1930 年代的債務人）</span></td></tr></tbody></table></div>
+<p class="key">Only <b>unexpected</b> inflation moves wealth around, because lenders already price in what they expect. Indexation (tying payments to the price level) protects both sides.<span class="zh-full" lang="zh-Hant">只有「沒預期到」的通膨才會重分配財富，因為預期到的部分放款人早就算進利率了。指數化（付款跟物價連動）可以保護雙方。</span></p>
+
+<h2 id="s10">★ 4. Session 10 · Business fluctuations: the AD-AS model<span class="zh-full" lang="zh-Hant">4. 第 10 堂 · 景氣波動：AD-AS 模型</span></h2>
+<p class="sub">Draw it the class way: inflation (π) on the vertical axis, real GDP <b>growth</b> on the horizontal axis.<span class="zh-full" lang="zh-Hant">照課堂的畫法：縱軸是通膨率 π，橫軸是實質 GDP「成長率」。</span></p>
+<div class="tbl"><table><thead><tr><th>Curve<span class="zh-full" lang="zh-Hant">曲線</span></th><th>What it means<span class="zh-full" lang="zh-Hant">意思</span></th><th>Shape<span class="zh-full" lang="zh-Hant">形狀</span></th><th>What moves it<span class="zh-full" lang="zh-Hant">什麼會移動它</span></th></tr></thead><tbody><tr><td>AD<span class="zh-full" lang="zh-Hant">AD 總需求</span></td><td>All mixes of inflation and growth that add up to spending growth: M + v = π + g. One pie, two slices.<span class="zh-full" lang="zh-Hant">所有加起來等於支出成長的通膨與成長組合：M + v = π + g。一塊餅切兩塊。</span></td><td>Slopes down<span class="zh-full" lang="zh-Hant">負斜率</span></td><td>Spending growth: money (M) or C, I, G, NX (v).<span class="zh-full" lang="zh-Hant">支出成長：貨幣 M，或 C、I、G、NX（v）。</span></td></tr><tr><td>LRAS<span class="zh-full" lang="zh-Hant">LRAS 長期總供給</span></td><td>Potential (Solow) growth rate, set by capital, labor, ideas and institutions.<span class="zh-full" lang="zh-Hant">潛在（Solow）成長率，由資本、勞動、技術、制度決定。</span></td><td>Vertical<span class="zh-full" lang="zh-Hant">垂直</span></td><td>Real shocks: weather, oil, floods, wars, new technology.<span class="zh-full" lang="zh-Hant">實質衝擊：天氣、石油、水災、戰爭、新技術。</span></td></tr><tr><td>SRAS<span class="zh-full" lang="zh-Hant">SRAS 短期總供給</span></td><td>How growth and inflation move together before expectations catch up. Labeled E(π).<span class="zh-full" lang="zh-Hant">預期還沒跟上之前，成長和通膨一起怎麼動。標上 E(π)。</span></td><td>Slopes up<span class="zh-full" lang="zh-Hant">正斜率</span></td><td>A change in expected inflation only.<span class="zh-full" lang="zh-Hant">只有預期通膨改變。</span></td></tr></tbody></table></div>
+<p class="key"><b>Long-run inflation = spending growth − potential growth.</b> Spending grows 10%, potential is 3%, so inflation is 7%.<span class="zh-full" lang="zh-Hant">長期通膨 = 支出成長 − 潛在成長。支出成長 10%、潛在成長 3%，通膨就是 7%。</span></p>
+<h3 id="adas-table">★ Master table: event → curve → short run → long run<span class="zh-full" lang="zh-Hant">總表：事件 → 曲線 → 短期 → 長期</span></h3>
+<div class="tbl"><table><thead><tr><th>Event<span class="zh-full" lang="zh-Hant">事件</span></th><th>Curve<span class="zh-full" lang="zh-Hant">曲線</span></th><th>Short run<span class="zh-full" lang="zh-Hant">短期</span></th><th>Long run<span class="zh-full" lang="zh-Hant">長期</span></th></tr></thead><tbody><tr><td>Central bank cuts rates / speeds up money<span class="zh-full" lang="zh-Hant">央行降息／加快貨幣成長</span></td><td>AD out<span class="zh-full" lang="zh-Hant">AD 外移</span></td><td>Growth ↑, inflation ↑<span class="zh-full" lang="zh-Hant">成長 ↑、通膨 ↑</span></td><td>Growth back to potential, inflation ↑<span class="zh-full" lang="zh-Hant">成長回到潛在，通膨 ↑</span></td></tr><tr><td>Central bank raises rates / slows money<span class="zh-full" lang="zh-Hant">央行升息／放慢貨幣成長</span></td><td>AD in<span class="zh-full" lang="zh-Hant">AD 內移</span></td><td>Growth ↓, inflation ↓<span class="zh-full" lang="zh-Hant">成長 ↓、通膨 ↓</span></td><td>Growth back to potential, inflation ↓<span class="zh-full" lang="zh-Hant">成長回到潛在，通膨 ↓</span></td></tr><tr><td>Government spends more / cuts taxes<span class="zh-full" lang="zh-Hant">政府加支出／減稅</span></td><td>AD out (via v)<span class="zh-full" lang="zh-Hant">AD 外移（經由 v）</span></td><td>Growth ↑, inflation ↑<span class="zh-full" lang="zh-Hant">成長 ↑、通膨 ↑</span></td><td>Back to the start once spending growth normalizes<span class="zh-full" lang="zh-Hant">支出成長恢復正常後回到原點</span></td></tr><tr><td>Consumers or firms turn fearful (animal spirits)<span class="zh-full" lang="zh-Hant">消費者或企業恐慌（動物本能）</span></td><td>AD in<span class="zh-full" lang="zh-Hant">AD 內移</span></td><td>Growth ↓, inflation ↓<span class="zh-full" lang="zh-Hant">成長 ↓、通膨 ↓</span></td><td>Back to the start<span class="zh-full" lang="zh-Hant">回到原點</span></td></tr><tr><td>Exports or tourism collapse (NX ↓)<span class="zh-full" lang="zh-Hant">出口或觀光崩跌（NX ↓）</span></td><td>AD in<span class="zh-full" lang="zh-Hant">AD 內移</span></td><td>Growth ↓, inflation ↓<span class="zh-full" lang="zh-Hant">成長 ↓、通膨 ↓</span></td><td>Back to the start<span class="zh-full" lang="zh-Hant">回到原點</span></td></tr><tr><td>Drought, oil supply cut, flood<span class="zh-full" lang="zh-Hant">乾旱、石油減產、水災</span></td><td>LRAS left<span class="zh-full" lang="zh-Hant">LRAS 左移</span></td><td>Growth ↓, inflation ↑<span class="zh-full" lang="zh-Hant">成長 ↓、通膨 ↑</span></td><td>Lasts while the damage lasts<span class="zh-full" lang="zh-Hant">損害持續多久就持續多久</span></td></tr><tr><td>New technology, good harvest<span class="zh-full" lang="zh-Hant">新技術、大豐收</span></td><td>LRAS right<span class="zh-full" lang="zh-Hant">LRAS 右移</span></td><td>Growth ↑, inflation ↓<span class="zh-full" lang="zh-Hant">成長 ↑、通膨 ↓</span></td><td>Lasts<span class="zh-full" lang="zh-Hant">持續</span></td></tr></tbody></table></div>
+<p class="key"><b>Shortcut for any shock:</b> growth and inflation move the <b>same</b> way → AD moved. They move in <b>opposite</b> ways → LRAS moved (a real shock).<span class="zh-full" lang="zh-Hant">判斷任何衝擊的捷徑：成長和通膨「同方向」→ AD 動了；「反方向」→ LRAS 動了（實質衝擊）。</span></p>
+<h3 id="adas-graph">★ Graph to know by heart: expansion and contraction<span class="zh-full" lang="zh-Hant">一定要會畫的圖：擴張與緊縮</span></h3>
+<figure class="fig"><svg viewBox="0 0 520 345" role="img" aria-label="AD-AS expansion and contraction A B C D">
+<g class="ax"><line x1="60" y1="300" x2="480" y2="300"/><line x1="60" y1="300" x2="60" y2="20"/></g>
+<text class="axl" x="480" y="338" text-anchor="end">Real GDP growth (%)</text>
+<text class="axl" x="66" y="18">Inflation π (%)</text>
+<g class="tk"><text x="140" y="316">0</text><text x="180" y="316">1</text><text x="260" y="316">3</text><text x="380" y="316">6</text>
+<text x="52" y="244" text-anchor="end">2</text><text x="52" y="184" text-anchor="end">4</text><text x="52" y="94" text-anchor="end">7</text></g>
+<line class="lras" x1="260" y1="28" x2="260" y2="300"/><text class="lb" x="264" y="294">LRAS (3%)</text>
+<line class="ad old" x1="80" y1="105" x2="340" y2="300"/><text class="lb ad-t" x="88" y="98">AD₁ (spending 5%)</text>
+<line class="ad" x1="200" y1="45" x2="460" y2="240"/><text class="lb ad-t" x="372" y="262">AD₂ (spending 10%)</text>
+<line class="sr" x1="140" y1="300" x2="440" y2="150"/><text class="lb sr-t" x="410" y="146">SRAS E(π)=2%</text>
+<line class="sr" x1="140" y1="225" x2="313" y2="30"/><text class="lb sr-t" x="318" y="30">SRAS E(π)=7%</text>
+<g class="pt"><circle cx="260" cy="240" r="5"/><circle cx="380" cy="180" r="5"/><circle cx="260" cy="90" r="5"/><circle cx="180" cy="180" r="5"/></g>
+<text class="pl" x="244" y="258">A (3, 2)</text><text class="pl" x="388" y="176">B (6, 4)</text><text class="pl" x="268" y="86">C (3, 7)</text><text class="pl" x="120" y="176">D (1, 4)</text>
+<line class="gd" x1="60" y1="240" x2="260" y2="240"/><line class="gd" x1="60" y1="180" x2="380" y2="180"/><line class="gd" x1="60" y1="90" x2="260" y2="90"/>
+</svg><figcaption>Expansion A → B → C, then contraction C → D → A. Old AD₁ is dashed.<span class="zh-full" lang="zh-Hant">擴張 A → B → C，再緊縮 C → D → A。舊的 AD₁ 用虛線。</span></figcaption></figure>
+<div class="tbl"><table><thead><tr><th>Point<span class="zh-full" lang="zh-Hant">點</span></th><th>What happened<span class="zh-full" lang="zh-Hant">發生什麼</span></th><th>Growth<span class="zh-full" lang="zh-Hant">成長</span></th><th>Inflation<span class="zh-full" lang="zh-Hant">通膨</span></th></tr></thead><tbody><tr><td>A</td><td>Start. Spending 5%, everyone expects 2% inflation.<span class="zh-full" lang="zh-Hant">起點。支出成長 5%，大家預期通膨 2%。</span></td><td>3%</td><td>2%</td></tr><tr><td>B</td><td>Short run after expansion: spending growth up to 10%, wages still sticky.<span class="zh-full" lang="zh-Hant">擴張後短期：支出成長升到 10%，工資還沒調。</span></td><td>6%</td><td>4%</td></tr><tr><td>C</td><td>Long run: workers and firms raise wages and prices, SRAS shifts up.<span class="zh-full" lang="zh-Hant">長期：勞工和企業調高工資與價格，SRAS 上移。</span></td><td>3%</td><td>7%</td></tr><tr><td>D</td><td>Short run after contraction: spending growth cut back to 5%.<span class="zh-full" lang="zh-Hant">緊縮後短期：支出成長降回 5%。</span></td><td>1%</td><td>4%</td></tr><tr><td>A</td><td>Long run: expectations fall back to 2%.<span class="zh-full" lang="zh-Hant">長期：預期回到 2%。</span></td><td>3%</td><td>2%</td></tr></tbody></table></div>
+<p>Why the economy goes to B first and not straight to C: <b>sticky wages</b>. Managers avoid nominal pay cuts because they hurt morale (Bewley), and people suffer <b>money illusion</b> (a nominal cut stings more than an equal real cut). Nobody can make the whole economy adjust at once, so output moves before prices do.<span class="zh-full" lang="zh-Hant">為什麼經濟先到 B 而不是直接跳到 C：工資僵固。主管不願意砍名目薪水，因為會打擊士氣（Bewley 的調查），而且人有貨幣幻覺（名目減薪比同樣幅度的實質減薪更痛）。沒人能讓整個經濟同時調整，所以產量先動、物價後動。</span></p>
+<h3 id="adas-two">Two shocks at once<span class="zh-full" lang="zh-Hant">兩個衝擊同時發生</span></h3>
+<div class="tbl"><table><thead><tr><th>Case<span class="zh-full" lang="zh-Hant">情況</span></th><th>Shock 1<span class="zh-full" lang="zh-Hant">衝擊 1</span></th><th>Shock 2<span class="zh-full" lang="zh-Hant">衝擊 2</span></th><th>Growth<span class="zh-full" lang="zh-Hant">成長</span></th><th>Inflation<span class="zh-full" lang="zh-Hant">通膨</span></th></tr></thead><tbody><tr><td>New Internet tools + optimism<span class="zh-full" lang="zh-Hant">新網路工具 + 樂觀</span></td><td>LRAS right<span class="zh-full" lang="zh-Hant">LRAS 右移</span></td><td>AD out<span class="zh-full" lang="zh-Hant">AD 外移</span></td><td><b>Up for sure</b><span class="zh-full" lang="zh-Hant"><b>一定上升</b></span></td><td>Depends on sizes<span class="zh-full" lang="zh-Hant">看大小</span></td></tr><tr><td>Great weather + government cuts spending<span class="zh-full" lang="zh-Hant">好天氣 + 政府減支出</span></td><td>LRAS right<span class="zh-full" lang="zh-Hant">LRAS 右移</span></td><td>AD in<span class="zh-full" lang="zh-Hant">AD 內移</span></td><td>Depends on sizes<span class="zh-full" lang="zh-Hant">看大小</span></td><td><b>Down for sure</b><span class="zh-full" lang="zh-Hant"><b>一定下降</b></span></td></tr><tr><td>War cuts oil + central bank slows money<span class="zh-full" lang="zh-Hant">戰爭減少石油 + 央行放慢貨幣</span></td><td>LRAS left<span class="zh-full" lang="zh-Hant">LRAS 左移</span></td><td>AD in<span class="zh-full" lang="zh-Hant">AD 內移</span></td><td><b>Down for sure</b><span class="zh-full" lang="zh-Hant"><b>一定下降</b></span></td><td>Depends on sizes<span class="zh-full" lang="zh-Hant">看大小</span></td></tr></tbody></table></div>
+<p class="note-small">Move one curve at a time. Say which result is certain and which depends on the relative size of the shocks.<span class="zh-full" lang="zh-Hant">一次移一條線。答題時要寫出哪個結果確定、哪個要看衝擊大小。</span></p>
+<h3 id="adas-thai">Thailand's recessions: which shock?<span class="zh-full" lang="zh-Hant">泰國的衰退：哪一種衝擊？</span></h3>
+<div class="tbl"><table><thead><tr><th>Year<span class="zh-full" lang="zh-Hant">年份</span></th><th>Shock<span class="zh-full" lang="zh-Hant">衝擊</span></th><th>Clue<span class="zh-full" lang="zh-Hant">線索</span></th></tr></thead><tbody><tr><td>1998 Asian crisis<span class="zh-full" lang="zh-Hant">1998 亞洲金融危機</span></td><td>Both<span class="zh-full" lang="zh-Hant">兩者都有</span></td><td>Spending collapse and capital flight (AD), plus baht crash raising import prices (close to real).<span class="zh-full" lang="zh-Hant">支出崩跌、資金外逃（AD），加上泰銖崩跌推高進口價格（接近實質衝擊）。</span></td></tr><tr><td>2009 Global crisis<span class="zh-full" lang="zh-Hant">2009 全球金融危機</span></td><td>AD<span class="zh-full" lang="zh-Hant">AD</span></td><td>Growth and inflation both fell; exports collapsed.<span class="zh-full" lang="zh-Hant">成長和通膨一起下降；出口崩跌。</span></td></tr><tr><td>2011 Great flood<span class="zh-full" lang="zh-Hant">2011 大水災</span></td><td>Real (LRAS)<span class="zh-full" lang="zh-Hant">實質（LRAS）</span></td><td>Growth fell while inflation rose; factories shut.<span class="zh-full" lang="zh-Hant">成長下降但通膨上升；工廠停擺。</span></td></tr><tr><td>2014 Political unrest<span class="zh-full" lang="zh-Hant">2014 政治動盪</span></td><td>AD<span class="zh-full" lang="zh-Hant">AD</span></td><td>Growth fell, inflation eased (below zero in 2015).<span class="zh-full" lang="zh-Hant">成長下降、通膨放緩（2015 年轉負）。</span></td></tr><tr><td>2020 COVID-19<span class="zh-full" lang="zh-Hant">2020 新冠疫情</span></td><td>Mainly AD<span class="zh-full" lang="zh-Hant">主要是 AD</span></td><td>Both fell; falling inflation points to spending.<span class="zh-full" lang="zh-Hant">兩者都降；通膨下降表示主要是支出問題。</span></td></tr></tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>一張圖三條線：AD 是支出成長那塊餅，LRAS 是潛在成長（垂直），SRAS 標預期通膨。支出衝擊動 AD，短期成長和通膨同方向，長期回到 LRAS；實質衝擊動 LRAS，成長和通膨反方向，而且會留下來。</span></p><h2 id="s11">5. Session 11 · Monetary policy<span class="zh-full" lang="zh-Hant">5. 第 11 堂 · 貨幣政策</span></h2>
+<dl class="cdef"><dt>Monetary policy <span class="zh">貨幣政策</span></dt><dd>The central bank controlling the money supply to influence the economy (Fed; Bank of Thailand). Long run: more money only raises prices. Short run: sticky prices let it move output.<span class="zh-full" lang="zh-Hant">央行控制貨幣供給以影響經濟（Fed；泰國央行）。長期：錢多只會物價高。短期：物價僵固讓它能影響產出。</span></dd><dt>Three limits <span class="zh">三個限制</span></dt><dd>Incomplete data, a 6–18 month lag, and no direct control (it works through banks, which may stop lending).<span class="zh-full" lang="zh-Hant">資料不完整、6–18 個月的時差、無法直接控制（要透過銀行，而銀行可能不放款）。</span></dd><dt>MB, M1, M2 <span class="zh">MB、M1、M2</span></dt><dd>Monetary base = currency + reserves (the central bank controls this directly). M1 = currency + checkable deposits. M2 = M1 + savings deposits, money market funds, small time deposits.<span class="zh-full" lang="zh-Hant">貨幣基數 = 通貨 + 準備金（央行直接控制）。M1 = 通貨 + 支票存款。M2 = M1 + 儲蓄存款、貨幣市場基金、小額定存。</span></dd><dt>Money multiplier <span class="zh">貨幣乘數</span></dt><dd>1 ÷ reserve ratio is the maximum. 10% → 10, so Grandma's $1,000 cash can become $10,000 of deposits. In practice about 3, and it falls in recessions as banks hold extra reserves and people hold cash.<span class="zh-full" lang="zh-Hant">1 ÷ 準備率是上限。10% → 10，阿嬤的 1,000 元現金最多變成 10,000 元存款。實際約 3，衰退時銀行多留準備、大家多留現金，乘數更小。</span></dd><dt>Federal funds rate <span class="zh">聯邦資金利率</span></dt><dd>The overnight rate on loans of reserves between banks. The Fed steered it with open market operations (target 2.5%, market 2.75% → buy T-bills).<span class="zh-full" lang="zh-Hant">銀行之間隔夜借準備金的利率。Fed 用公開市場操作引導它（目標 2.5%、市場 2.75% → 買國庫券）。</span></dd><dt>Lender of last resort <span class="zh">最後貸款者</span></dt><dd>In a panic depositors cannot tell an insolvent bank (liabilities > assets) from an illiquid one (good assets, no cash). The central bank lends so sound banks are not destroyed; it may rescue insolvent firms because of systemic risk. Price: moral hazard, too big to fail.<span class="zh-full" lang="zh-Hant">恐慌時存款人分不出資不抵債（負債 > 資產）和流動性不足（資產好但沒現金）的銀行。央行借錢給它們，讓健康銀行不被拖垮；因為系統性風險，有時連壞銀行也救。代價：道德風險、大到不能倒。</span></dd><dt>Real shock dilemma <span class="zh">實質衝擊兩難</span></dt><dd>Flood cuts potential growth to −1%. Spending stays at 10% → inflation 11%. Cut spending growth to 6% → inflation 7%. Growth is −1% either way; policy only picks inflation. Inflation data often arrive before the growth data.<span class="zh-full" lang="zh-Hant">水災讓潛在成長降到 −1%。支出維持 10% → 通膨 11%；支出成長降到 6% → 通膨 7%。成長怎樣都是 −1%，政策只能選通膨。通膨資料常比成長資料先出來。</span></dd><dt>Rules vs discretion <span class="zh">規則 vs 裁量</span></dt><dd>Money growth rule (Friedman, ~3%): breaks when velocity falls (1929, 2008). Inflation targeting: BOT 1–3% for 2026, open letter to the Finance Minister if missed. Nominal GDP targeting: would have softened 2008, but needs huge, untested money creation.<span class="zh-full" lang="zh-Hant">貨幣成長規則（Friedman，約 3%）：流通速度下降時失靈（1929、2008）。通膨目標：泰國央行 2026 年 1–3%，沒達成要寫公開信給財長。名目 GDP 目標：可能讓 2008 年溫和些，但需要前所未見的大量印鈔。</span></dd></dl>
+<figure class="fig"><svg viewBox="0 0 520 345" role="img" aria-label="Real shock dilemma">
+<g class="ax"><line x1="60" y1="300" x2="480" y2="300"/><line x1="60" y1="300" x2="60" y2="24"/></g>
+<text class="axl" x="480" y="338" text-anchor="end">Real GDP growth (%)</text><text class="axl" x="66" y="20">Inflation π (%)</text>
+<g class="tk"><text x="110" y="316">−1</text><text x="310" y="316">3</text><text x="52" y="150" text-anchor="end">7</text><text x="52" y="62" text-anchor="end">11</text></g>
+<line class="lras old" x1="310" y1="30" x2="310" y2="300"/><text class="lb" x="314" y="290">LRAS₁ (3%)</text>
+<line class="lras" x1="110" y1="30" x2="110" y2="300"/><text class="lb" x="114" y="290">LRAS₂ (−1%)</text>
+<line class="ad" x1="60" y1="36" x2="460" y2="212"/><text class="lb ad-t" x="360" y="156">AD (spending 10%)</text>
+<line class="ad alt" x1="60" y1="124" x2="460" y2="300"/><text class="lb ad-t" x="330" y="234">AD′ (spending 6%)</text>
+<line class="gd" x1="60" y1="146" x2="310" y2="146"/><line class="gd" x1="60" y1="58" x2="110" y2="58"/>
+<g class="pt"><circle cx="310" cy="146" r="5"/><circle cx="110" cy="58" r="5"/><circle cx="110" cy="146" r="5"/></g>
+<text class="pl" x="318" y="140">A (3, 7)</text><text class="pl" x="118" y="52">keep spending: (−1, 11)</text><text class="pl" x="118" y="140">tighten: (−1, 7)</text>
+</svg><figcaption>A flood shifts LRAS left. Growth ends at −1% whatever the central bank does; it only chooses 11% or 7% inflation.<span class="zh-full" lang="zh-Hant">水災讓 LRAS 左移。不論央行怎麼做，成長都是 −1%；央行只能選通膨 11% 或 7%。</span></figcaption></figure>
+<p class="hint"><b>中文邏輯</b><span>長期錢多只會物價高；短期物價有黏性，錢能暫時推高產出。擴張：A→B 好處先來，C 通膨後到；緊縮：先 D 衰退，再回 A。需求衝擊時降息最合理，但時差、資料、銀行不放款讓央行常做太多或太少；實質衝擊時只能選通膨，救不了成長。</span></p>
+<h3 id="rates-cb">★ Central bank tools: how to cut and how to raise<span class="zh-full" lang="zh-Hant">央行工具：怎麼降息、怎麼升息</span></h3>
+<p>In the growth-rate AD-AS model, "cutting rates" means faster money growth and pushes AD out. "Raising rates" means slower money growth and pulls AD in.<span class="zh-full" lang="zh-Hant">在成長率版 AD-AS 模型裡，「降息」就是貨幣成長加快，AD 往外移；「升息」就是貨幣成長放慢，AD 往內移。</span></p>
+<div class="tbl"><table><thead><tr><th>Tool<span class="zh-full" lang="zh-Hant">工具</span></th><th>To cut rates / stimulate (expansionary)<span class="zh-full" lang="zh-Hant">降息／刺激（擴張）</span></th><th>To raise rates / cool down (contractionary)<span class="zh-full" lang="zh-Hant">升息／降溫（緊縮）</span></th><th>How it works<span class="zh-full" lang="zh-Hant">原理</span></th></tr></thead><tbody><tr><td>Open market operations (before 2008)<span class="zh-full" lang="zh-Hant">公開市場操作（2008 年前）</span></td><td><b>Buy</b> T-bills from banks<span class="zh-full" lang="zh-Hant">向銀行<b>買</b>國庫券</span></td><td><b>Sell</b> T-bills to banks<span class="zh-full" lang="zh-Hant">把國庫券<b>賣</b>給銀行</span></td><td>Buying pays banks with new reserves, so they have more to lend and the overnight rate falls.<span class="zh-full" lang="zh-Hant">買券時用新的準備金付給銀行，銀行可借出的錢變多，隔夜利率下降。</span></td></tr><tr><td>Policy rate target (BOT: 1-day repo rate)<span class="zh-full" lang="zh-Hant">政策利率目標（泰國：一天期附買回利率）</span></td><td>Announce a lower target<span class="zh-full" lang="zh-Hant">宣布較低目標</span></td><td>Announce a higher target<span class="zh-full" lang="zh-Hant">宣布較高目標</span></td><td>Markets often move on the announcement alone, so talk is a tool.<span class="zh-full" lang="zh-Hant">光是宣布市場就常常先動，所以「說話」本身就是工具。</span></td></tr><tr><td>Interest on reserves (after 2008)<span class="zh-full" lang="zh-Hant">準備金付息（2008 年後）</span></td><td>Lower it<span class="zh-full" lang="zh-Hant">調低</span></td><td><b>Raise</b> it (Fed, late 2015)<span class="zh-full" lang="zh-Hant"><b>調高</b>（Fed，2015 年底）</span></td><td>If reserves at the central bank pay more, banks park money there and lend less, so short rates rise.<span class="zh-full" lang="zh-Hant">放在央行的準備金利息變高，銀行就把錢停在那裡、少借出去，短期利率上升。</span></td></tr><tr><td>Repo / reverse repo<span class="zh-full" lang="zh-Hant">附買回／附賣回</span></td><td>Repo: give reserves, take T-bills<span class="zh-full" lang="zh-Hant">附買回：給準備金、收國庫券</span></td><td>Reverse repo: take reserves back<span class="zh-full" lang="zh-Hant">附賣回：把準備金收回</span></td><td>Overnight swaps, like a rolling rental.<span class="zh-full" lang="zh-Hant">隔夜交換，像是不斷續租。</span></td></tr><tr><td>Quantitative easing (QE)<span class="zh-full" lang="zh-Hant">量化寬鬆</span></td><td>Buy long-term bonds and mortgage securities<span class="zh-full" lang="zh-Hant">買長期債券和房貸證券</span></td><td>Stop buying<span class="zh-full" lang="zh-Hant">停止購買</span></td><td>Pushes down long-term rates such as mortgage rates, which T-bill trades barely touch.<span class="zh-full" lang="zh-Hant">壓低房貸等長期利率，這是買賣短期國庫券碰不到的。</span></td></tr><tr><td>Money growth (the model)<span class="zh-full" lang="zh-Hant">貨幣成長（模型）</span></td><td>Faster M growth, AD out<span class="zh-full" lang="zh-Hant">M 成長加快，AD 外移</span></td><td>Slower M growth, AD in<span class="zh-full" lang="zh-Hant">M 成長放慢，AD 內移</span></td><td>Spending growth = M + v.<span class="zh-full" lang="zh-Hant">支出成長 = M + v。</span></td></tr></tbody></table></div>
+<div class="flow"><span>Central bank buys T-bills<span class="zh-full" lang="zh-Hant">央行買國庫券</span></span><i>→</i><span>Bank reserves ↑<span class="zh-full" lang="zh-Hant">銀行準備金 ↑</span></span><i>→</i><span>Overnight rate ↓<span class="zh-full" lang="zh-Hant">隔夜利率 ↓</span></span><i>→</i><span>Loans and mortgages cheaper<span class="zh-full" lang="zh-Hant">貸款和房貸變便宜</span></span><i>→</i><span>C and I ↑<span class="zh-full" lang="zh-Hant">C 和 I ↑</span></span><i>→</i><span>AD shifts out<span class="zh-full" lang="zh-Hant">AD 外移</span></span></div>
+<p class="note-small">Selling runs the chain backwards. Why the tools changed after 2008: excess reserves went from about $2 billion to $2.7 trillion and rates were near zero, so buying a few more T-bills did almost nothing.<span class="zh-full" lang="zh-Hant">賣券就是整條鏈反過來。2008 年後工具會換，是因為超額準備從約 20 億美元暴增到 2.7 兆，利率又接近零，再多買一點國庫券幾乎沒效果。</span></p>
+<h3 id="rates-when">★ When does a central bank raise, cut or hold?<span class="zh-full" lang="zh-Hant">央行什麼時候升息、降息或按兵不動？</span></h3>
+<div class="tbl"><table><thead><tr><th>Situation<span class="zh-full" lang="zh-Hant">情況</span></th><th>Usual move<span class="zh-full" lang="zh-Hant">通常怎麼做</span></th><th>On the graph<span class="zh-full" lang="zh-Hant">圖上</span></th><th>The catch<span class="zh-full" lang="zh-Hant">代價／陷阱</span></th><th>Example<span class="zh-full" lang="zh-Hant">例子</span></th></tr></thead><tbody><tr><td>Inflation high because spending grew too fast<span class="zh-full" lang="zh-Hant">支出成長太快造成高通膨</span></td><td><b>Raise</b> / slow money growth<span class="zh-full" lang="zh-Hant"><b>升息</b>／放慢貨幣成長</span></td><td>AD in: C → D → A<span class="zh-full" lang="zh-Hant">AD 內移：C → D → A</span></td><td>Recession comes first, because expectations adjust slowly.<span class="zh-full" lang="zh-Hant">會先衰退，因為預期調整很慢。</span></td><td>Volcker: inflation above 13% in 1980, 3% by 1983, unemployment near 11% in 1982. Worldwide hikes in 2022.<span class="zh-full" lang="zh-Hant">Volcker：1980 年通膨超過 13%，1983 年降到 3%，1982 年失業率接近 11%。2022 年全球升息。</span></td></tr><tr><td>Spending falls (fear, export collapse)<span class="zh-full" lang="zh-Hant">支出下降（恐慌、出口崩跌）</span></td><td><b>Cut</b> / speed up money<span class="zh-full" lang="zh-Hant"><b>降息</b>／加快貨幣成長</span></td><td>Push AD back out<span class="zh-full" lang="zh-Hant">把 AD 推回去</span></td><td>Data come late, policy takes 6–18 months, banks may not lend. Too little: slow recovery. Too much: overheating, then inflation.<span class="zh-full" lang="zh-Hant">資料慢、效果要 6–18 個月、銀行可能不放款。做太少：復甦慢；做太多：過熱、之後通膨。</span></td><td>2008 fear; the "Goldilocks" problem.<span class="zh-full" lang="zh-Hant">2008 年的恐慌；「剛剛好」的難題。</span></td></tr><tr><td>Real shock: oil price jump, flood<span class="zh-full" lang="zh-Hant">實質衝擊：油價飆漲、水災</span></td><td><b>Dilemma</b>, often hold<span class="zh-full" lang="zh-Hant"><b>兩難</b>，常常按兵不動</span></td><td>LRAS left<span class="zh-full" lang="zh-Hant">LRAS 左移</span></td><td>Raise: inflation lower, growth even weaker. Cut: inflation even higher, growth helped only briefly. Long-run growth is set by the shock either way.<span class="zh-full" lang="zh-Hant">升息：通膨低一點，但成長更差；降息：通膨更高，成長只是暫時好一點。長期成長由衝擊決定，怎樣都一樣。</span></td><td>BOT held 1.00% in Oct 2026 as Middle East energy costs pushed inflation up while growth was weak.<span class="zh-full" lang="zh-Hant">2026 年 10 月泰國央行維持 1.00%：中東能源成本推高通膨，同時成長疲弱。</span></td></tr><tr><td>Asset bubble building<span class="zh-full" lang="zh-Hant">資產泡沫成形</span></td><td>Raising rates is a crude tool<span class="zh-full" lang="zh-Hant">升息是很粗糙的工具</span></td><td>Slows the whole economy<span class="zh-full" lang="zh-Hant">整個經濟都會變慢</span></td><td>Bubbles are hard to see in real time. Tighter lending rules are more targeted.<span class="zh-full" lang="zh-Hant">泡沫事前很難看出來。收緊放款規定比較精準。</span></td><td>Fed kept rates very low to mid-2005; house prices peaked 2006, crashed 2007.<span class="zh-full" lang="zh-Hant">Fed 把利率壓很低到 2005 年中；房價 2006 年見頂、2007 年崩跌。</span></td></tr><tr><td>Financial panic, bank runs<span class="zh-full" lang="zh-Hant">金融恐慌、擠兌</span></td><td>Lender of last resort<span class="zh-full" lang="zh-Hant">最後貸款者</span></td><td>Stops a big AD fall<span class="zh-full" lang="zh-Hant">阻止 AD 大跌</span></td><td>Moral hazard: firms expecting a rescue take more risk.<span class="zh-full" lang="zh-Hant">道德風險：預期會被救的人會冒更大的風險。</span></td><td>2008: commercial paper, AIG.<span class="zh-full" lang="zh-Hant">2008：商業本票、AIG。</span></td></tr><tr><td>Money supply collapsing, deflation<span class="zh-full" lang="zh-Hant">貨幣供給崩落、通縮</span></td><td>Should expand<span class="zh-full" lang="zh-Hant">應該擴張</span></td><td>AD keeps falling if it does not<span class="zh-full" lang="zh-Hant">不做的話 AD 一直往下</span></td><td>Doing too little can be worse than doing too much.<span class="zh-full" lang="zh-Hant">做太少可能比做太多更糟。</span></td><td>Early 1930s: US money fell about a third; the Fed mostly watched.<span class="zh-full" lang="zh-Hant">1930 年代初：美國貨幣減少約三分之一，Fed 幾乎沒動。</span></td></tr><tr><td>Government stimulus pushes inflation above target<span class="zh-full" lang="zh-Hant">政府刺激讓通膨超過目標</span></td><td>May raise<span class="zh-full" lang="zh-Hant">可能升息</span></td><td>AD back in<span class="zh-full" lang="zh-Hant">AD 被拉回</span></td><td>This cancels the stimulus: monetary offset.<span class="zh-full" lang="zh-Hant">這會抵銷刺激：貨幣抵銷。</span></td><td>S12 offsets table.<span class="zh-full" lang="zh-Hant">S12 抵銷表。</span></td></tr><tr><td>Election coming, leaders want a boom<span class="zh-full" lang="zh-Hant">選舉將到，領導人想要景氣</span></td><td>Pressure to <b>cut</b><span class="zh-full" lang="zh-Hant">施壓要<b>降息</b></span></td><td>A → B fast, C later<span class="zh-full" lang="zh-Hant">A → B 很快，C 之後才來</span></td><td>The benefit comes first, the inflation cost later. That is why central banks are kept independent.<span class="zh-full" lang="zh-Hant">好處先來、通膨代價後到，所以央行要獨立。</span></td><td>Trump 2019 ("rocket ship"), Srettha vs BOT 2024.<span class="zh-full" lang="zh-Hant">川普 2019（「像火箭」）、賽塔 2024 施壓泰國央行。</span></td></tr></tbody></table></div>
+<h2 id="s12">6. Session 12 · Fiscal policy<span class="zh-full" lang="zh-Hant">6. 第 12 堂 · 財政政策</span></h2>
+<dl class="cdef"><dt>Fiscal policy <span class="zh">財政政策</span></dt><dd>Government taxes, spending and borrowing used to smooth the cycle. Expansionary: cut taxes, raise spending (US 2009). Contractionary: raise taxes, cut spending to save in a boom.<span class="zh-full" lang="zh-Hant">政府用稅、支出、借錢來平滑景氣。擴張：減稅、加支出（美國 2009）。緊縮：景氣好時加稅、減支出來存錢。</span></dd><dt>Only with idle resources <span class="zh">只在有閒置資源時</span></dt><dd>At full employment a new road pulls workers from other jobs: crowding out, GDP unchanged. In a recession it hires idle workers, so GDP rises, maybe by more than the spending.<span class="zh-full" lang="zh-Hant">充分就業時蓋路只是把人搶過來：排擠，GDP 不變。衰退時雇用閒置的人，GDP 會增加，甚至超過花的錢。</span></dd><dt>Fiscal multiplier <span class="zh">財政乘數</span></dt><dd>Extra rounds of spending: worker eats out, restaurant hires a waiter, waiter spends. If people spend half of each extra baht, 100 → 100 + 50 + 25 + … = 200 (1 ÷ (1 − 0.5)). Real multipliers are smaller and can be negative (Argentina).<span class="zh-full" lang="zh-Hant">一輪一輪的額外支出：工人去吃飯、餐廳多雇服務生、服務生再花錢。如果每多一泰銖花一半，100 → 100 + 50 + 25 + … = 200（1 ÷ (1 − 0.5)）。實際乘數較小，甚至可能是負的（阿根廷）。</span></dd><dt>Through v, not M <span class="zh">透過 v，不是 M</span></dt><dd>Fiscal policy moves AD through velocity (C, I, G, NX). Monetary policy moves AD through money. Velocity changes are always temporary.<span class="zh-full" lang="zh-Hant">財政政策透過流通速度（C、I、G、NX）移動 AD；貨幣政策透過貨幣移動 AD。流通速度的變化一定是暫時的。</span></dd><dt>Timely, targeted, temporary <span class="zh">及時、精準、暫時</span></dt><dd>Lags: recognition → legislative → implementation → effectiveness; few projects are shovel-ready. Hard to hire exactly the unemployed. Less than 20% of the US budget is discretionary; the 2009 stimulus peaked at about 2% of GDP. Thailand's 10,000-baht wallet: slow from promise to payment, widely criticized as poorly targeted.<span class="zh-full" lang="zh-Hant">時差：認知 → 立法 → 執行 → 效果；真正能馬上動工的工程很少。很難剛好雇到失業的人。美國預算不到 20% 可自由裁量；2009 年刺激高峰約 GDP 的 2%。泰國一萬泰銖數位錢包：從承諾到發放很慢，且被批評不夠精準。</span></dd><dt>Automatic stabilizers <span class="zh">自動穩定機制</span></dt><dd>Taxes fall and unemployment benefits rise on their own in a downturn, no new law needed. The fastest fiscal tool; most economists favor them.<span class="zh-full" lang="zh-Hant">景氣差時稅收自動下降、失業給付自動增加，不需新法。最快的財政工具，多數經濟學家支持。</span></dd><dt>Debt danger <span class="zh">債務危險</span></dt><dd>Politicians spend in bad times because they must and in good times because they can. Argentina: distrusted, indebted government spent more, people cut spending by more (over 100% crowding out), debt 150% of GDP, default 2002. Thailand: 68.32% of GDP at end of FY2026 against a 70% ceiling.<span class="zh-full" lang="zh-Hant">政治人物壞時候花錢是不得不，好時候花錢是因為可以。阿根廷：不被信任又負債高的政府加碼支出，民間減少更多（超過 100% 排擠），債務達 GDP 150%，2002 年違約。泰國：2026 財年底 68.32%，上限 70%。</span></dd></dl>
+<h3 id="s12-offsets">Who can cancel a stimulus<span class="zh-full" lang="zh-Hant">誰會抵銷刺激</span></h3>
+<div class="tbl"><table><thead><tr><th>Who<span class="zh-full" lang="zh-Hant">誰</span></th><th>How<span class="zh-full" lang="zh-Hant">怎麼抵銷</span></th><th>Name<span class="zh-full" lang="zh-Hant">名稱</span></th></tr></thead><tbody><tr><td>Central bank<span class="zh-full" lang="zh-Hant">央行</span></td><td>Stimulus raises inflation, so an inflation-targeting central bank tightens and pulls AD back.<span class="zh-full" lang="zh-Hant">刺激推高通膨，以通膨為目標的央行就緊縮，把 AD 拉回來。</span></td><td>Monetary offset<span class="zh-full" lang="zh-Hant">貨幣抵銷</span></td></tr><tr><td>Firms<span class="zh-full" lang="zh-Hant">企業</span></td><td>Government borrowing raises interest rates, so private investment falls: G ↑, I ↓.<span class="zh-full" lang="zh-Hant">政府借錢推高利率，民間投資下降：G ↑、I ↓。</span></td><td>Crowding out<span class="zh-full" lang="zh-Hant">排擠效果</span></td></tr><tr><td>Households<span class="zh-full" lang="zh-Hant">家庭</span></td><td>Save a tax cut to pay expected future taxes, so AD does not move. Fits some people, not most.<span class="zh-full" lang="zh-Hant">把減稅存起來準備以後繳稅，所以 AD 不動。只適用部分人。</span></td><td>Ricardian equivalence<span class="zh-full" lang="zh-Hant">李嘉圖等價</span></td></tr></tbody></table></div>
+<h3 id="s12-vs">★ Monetary vs fiscal policy<span class="zh-full" lang="zh-Hant">貨幣政策 vs 財政政策</span></h3>
+<div class="tbl"><table><thead><tr><th></th><th>Monetary<span class="zh-full" lang="zh-Hant">貨幣政策</span></th><th>Fiscal<span class="zh-full" lang="zh-Hant">財政政策</span></th></tr></thead><tbody><tr><td>Moves AD through<span class="zh-full" lang="zh-Hant">AD 透過什麼移動</span></td><td>M<span class="zh-full" lang="zh-Hant">M</span></td><td>v (C, I, G, NX)<span class="zh-full" lang="zh-Hant">v（C、I、G、NX）</span></td></tr><tr><td>Who acts<span class="zh-full" lang="zh-Hant">誰執行</span></td><td>Central bank<span class="zh-full" lang="zh-Hant">央行</span></td><td>Government and parliament<span class="zh-full" lang="zh-Hant">政府與國會</span></td></tr><tr><td>Tools<span class="zh-full" lang="zh-Hant">工具</span></td><td>Policy rate, OMO, QE, interest on reserves, repos, lender of last resort<span class="zh-full" lang="zh-Hant">政策利率、公開市場操作、QE、準備金付息、附買回、最後貸款者</span></td><td>Spending, taxes, borrowing<span class="zh-full" lang="zh-Hant">支出、稅、借錢</span></td></tr><tr><td>Lag<span class="zh-full" lang="zh-Hant">時差</span></td><td>6–18 months<span class="zh-full" lang="zh-Hant">6–18 個月</span></td><td>New spending: years<span class="zh-full" lang="zh-Hant">新支出：好幾年</span></td></tr><tr><td>Fastest version<span class="zh-full" lang="zh-Hant">最快的方式</span></td><td>Communication<span class="zh-full" lang="zh-Hant">溝通／宣布</span></td><td>Automatic stabilizers<span class="zh-full" lang="zh-Hant">自動穩定機制</span></td></tr><tr><td>Against a real shock<span class="zh-full" lang="zh-Hant">對實質衝擊</span></td><td>Fight inflation or growth, not both<span class="zh-full" lang="zh-Hant">只能顧通膨或成長其中一個</span></td><td>Mostly adds inflation<span class="zh-full" lang="zh-Hant">多半只增加通膨</span></td></tr><tr><td>Cancelled by<span class="zh-full" lang="zh-Hant">被誰抵銷</span></td><td>Banks not lending, people hoarding cash<span class="zh-full" lang="zh-Hant">銀行不放款、大家囤現金</span></td><td>Central bank, higher rates, savers<span class="zh-full" lang="zh-Hant">央行、利率上升、存錢的人</span></td></tr><tr><td>Danger of overuse<span class="zh-full" lang="zh-Hant">用過頭的危險</span></td><td>Inflation (1970s), bubbles (2000s)<span class="zh-full" lang="zh-Hant">通膨（1970 年代）、泡沫（2000 年代）</span></td><td>Debt and default (Argentina)<span class="zh-full" lang="zh-Hant">債務與違約（阿根廷）</span></td></tr><tr><td>School that favors it<span class="zh-full" lang="zh-Hant">支持的學派</span></td><td>Monetarists: steady rule<span class="zh-full" lang="zh-Hant">貨幣學派：穩定規則</span></td><td>Keynesians: active spending<span class="zh-full" lang="zh-Hant">凱因斯學派：積極支出</span></td></tr></tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>衰退、資源閒置、需求衝擊時，政府花錢最有用；充分就業或實質衝擊時，花錢只會排擠或變成通膨。好刺激要及時、精準、暫時；自動穩定機制最快。會被三種人抵銷：央行（貨幣抵銷）、企業（排擠）、家庭（李嘉圖等價）。債務太高、信用太差時，花越多大家越怕，像阿根廷。</span></p>
+<h3 id="adas-theories">★ Three schools: what causes recessions?<span class="zh-full" lang="zh-Hant">三個學派：衰退從哪裡來？</span></h3>
+<div class="tbl"><table><thead><tr><th>School<span class="zh-full" lang="zh-Hant">學派</span></th><th>Main cause<span class="zh-full" lang="zh-Hant">主要原因</span></th><th>Cure<span class="zh-full" lang="zh-Hant">解方</span></th><th>Weak spot<span class="zh-full" lang="zh-Hant">弱點</span></th></tr></thead><tbody><tr><td>Real business cycle (S10)<span class="zh-full" lang="zh-Hant">實質景氣循環（S10）</span></td><td>Supply shocks: oil, weather, technology. "Real" = not monetary.<span class="zh-full" lang="zh-Hant">供給衝擊：石油、天氣、技術。「實質」= 不是貨幣。</span></td><td>Avoid risk ahead, make the economy flexible.<span class="zh-full" lang="zh-Hant">事先避險、讓經濟有彈性。</span></td><td>Misses money and credit cycles; hard to explain high unemployment.<span class="zh-full" lang="zh-Hant">解釋不了貨幣與信用造成的循環；難解釋高失業。</span></td></tr><tr><td>Monetarists (S11)<span class="zh-full" lang="zh-Hant">貨幣學派（S11）</span></td><td>Money growth too fast (1970s) or too slow (1930s).<span class="zh-full" lang="zh-Hant">貨幣成長太快（1970 年代）或太慢（1930 年代）。</span></td><td>Steady money growth rule, about 2–3% a year (Friedman).<span class="zh-full" lang="zh-Hant">穩定的貨幣成長規則，每年約 2–3%（Friedman）。</span></td><td>Velocity falls in crises; which money?; too rigid.<span class="zh-full" lang="zh-Hant">危機時流通速度下降；要盯哪種貨幣？；太僵硬。</span></td></tr><tr><td>Keynesians (S12)<span class="zh-full" lang="zh-Hant">凱因斯學派（S12）</span></td><td>Falls in aggregate demand, made worse by sticky wages.<span class="zh-full" lang="zh-Hant">總需求下降，工資僵固讓它更嚴重。</span></td><td>Active policy: easy money plus deficit spending on public works.<span class="zh-full" lang="zh-Hant">積極政策：寬鬆貨幣加赤字支出做公共建設。</span></td><td>Why did AD fall?; stagflation in the 1970s; debt piles up.<span class="zh-full" lang="zh-Hant">沒解釋 AD 為何下降；1970 年代停滯性通膨；債務累積。</span></td></tr></tbody></table></div>
+
+<h2 id="rates">★ 7. Putting it together: what moves interest rates<span class="zh-full" lang="zh-Hant">7. 整合：什麼讓利率上升或下降</span></h2>
+<p class="sub">There are three separate stories behind "interest rates went up". Name the right one in your answer. Each story is covered in its session above: <a href="#rates-market">loanable funds</a> (S8), <a href="#s9">expected inflation</a> (S9) and <a href="#rates-cb">central bank tools</a> (S11).<span class="zh-full" lang="zh-Hant">「利率上升」背後有三種不同的故事，答題時要說清楚是哪一種。</span></p>
+<div class="tbl"><table><thead><tr><th>Story<span class="zh-full" lang="zh-Hant">故事</span></th><th>Who sets the rate<span class="zh-full" lang="zh-Hant">誰決定利率</span></th><th>Session<span class="zh-full" lang="zh-Hant">堂次</span></th></tr></thead><tbody><tr><td>Market forces<span class="zh-full" lang="zh-Hant">市場力量</span></td><td>Savers and borrowers meet in the market for loanable funds. The rate is the price of borrowing.<span class="zh-full" lang="zh-Hant">存錢的人和借錢的人在可貸資金市場相遇，利率就是借錢的價格。</span></td><td>S8</td></tr><tr><td>Central bank policy<span class="zh-full" lang="zh-Hant">央行政策</span></td><td>The central bank steers a short-term rate (the US federal funds rate, Thailand's 1-day repo rate) with its tools.<span class="zh-full" lang="zh-Hant">央行用工具引導短期利率（美國聯邦資金利率、泰國一天期附買回利率）。</span></td><td>S11</td></tr><tr><td>Expected inflation<span class="zh-full" lang="zh-Hant">預期通膨</span></td><td>Lenders add the inflation they expect on top of the real return they want: the Fisher effect.<span class="zh-full" lang="zh-Hant">放款人會在想要的實質報酬上，再加上預期通膨：費雪效果。</span></td><td>S9</td></tr></tbody></table></div>
+<p class="hint"><b>中文邏輯</b><span>利率就是錢的價格：想存的人多，錢便宜（利率降）；想借的人多（包括政府），錢變貴（利率升）。央行買債放錢 = 降息 = AD 外移；賣債收錢、調高準備金利息 = 升息 = AD 內移。需求下降時降息最合理；通膨過熱時升息但會先衰退；遇到實質衝擊就是兩難。</span></p><h2 id="traps">8. Do not mix these up<span class="zh-full" lang="zh-Hant">8. 不要搞混</span></h2>
+<div class="traps"><div><s>Saving more raises interest rates.<span class="zh-full" lang="zh-Hant">存更多會讓利率上升。</span></s><p>Supply of savings shifts right, so the rate falls.<span class="zh-full" lang="zh-Hant">儲蓄供給右移，利率下降。</span></p></div><div><s>When rates rise, bond prices rise.<span class="zh-full" lang="zh-Hant">利率上升，債券價格上升。</span></s><p>They move in opposite directions.<span class="zh-full" lang="zh-Hant">兩者反方向。</span></p></div><div><s>Buying T-bills raises interest rates.<span class="zh-full" lang="zh-Hant">買國庫券會讓利率上升。</span></s><p>Buying adds reserves and lowers the rate; selling raises it.<span class="zh-full" lang="zh-Hant">買券增加準備金、利率下降；賣券才會升息。</span></p></div><div><s>Raising interest on reserves is expansionary.<span class="zh-full" lang="zh-Hant">調高準備金利息是擴張。</span></s><p>It is contractionary: banks park money and lend less.<span class="zh-full" lang="zh-Hant">是緊縮：銀行把錢停在央行、少放款。</span></p></div><div><s>The central bank directly controls M1 and M2.<span class="zh-full" lang="zh-Hant">央行直接控制 M1、M2。</span></s><p>It controls the monetary base. M1 and M2 depend on banks and depositors.<span class="zh-full" lang="zh-Hant">它控制貨幣基數；M1、M2 要看銀行和存款人。</span></p></div><div><s>Expansionary policy raises growth for good.<span class="zh-full" lang="zh-Hant">擴張政策能永久提高成長。</span></s><p>Only at B. In the long run (C) only inflation is higher.<span class="zh-full" lang="zh-Hant">只在 B。長期（C）只剩通膨變高。</span></p></div><div><s>After an oil shock the central bank can restore growth and keep inflation low.<span class="zh-full" lang="zh-Hant">油價衝擊後央行能同時救成長、壓通膨。</span></s><p>It must choose. Long-run growth is set by the shock.<span class="zh-full" lang="zh-Hant">只能選一個。長期成長由衝擊決定。</span></p></div><div><s>After a bad harvest, inflation falls.<span class="zh-full" lang="zh-Hant">歉收後通膨下降。</span></s><p>It rises: the same spending chases fewer goods.<span class="zh-full" lang="zh-Hant">上升：同樣的支出追逐更少的商品。</span></p></div><div><s>SRAS shifts when productivity changes.<span class="zh-full" lang="zh-Hant">生產力改變會移動 SRAS。</span></s><p>Productivity moves LRAS. SRAS moves with expected inflation.<span class="zh-full" lang="zh-Hant">生產力移動 LRAS；SRAS 隨預期通膨移動。</span></p></div><div><s>M × V = P × Y proves money causes inflation.<span class="zh-full" lang="zh-Hant">M × V = P × Y 證明貨幣造成通膨。</span></s><p>It is an identity. The theory adds that V and Y move slowly.<span class="zh-full" lang="zh-Hant">它是恆等式。理論補上的是 V、Y 變動慢。</span></p></div><div><s>Inflation always hurts borrowers.<span class="zh-full" lang="zh-Hant">通膨一定傷害借款人。</span></s><p>Unexpected inflation helps borrowers; unexpected deflation hurts them.<span class="zh-full" lang="zh-Hant">意外通膨幫借款人；意外通縮才傷害他們。</span></p></div><div><s>Disinflation means prices are falling.<span class="zh-full" lang="zh-Hant">通膨放緩表示物價下跌。</span></s><p>Inflation slows; prices still rise. Falling prices are deflation.<span class="zh-full" lang="zh-Hant">通膨變慢，物價還在漲。物價下跌才是通縮。</span></p></div><div><s>Government spending always raises GDP.<span class="zh-full" lang="zh-Hant">政府支出一定提高 GDP。</span></s><p>Only with idle resources. At full employment it crowds out.<span class="zh-full" lang="zh-Hant">只有資源閒置時。充分就業時會排擠。</span></p></div><div><s>Crowding out only means the government uses up workers.<span class="zh-full" lang="zh-Hant">排擠只是政府搶走工人。</span></s><p>It also works through higher interest rates cutting private investment.<span class="zh-full" lang="zh-Hant">也會透過利率上升減少民間投資。</span></p></div><div><s>Buying shares on the SET is investment in GDP.<span class="zh-full" lang="zh-Hant">在 SET 買股票是 GDP 的投資。</span></s><p>Investment in GDP is new capital goods. Only new issues give the firm money.<span class="zh-full" lang="zh-Hant">GDP 的投資是新資本財；只有新發行的股票公司才拿到錢。</span></p></div><div><s>2008 was a run on ordinary bank deposits.<span class="zh-full" lang="zh-Hant">2008 年是一般存款被擠兌。</span></s><p>It was a run on uninsured shadow banks.<span class="zh-full" lang="zh-Hant">是沒有保險的影子銀行被擠兌。</span></p></div><div><s>A money growth rule keeps spending steady in any crisis.<span class="zh-full" lang="zh-Hant">貨幣成長規則在任何危機都能穩住支出。</span></s><p>Spending = M + v. If velocity falls, steady M means falling spending.<span class="zh-full" lang="zh-Hant">支出 = M + v。流通速度下降時，M 穩定就代表支出下降。</span></p></div><div><s>Deflation helps because things get cheaper.<span class="zh-full" lang="zh-Hant">通縮有好處，因為東西變便宜。</span></s><p>It raises the real burden of debt; debtors cut spending more than creditors add (1930s).<span class="zh-full" lang="zh-Hant">它加重實質債務負擔，債務人減少的支出比債權人增加的多（1930 年代）。</span></p></div></div>
+<h2 id="templates">9. Answer templates<span class="zh-full" lang="zh-Hant">9. 答題模板</span></h2><div class="method"><b>GDP: does it count, and where?<span class="zh-full" lang="zh-Hant">GDP：算不算、算哪裡</span></b><p>“GDP is the market value of all final goods and services produced within a country in a given period. [Item] [counts / does not count] because it is [produced here this year / a transfer / a financial deal / a used good / produced abroad]. It belongs to [C / I / G / exports / imports]. When [the money] is spent, that spending is [C].”<span class="zh-full" lang="zh-Hant">「GDP 是一國境內、一段期間內生產的所有最終商品和服務的市場價值。[項目] [算／不算]，因為它是 [今年在境內生產的／移轉／金融交易／二手貨／國外生產的]。它屬於 [C／I／G／出口／進口]。[這筆錢] 花掉時，那筆支出算 [C]。」</span></p></div><div class="method"><b>Puzzle of growth: one factor<span class="zh-full" lang="zh-Hant">成長之謎：一個因素</span></b><p>“[Factor] is [an immediate / a middle-layer / an ultimate] factor in the Puzzle of Growth. The case says that ___. This [lowers / raises] growth because ___, so firms and workers [invest less / produce less per hour]. Until ___ changes, it will hold the country back from high income.”<span class="zh-full" lang="zh-Hant">「[因素] 是成長之謎中的 [直接／中間層／根本] 因素。個案說 ___。這會 [降低／提高] 成長，因為 ___，所以企業和工人 [投資較少／每小時產出較少]。在 ___ 改變之前，它會讓國家無法成為高所得。」</span></p></div>
+<div class="method"><b>Rate hike or cut on the graph<span class="zh-full" lang="zh-Hant">升息或降息畫在圖上</span></b><p>"To [cool / stimulate] the economy the central bank [raises / cuts] its policy rate by [selling / buying] T-bills (or raising / lowering interest on reserves). Borrowing becomes [dearer / cheaper], so consumption and investment [fall / rise] and AD shifts [in / out]. Wages and prices are sticky, so in the short run growth moves to [ ]% and inflation to [ ]%. Once expectations adjust, SRAS shifts and growth returns to its potential [ ]%; only inflation stays [lower / higher]."<span class="zh-full" lang="zh-Hant">「為了[降溫／刺激]經濟，央行[升息／降息]，方法是[賣出／買入]國庫券（或調高／調低準備金利息）。借錢變得[更貴／更便宜]，消費和投資[下降／上升]，AD [內移／外移]。工資和物價有黏性，所以短期成長變成 [ ]%、通膨 [ ]%。預期調整後 SRAS 移動，成長回到潛在的 [ ]%，只有通膨[較低／較高]。」</span></p></div>
+<div class="method"><b>Identify the shock<span class="zh-full" lang="zh-Hant">判斷衝擊</span></b><p>"[Event] changes [spending / the ability to produce], so it shifts [AD / LRAS]. In the short run growth and inflation move [the same / opposite] way: growth [ ], inflation [ ]. In the long run [growth returns to potential / the change lasts while the damage lasts]."<span class="zh-full" lang="zh-Hant">「[事件]改變的是[支出／生產能力]，所以移動 [AD／LRAS]。短期成長和通膨[同方向／反方向]：成長 [ ]、通膨 [ ]。長期[成長回到潛在／損害持續多久就持續多久]。」</span></p></div>
+<div class="method"><b>Real shock dilemma<span class="zh-full" lang="zh-Hant">實質衝擊兩難</span></b><p>"[Event] is a real shock. LRAS shifts left, so growth falls and inflation rises. If the central bank raises rates, inflation falls but growth falls further; if it cuts, inflation rises further. Growth ends at [ ]% either way, so policy only chooses inflation. Fiscal stimulus would mostly add inflation too."<span class="zh-full" lang="zh-Hant">「[事件]是實質衝擊。LRAS 左移，成長下降、通膨上升。央行升息，通膨降但成長更差；降息，通膨更高。成長怎樣都是 [ ]%，政策只能選通膨。財政刺激也多半只會增加通膨。」</span></p></div>
+<div class="method"><b>Loanable funds<span class="zh-full" lang="zh-Hant">可貸資金</span></b><p>"[Event] changes how much people want to [save / borrow], so [S / D] shifts [left / right]. The interest rate [rises / falls] from r₁ to r₂ and lending [rises / falls] from Q₁ to Q₂. If it is government borrowing, the higher rate crowds out private investment and consumption."<span class="zh-full" lang="zh-Hant">「[事件]改變大家想[存／借]的多少，所以 [S／D] [左移／右移]。利率從 r₁ [升／降] 到 r₂，借貸量從 Q₁ [增／減] 到 Q₂。如果是政府借錢，利率上升會排擠民間投資和消費。」</span></p></div>
+<div class="method"><b>Judge a stimulus<span class="zh-full" lang="zh-Hant">評估刺激方案</span></b><p>"Is the economy below potential with idle resources? Is the shock a demand shock? Is it timely [lags], targeted [who gets the money], temporary [ends with the recovery] and big enough [vs GDP]? Will it be offset by the central bank, higher rates or saving? Is there debt room [debt / GDP vs ceiling]?"<span class="zh-full" lang="zh-Hant">「經濟是否低於潛在、有閒置資源？是需求衝擊嗎？及時嗎［時差］、精準嗎［錢給誰］、暫時嗎［復甦就結束］、夠大嗎［相對 GDP］？會被央行、利率上升或儲蓄抵銷嗎？還有舉債空間嗎［債務／GDP 對比上限］？」</span></p></div>
+<div class="method"><b>Inflation winners and losers<span class="zh-full" lang="zh-Hant">通膨的贏家輸家</span></b><p>"Inflation turned out [higher / lower] than expected, so [borrowers / lenders] gain because the real value of the debt [fell / rose]. The real rate = nominal − inflation = [ ]%. Lenders will now raise nominal rates to cover expected inflation (Fisher effect)."<span class="zh-full" lang="zh-Hant">「通膨比預期[高／低]，所以[借款人／放款人]得利，因為債務的實質價值[下降／上升]。實質利率 = 名目 − 通膨 = [ ]%。之後放款人會提高名目利率來反映預期通膨（費雪效果）。」</span></p></div>
+<h2 id="test">10. Quick self-test<span class="zh-full" lang="zh-Hant">10. 快速自我測驗</span></h2>
+<div class="qa-tools"><button id="qaAll" type="button">Show all answers</button></div><div class="qa"><details><summary>A Korean-owned factory in Thailand exports phones made with imported chips. How does this affect Thai GDP?<span class="zh-full" lang="zh-Hant">韓資泰國工廠用進口晶片做手機出口，對泰國 GDP 有什麼影響？</span></summary><p>The phones count as Thai exports because they are made in Thailand. The chips are subtracted as imports. So only the value added in Thailand counts. The profit sent to Korea is Korean GNI.<span class="zh-full" lang="zh-Hant">手機在泰國製造，算泰國出口；晶片要當進口減掉，所以只算在泰國增加的價值。匯回韓國的利潤算韓國 GNI。</span></p></details><details><summary>The government pays every household 5,000 baht. Is it G?<span class="zh-full" lang="zh-Hant">政府發給每戶 5,000 銖，算 G 嗎？</span></summary><p>No. It is a transfer: nothing is produced. Only the spending it causes, as C, enters GDP.<span class="zh-full" lang="zh-Hant">不算。它是移轉，沒有生產任何東西。只有它帶來的支出（C）才算進 GDP。</span></p></details><details><summary>A country has frequent coups. Which layer of the Puzzle of Growth is this, and why does it slow growth?<span class="zh-full" lang="zh-Hant">一個國家常政變，屬於成長之謎哪一層？為什麼拖慢成長？</span></summary><p>The middle layer: institutions, specifically political stability. Investors build factories only if the rules will last long enough to repay them, so instability cuts investment and capital per worker.<span class="zh-full" lang="zh-Hant">中間層：制度中的政治穩定。投資人只有在規則能維持到回本時才蓋工廠，所以不穩定會減少投資和每人資本。</span></p></details><details><summary>Thailand ages and households save more, while firms expect weaker exports. What happens to the interest rate?<span class="zh-full" lang="zh-Hant">泰國高齡化、家庭存更多，同時企業預期出口變差。利率會怎樣？</span></summary><p>Falls for sure: S shifts right and D shifts left both push it down. The quantity lent is uncertain, because the two shifts push it in opposite directions.<span class="zh-full" lang="zh-Hant">一定下降：S 右移、D 左移都讓利率下降。借貸量不確定，因為兩個移動方向相反。</span></p></details><details><summary>The government borrows 100 billion. Using the class numbers, what happens?<span class="zh-full" lang="zh-Hant">政府借 1,000 億。用課堂數字說明會怎樣？</span></summary><p>D shifts right, the rate rises from 7% to 9%. Saving rises 50 (consumption falls 50) and private investment falls 50: crowding out.<span class="zh-full" lang="zh-Hant">D 右移，利率從 7% 升到 9%。儲蓄增加 50（消費減 50），民間投資減 50：排擠效果。</span></p></details><details><summary>A Thai firm's rating is cut from A to BBB. What happens to its new bond rate and old bond prices?<span class="zh-full" lang="zh-Hant">一家泰國企業評等從 A 降到 BBB。新債利率和舊債價格會怎樣？</span></summary><p>New bonds must pay a higher yield to cover default risk; the price of its existing bonds falls.<span class="zh-full" lang="zh-Hant">新債要付更高殖利率補償違約風險；已發行的舊債價格下跌。</span></p></details><details><summary>Name three ways a central bank can raise short-term rates today.<span class="zh-full" lang="zh-Hant">說出央行現在提高短期利率的三種方法。</span></summary><p>Sell T-bills or drain reserves with reverse repos, raise interest on reserves, and announce a higher policy rate target.<span class="zh-full" lang="zh-Hant">賣國庫券或用附賣回收回準備金、調高準備金利息、宣布較高的政策利率目標。</span></p></details><details><summary>Money grows 8%, velocity is steady, real GDP grows 3%. Roughly what is inflation?<span class="zh-full" lang="zh-Hant">貨幣成長 8%、流通速度不變、實質成長 3%。通膨大約多少？</span></summary><p>About 5%: 8 + 0 − 3.<span class="zh-full" lang="zh-Hant">約 5%：8 + 0 − 3。</span></p></details><details><summary>A firm borrowed at a fixed 6% expecting 2% inflation; inflation is 8%. Who gains?<span class="zh-full" lang="zh-Hant">企業以固定 6% 借錢、預期通膨 2%，結果通膨 8%。誰得利？</span></summary><p>The borrower: the real rate turned out to be −2% instead of 4%. Lenders will raise next year's rates (Fisher effect).<span class="zh-full" lang="zh-Hant">借款人：實質利率變成 −2% 而不是 4%。放款人明年會提高利率（費雪效果）。</span></p></details><details><summary>Exports to China collapse for a year, money growth unchanged. Where is the economy after five years?<span class="zh-full" lang="zh-Hant">出口到中國崩跌一年，貨幣成長不變。五年後經濟在哪裡？</span></summary><p>Back at the start: AD shifted in, growth and inflation fell for a while, then spending growth recovered. The cost was lost output and jobs along the way.<span class="zh-full" lang="zh-Hant">回到原點：AD 內移，成長和通膨暫時下降，之後支出恢復。代價是過程中失去的產出和工作。</span></p></details><details><summary>An oil shock hits and the first data show only higher inflation. Why is an immediate rate hike risky?<span class="zh-full" lang="zh-Hant">油價衝擊發生，第一批資料只看到通膨上升。為什麼馬上升息有風險？</span></summary><p>Inflation data often arrive before the fall in growth. Hiking into a real shock deepens the recession, and long-run growth is set by the shock anyway.<span class="zh-full" lang="zh-Hant">通膨資料常比成長下降先出現。對實質衝擊升息會讓衰退更深，而且長期成長本來就由衝擊決定。</span></p></details><details><summary>Why do politicians push for rate cuts before elections?<span class="zh-full" lang="zh-Hant">為什麼政治人物在選前要求降息？</span></summary><p>A cut moves the economy from A to B quickly; the inflation cost at C arrives later, after the vote.<span class="zh-full" lang="zh-Hant">降息讓經濟很快從 A 到 B；C 的通膨代價在投票之後才來。</span></p></details><details><summary>A nine-month recession: high-speed rail or larger unemployment benefits?<span class="zh-full" lang="zh-Hant">預計九個月的衰退：蓋高鐵還是提高失業給付？</span></summary><p>Unemployment benefits. They are an automatic stabilizer: timely, targeted at the people who lost jobs, and temporary. Rail takes years and may not hire the unemployed.<span class="zh-full" lang="zh-Hant">失業給付。它是自動穩定機制：及時、精準給失業的人、而且暫時。高鐵要好幾年，也不一定雇到失業的人。</span></p></details><details><summary>What is stagflation, and which school did it hurt?<span class="zh-full" lang="zh-Hant">什麼是停滯性通膨？它打擊了哪個學派？</span></summary><p>High inflation and high unemployment together (late 1970s). Keynesian theory predicted one or the other, not both.<span class="zh-full" lang="zh-Hant">高通膨加高失業（1970 年代末）。凱因斯理論預測兩者只會出現其一。</span></p></details><details><summary>In 2008 velocity collapsed. Would a strict 3% money growth rule have helped?<span class="zh-full" lang="zh-Hant">2008 年流通速度崩落。嚴格的 3% 貨幣成長規則會有幫助嗎？</span></summary><p>It would have hurt: spending growth = M + v, so with v falling, steady M means falling spending.<span class="zh-full" lang="zh-Hant">會更糟：支出成長 = M + v，v 下降時 M 不變就代表支出下降。</span></p></details><details><summary>Is buying a used condo or SET shares counted in GDP?<span class="zh-full" lang="zh-Hant">買二手公寓或 SET 股票算 GDP 嗎？</span></summary><p>No. Used goods were counted when built; shares are a change of ownership, not new capital goods.<span class="zh-full" lang="zh-Hant">不算。二手貨在建造時已算過；股票只是換所有權，不是新的資本財。</span></p></details><details><summary>Why are haircuts cheap in India?<span class="zh-full" lang="zh-Hant">為什麼印度理髮很便宜？</span></summary><p>Balassa-Samuelson: low productivity and wages across the economy keep the barber's opportunity cost low, and services cannot be traded to pull the price up.<span class="zh-full" lang="zh-Hant">巴拉薩－薩繆爾森效應：整體生產力和工資低，理髮師機會成本低，而服務無法貿易拉高價格。</span></p></details></div>
+<p class="note-small endnote">Built from your Session 7–12 chapter pages (class slides, Marginal Revolution University videos, Cowen and Tabarrok, and the Thai sources cited there). Figures are as reported in those sources, not live data.<span class="zh-full" lang="zh-Hant">整理自第 7–12 堂的章節頁（課堂投影片、Marginal Revolution University 影片、Cowen 與 Tabarrok，以及各章引用的泰國資料）。數字以這些來源為準，不是即時資料。</span></p>
+<p class="note-small">Back to the <a href="index.html">final exams page</a>.<span class="zh-full" lang="zh-Hant">回到<a href="index.html">期末考總覽</a>。</span></p>
+</article></main></div>
+
+<script>/* Reusable economics widgets. Shared Plot and controls are embedded for offline use. */
+(() => {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg'; let uid=0;
+  const money=n=>{const value=Math.round(Math.abs(n)*100)/100;return (n<0?'−$':'$')+value.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});};
+  const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const colors={d:'var(--demand)',mr:'var(--ext)',mc:'var(--supply)',atc:'var(--world)',cs:'var(--cs)',ps:'var(--ps)'};
+  function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e;}
+  function Plot(svg,qMax,pMax,pMin=0,qMin=0){
+    const W=Math.max(280,svg.getBoundingClientRect().width||500),H=document.body.classList.contains('show-zh')?370:340,L=48,R=18,T=document.body.classList.contains('show-zh')?44:28,B=document.body.classList.contains('show-zh')?64:51;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.replaceChildren();
+    const sx=q=>L+(q-qMin)/(qMax-qMin)*(W-L-R),sy=p=>H-B-(p-pMin)/(pMax-pMin)*(H-T-B);
+    const defs=el('defs',{},svg),clip=el('clipPath',{id:'plot-clip-'+(++uid)},defs);
+    el('rect',{x:L,y:T,width:W-L-R,height:H-T-B},clip);
+    const grid=el('g',{},svg),area=el('g',{'clip-path':'url(#'+clip.id+')'},svg),lines=el('g',{'clip-path':'url(#'+clip.id+')'},svg),top=el('g',{},svg);
+    const text=(x,y,s,attrs={})=>{const t=el('text',{x,y,class:'tk',...attrs},top);t.textContent=s;return t;};
+    return {sx,sy,W,H,
+      axes(xl,yl){el('line',{x1:L,y1:T,x2:L,y2:H-B,class:'ax'},grid);el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,class:'ax'},grid);text(L,T-(document.body.classList.contains('show-zh')?25:12),yl,{class:'axl'});text((L+W-R)/2,H-(document.body.classList.contains('show-zh')?23:8),xl,{'text-anchor':'middle',class:'axl'});},
+      xticks(values,fmt=num){values.forEach(q=>text(sx(q),H-B+19,fmt(q),{'text-anchor':'middle'}));},
+      yticks(values,fmt=num){values.forEach(p=>{el('line',{x1:L,y1:sy(p),x2:W-R,y2:sy(p),class:'grid'},grid);text(L-7,sy(p)+4,fmt(p),{'text-anchor':'end'});});},
+      path(points,color,dash=false){el('polyline',{points:points.map(([q,p])=>sx(q)+','+sy(p)).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash?'6 5':'none'},lines);},
+      line(a,b,color){this.path([[qMin,a+b*qMin],[qMax,a+b*qMax]],color);},
+      hline(p,color,dash=false){this.path([[qMin,p],[qMax,p]],color,dash);},
+      poly(points,cls){el('polygon',{points:points.map(([q,p])=>sx(q)+','+sy(p)).join(' '),class:cls},area);},
+      rect(q0,q1,p0,p1,cls){this.poly([[q0,p0],[q1,p0],[q1,p1],[q0,p1]],cls);},
+      guide(q,p){el('line',{x1:sx(q),y1:sy(p),x2:sx(q),y2:sy(pMin),class:'gd'},lines);el('line',{x1:L,y1:sy(p),x2:sx(q),y2:sy(p),class:'gd'},lines);},
+      point(q,p,color){el('circle',{cx:sx(q),cy:sy(p),r:4,fill:color,stroke:'var(--paper)','stroke-width':1.3},lines);},
+      tag(q,p,s,anchor='middle',dy=-7){return text(sx(q),sy(p)+dy,s,{'text-anchor':anchor});},
+      bar(q,value,color){el('rect',{x:sx(q-.28),y:sy(value),width:sx(q+.28)-sx(q-.28),height:Math.max(0,sy(0)-sy(value)),fill:color},area);text(sx(q),sy(value)-8,num(value),{'text-anchor':'middle'});}
+    };
+  }
+  function shell(host,title,sub,legend,twinTitles){
+    host.classList.add('graph','wide');const id='econ-'+(++uid);
+    host.innerHTML='<div class="g-head"><span class="g-kicker">Interactive graph</span><h4></h4><p></p></div><div class="plot-legend"></div><div class="g-body"><div class="g-plot"></div><div class="g-side"><div class="g-ctrl"></div><dl class="g-stats" aria-live="off"></dl></div></div><p class="g-note" aria-live="polite"></p>';
+    host.querySelector('h4').textContent=title;host.querySelector('.g-head p').textContent=sub;
+    const leg=host.querySelector('.plot-legend');legend.forEach(([s,c])=>{const item=document.createElement('span'),sw=document.createElement('i');sw.style.background=c;sw.className='sw ln';item.append(sw,document.createTextNode(s));leg.append(item);});
+    if(host.dataset.readout==='optional'){
+      const side=host.querySelector('.g-side'),stats=host.querySelector('.g-stats'),note=host.querySelector('.g-note');
+      const reading=document.createElement('div'),details=document.createElement('details'),summary=document.createElement('summary');
+      reading.className='g-reading';details.className='number-readout';summary.textContent='View numerical readout';details.append(summary,stats);reading.append(note,details);side.append(reading);
+    }
+    const plot=host.querySelector('.g-plot'),svgs=[];
+    if(twinTitles){plot.classList.add('twin');twinTitles.forEach(name=>{const div=document.createElement('div'),t=document.createElement('p');t.className='tw-t';t.textContent=name;div.append(t);const svg=el('svg',{role:'img','aria-label':title+': '+name},div);plot.append(div);svgs.push(svg);});}
+    else svgs.push(el('svg',{role:'img','aria-label':title},plot));
+    const ctrl=host.querySelector('.g-ctrl');
+    return {svgs,host,
+      slider(key,label,min,max,step,value,format,on){const row=document.createElement('div');row.className='sl';const lab=document.createElement('label'),span=document.createElement('span'),output=document.createElement('output'),input=document.createElement('input');input.type='range';input.setAttribute('aria-label',label);Object.assign(input,{id:id+'-'+key,min,max,step,value});lab.htmlFor=input.id;span.textContent=label;lab.append(span,output);output.htmlFor=input.id;row.append(lab,input);ctrl.append(row);const sync=()=>output.textContent=format(+input.value);input.addEventListener('input',()=>{sync();on(+input.value);});sync();return {set(v){input.value=v;sync();},input};},
+      button(label,on){const b=document.createElement('button');b.type='button';b.className='g-btn';b.textContent=label;b.addEventListener('click',on);ctrl.append(b);return b;},
+      seg(label,options,value,on){const group=document.createElement('div');group.className='seg';group.setAttribute('role','group');group.setAttribute('aria-label',label);options.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.value=v;b.setAttribute('aria-pressed',String(v===value));b.addEventListener('click',()=>{[...group.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));on(v);});group.append(b);});ctrl.append(group);},
+      show(rows,note){const stats=host.querySelector('.g-stats');stats.replaceChildren();rows.forEach(([key,value,big=false])=>{const row=document.createElement('div');row.className='st'+(big?' big':'');row.dataset.stat=key;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);stats.append(row);});host.querySelector('.g-note').textContent=note;},
+      redrawOnResize(draw){let last='';const obs=new ResizeObserver(()=>{const widths=svgs.map(svg=>Math.round(svg.getBoundingClientRect().width)).join('|');if(widths!==last){last=widths;draw();}});obs.observe(plot);svgs.forEach(svg=>obs.observe(svg.parentElement));window.addEventListener('econ-language-change',draw);}
+    };
+  }
+  const W_={};
+  const kb=n=>'฿'+num(n)+'k';
+  const baht=n=>(n<0?'−฿':'฿')+Math.round(Math.abs(n)).toLocaleString('en-US');
+  const pct=n=>Math.round(n*100)+'%';
+  const signed=n=>(n<0?'−':'')+num(Math.abs(n));
+  
+  const ZHD=window.ZH_DYN||(window.ZH_DYN={});
+  const tr=(en,zh)=>{if(zh)ZHD[en.replace(/\s+/g,' ').trim()]=zh;return en;};
+  const L=(en,zh)=>[en,zh];
+  const zhOn=()=>document.body.classList.contains('show-zh');
+  const T=p=>tr(p[0],p[1]);
+  const pc1=n=>(Math.abs(n)<0.05?'0.0':(n<0?'−':'')+Math.abs(n).toFixed(1))+'%';
+  const times=n=>n>=100?Math.round(n).toLocaleString('en-US')+'×':n>=10?n.toFixed(0)+'×':n.toFixed(1)+'×';
+  function live(s,draw){draw();s.redrawOnResize(draw);window.addEventListener('econ-language-change',draw);}
+  function niceStep(span,count){const raw=span/count,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+  function make(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;if(parent)parent.append(n);return n;}
+
+  Object.assign(ZHD,{"How $1,000 of new cash becomes more money": "1,000 美元新現金怎麼變成更多錢", "Set the reserve rules and how much banks and people hold back. Predict the total before you look.": "設定準備率，以及銀行和大家留住多少。先預測總額再看。", "Total deposits after each round": "每一輪後的存款總額", "Textbook limit, deposit ÷ reserve ratio": "課本上限：存款 ÷ 準備率", "Round of lending": "放款輪次", "Total deposits ($)": "存款總額（美元）", "Reserve ratio banks must hold": "銀行必須保留的準備率", "Extra reserves banks choose to hold": "銀行自願多留的準備", "Share of each loan people keep as cash": "每筆貸款被留在手上的現金比例", "Money multiplier": "貨幣乘數", "Total deposits in the end": "最後的存款總額", "Textbook limit, 1 ÷ reserve ratio": "課本上限：1 ÷ 準備率", "A check from Grandma only moves money from her account to yours. No new reserves enter the banking system, so nothing gets multiplied.": "阿嬤開的支票只是把錢從她的帳戶移到你的帳戶。沒有新的準備金進入銀行體系，所以什麼都不會被放大。", "Each bank keeps its required share and lends the rest. The loan comes back as someone else's deposit. With a 10% ratio, $1,000 grows toward $10,000.": "每家銀行留下規定的比例，其餘借出。貸款又變成別人的存款。準備率 10% 時，1,000 美元會往 10,000 美元成長。", "Extra reserves and cash kept at home both cut what gets lent and redeposited. The multiplier shrinks. In a recession both happen at once, so the central bank has to push harder.": "多留的準備和留在家裡的現金，都會減少被借出、再存回的金額，乘數就變小。衰退時兩件事同時發生，所以央行要更用力推。", "Where the $1,000 comes from": "1,000 美元從哪裡來", "Cash from the mattress": "床墊下的現金", "A check from Grandma": "阿嬤開的支票", "Required reserve ratio": "法定準備率", "Extra reserves banks hold": "銀行多留的準備", "Cash people keep from each loan": "大家從每筆貸款留下的現金", "Textbook: 10% ratio, nothing held back": "課本：準備率 10%，沒有人多留", "Normal times: multiplier about 3": "平常時期：乘數約 3", "Recession: banks and people both hold back": "衰退：銀行和大家都留住錢", "Expansion, then contraction": "先擴張，再緊縮", "Step through the class example. Before each step, predict where growth and inflation go.": "一步一步走過課堂例子。每一步之前，先預測成長和通膨會往哪裡走。", "AD": "總需求", "SRAS": "短期總供給", "LRAS": "長期總供給", "Earlier curve": "先前的曲線", "Start": "起點", "Spending grows 5%, potential growth is 3%, so inflation is 2%. Everyone expects 2%.": "支出成長 5%，潛在成長 3%，所以通膨 2%。大家也預期 2%。", "Expansionary policy: short run": "擴張政策：短期", "The central bank speeds up money growth, so spending growth rises to 10%. Wages and prices are sticky, so growth jumps to 6% and inflation rises only to 4%. This is the part politicians like.": "央行加快貨幣成長，支出成長升到 10%。工資和物價有黏性，所以成長跳到 6%，通膨只升到 4%。這就是政治人物喜歡的部分。", "Long run": "長期", "People see inflation above 2% and build higher inflation into wages and prices. SRAS shifts up to E(π) = 7%. Growth is back at 3%. All that is left is 7% inflation.": "大家發現通膨超過 2%，就把更高的通膨反映到工資和價格裡。SRAS 上移到 E(π) = 7%。成長回到 3%，只剩下 7% 的通膨。", "Contractionary policy: short run": "緊縮政策：短期", "To kill inflation the central bank cuts spending growth back to 5%. People still expect 7%, so growth falls to 1% and inflation only falls to 4%. This is the Volcker recession.": "為了壓下通膨，央行把支出成長降回 5%。大家仍預期 7%，所以成長掉到 1%，通膨只降到 4%。這就是 Volcker 衰退。", "Long run: back to A": "長期：回到 A", "Expectations come down, SRAS shifts back to E(π) = 2%, and growth returns to 3% with 2% inflation. The trip out and back cost a boom, high inflation and a recession.": "預期下降，SRAS 移回 E(π) = 2%，成長回到 3%、通膨 2%。這一去一回付出了一次繁榮、高通膨和一次衰退。", "Real GDP growth (%)": "實質 GDP 成長率（%）", "Inflation (%)": "通膨率（%）", "Stage": "階段", "Real growth": "實質成長", "Inflation": "通膨", "Expected inflation, E(π)": "預期通膨 E(π)", "Spending growth, M + v": "支出成長，M + v", "Next step": "下一步", "Start over": "重新開始", "Offsetting a fall in demand": "抵銷需求下降", "Fear hits first. Then pick how hard the central bank responds and step through.": "恐懼先來。接著選央行回應的力道，再一步一步看。", "SRAS, E(π) = 7%": "短期總供給，E(π) = 7%", "Does nothing": "不動作", "Just right": "剛剛好", "Too much": "太多", "Start: A": "起點：A", "Growth 3%, inflation 7%. Spending grows 10%. Predict: when people turn fearful, which curve moves?": "成長 3%、通膨 7%，支出成長 10%。預測：大家開始害怕時，哪條線會移動？", "Fear hits: B": "恐懼來襲：B", "Animal spirits turn negative. People and firms spend less, banks lend less, and AD shifts in. Growth falls to −1% and inflation to 6%. Predict: what should the central bank do?": "動物本能轉為悲觀。家庭和企業少花錢、銀行少放款，AD 內移。成長掉到 −1%、通膨降到 6%。預測：央行該怎麼做？", "No response": "沒有回應", "Growth stays low until fear fades by itself. That can take a long time, with high unemployment along the way.": "成長一直偏低，直到恐懼自己消退。這可能要很久，過程中失業率很高。", "Just right: back to A": "剛剛好：回到 A", "Faster money growth makes up for the fall in spending. AD returns to 10% and the economy is back at A. Disaster avoided, if only it were this easy.": "較快的貨幣成長補上支出的下降，AD 回到 10%，經濟回到 A。災難避免了，要是真的這麼簡單就好了。", "Too much: short run C": "太多：短期 C", "The central bank pushes AD past where it started. For a while growth runs above 3%. Predict: what happens once people expect the higher inflation?": "央行把 AD 推過原本的位置，成長暫時高於 3%。預測：等大家預期通膨變高之後會怎樣？", "Too much: long run D": "太多：長期 D", "Expectations catch up and the economy settles at D: growth back at 3%, inflation higher than before. Getting inflation down again will cost a recession.": "預期追上後，經濟停在 D：成長回到 3%，通膨比原本高。之後要把通膨降回來，得付出一次衰退。", "Central bank response": "央行的回應", "Response": "回應", "A real shock: growth or inflation?": "實質衝擊：要成長還是要通膨？", "Potential growth falls from 3% to −1%. Choose spending growth and see what the central bank can and cannot change.": "潛在成長從 3% 降到 −1%。選擇支出成長，看看央行能改變什麼、不能改變什麼。", "LRAS after the shock": "衝擊後的 LRAS", "Before the shock": "衝擊之前", "Long-run growth": "長期成長", "Long-run inflation = spending − growth": "長期通膨 = 支出成長 − 成長", "Change in inflation from A": "通膨相對 A 的變化", "Spending growth stays at 10%. Growth falls to −1% and inflation rises to 11%. The same spending chases fewer goods.": "支出成長維持 10%。成長掉到 −1%，通膨升到 11%。同樣的支出追逐更少的商品。", "Cutting spending growth to 6% holds inflation at 7%. Growth is still −1%. In the short run growth falls even further, because wages are sticky.": "把支出成長降到 6%，通膨維持 7%。成長仍是 −1%。短期內因為工資有黏性，成長還會掉得更多。", "Supporting growth with faster money growth does not bring back the lost output. Growth is −1% either way. Only inflation goes higher.": "用較快的貨幣成長撐成長，救不回失去的產出。成長無論如何都是 −1%，只有通膨變得更高。", "Fighting inflation this hard pushes inflation below where it started, and the short-run slump is deeper.": "這麼用力打通膨，會讓通膨低於原本的水準，短期的衰退也更深。", "Growth stays at −1% whatever the central bank does. Money cannot fix a flooded factory. The only long-run choice is the inflation rate.": "不管央行怎麼做，成長都是 −1%。錢修不好淹水的工廠。長期唯一能選的是通膨率。", "Spending growth chosen, M + v": "選擇的支出成長，M + v", "Do nothing: keep 10%": "不動作：維持 10%", "Fight inflation: cut to 6%": "對抗通膨：降到 6%", "Support growth: raise to 14%": "支撐成長：提高到 14%", "Expansionary": "擴張", "Contractionary": "緊縮", "The Fed buys T-bills from banks.": "聯準會向銀行買國庫券。", "Bank reserves rise, so the federal funds rate falls and loans get cheaper. AD shifts out.": "銀行準備金增加，聯邦資金利率下降，貸款變便宜。AD 外移。", "The Fed sells T-bills to banks.": "聯準會把國庫券賣給銀行。", "Banks pay with reserves, so reserves fall and the federal funds rate rises.": "銀行用準備金付款，準備金減少，聯邦資金利率上升。", "Late 2015: the Fed raises the interest rate it pays on reserves.": "2015 年底：聯準會調高準備金利息。", "Banks would rather keep money at the Fed than lend it, so short-term rates rise.": "銀行寧願把錢放在聯準會也不借出去，所以短期利率上升。", "After 2008 the Fed buys mortgage securities.": "2008 年後聯準會買進房貸證券。", "This is quantitative easing. It pushes mortgage rates down to help home buyers and adds reserves.": "這是量化寬鬆。它壓低房貸利率幫助買房的人，也增加準備金。", "The Fed does reverse repos: it takes reserves and gives T-bills.": "聯準會做附賣回：拿走準備金、給出國庫券。", "A reverse repo drains cash from banks and other institutions.": "附賣回會從銀行和其他機構抽走資金。", "The Bank of Thailand cuts its policy rate, the one-day repurchase rate.": "泰國央行調降政策利率，也就是一天期附買回利率。", "Cheaper short-term money makes borrowing easier, so spending and AD rise.": "短期資金變便宜，借錢更容易，所以支出和 AD 上升。", "1979 to 1982: Volcker slows money growth and lets rates soar.": "1979 到 1982 年：Volcker 放慢貨幣成長，讓利率飆升。", "Spending growth falls and AD shifts in. Inflation came down, at the cost of a deep recession.": "支出成長下降，AD 內移。通膨降下來了，代價是一次嚴重衰退。", "The Fed Chair announces a lower target, and rates fall before the Fed trades.": "聯準會主席宣布較低的目標，利率在聯準會買賣之前就下降了。", "Communication is a tool. Markets move on the announcement alone.": "溝通就是工具。光是宣布，市場就會動。", "Check yourself": "自我檢查", "Expansionary or contractionary?": "擴張還是緊縮？", "Decide which way each move pushes aggregate demand.": "判斷每個動作把總需求往哪個方向推。", "Next move": "下一題", "Right.": "答對了。", "Not quite.": "不太對。", "Where the total ends up": "總額最後停在哪裡", "Limit": "上限", "Ends at": "最後", "How 100 billion baht of new spending ripples out": "1,000 億泰銖的新支出怎麼一圈圈擴散", "Set how much of each extra baht people spend, and how much private spending gets crowded out. Predict the total first.": "設定大家每多賺一泰銖花掉多少，以及民間支出被排擠多少。先預測總額。", "Total spending after each round": "每一輪後的總支出", "First round, the government spending itself": "第一輪，也就是政府支出本身", "Round of spending": "支出輪次", "Total new spending (billion baht)": "新增總支出（十億泰銖）", "Government spends": "政府支出", "Share of each extra baht people spend": "每多賺一泰銖花掉的比例", "Private spending crowded out": "被排擠的民間支出", "Multiplier": "乘數", "At full employment there are no idle workers. Every worker the government hires is pulled from another job, so total spending does not rise.": "充分就業時沒有閒置的工人。政府雇的每個人都是從別的工作拉來的，所以總支出不會增加。", "Crowding out cuts the first round, because higher interest rates or a nervous public reduce private spending. Every later round shrinks with it.": "排擠會減少第一輪，因為利率上升或民眾緊張會減少民間支出。後面每一輪也跟著變小。", "Hired workers spend part of their pay, the people they pay spend part of theirs, and so on. The more of each baht people spend, the bigger the total.": "被雇的工人花掉部分薪水，收到錢的人再花掉一部分，一路下去。每一泰銖花掉的比例越高，總額越大。", "Economy": "經濟狀態", "Recession: idle workers": "衰退：有閒置工人", "Full employment": "充分就業", "Textbook: spend half, no crowding out": "課本：花一半，沒有排擠", "Higher rates crowd out 40%": "利率上升排擠 40%", "People save almost everything": "大家幾乎都存起來", "Government spending against a fall in demand": "用政府支出對抗需求下降", "Fear hits first. Then choose how big the stimulus is and step through.": "恐懼先來。接著選擇刺激的規模，再一步一步看。", "Too small": "太小", "Too big": "太大", "Growth 3%, inflation 7%, spending grows 10%. Predict: when consumers turn fearful, which curve moves?": "成長 3%、通膨 7%，支出成長 10%。預測：消費者開始害怕時，哪條線會移動？", "Consumers cut spending, so AD shifts in. Growth falls to −1%. Idle workers and machines are now available. Predict: how big should the stimulus be?": "消費者減少支出，AD 內移，成長掉到 −1%。現在有閒置的工人和機器。預測：刺激應該多大？", "Higher G raises spending growth back to 10%. AD returns and so does A. Thanks to the multiplier, G did not need to rise as much as C fell.": "政府支出增加讓支出成長回到 10%，AD 回來，經濟也回到 A。因為有乘數，G 不需要增加得和 C 減少的一樣多。", "The stimulus helps but does not close the gap. Growth stays below 3% until fear fades. With only a small share of the budget truly discretionary, this is a real risk.": "刺激有幫助，但補不滿缺口。成長一直低於 3%，直到恐懼消退。預算中真正可裁量的部分很少，這是真實的風險。", "Too much stimulus pushes AD past where it started. Growth runs above 3% for a while, then expectations catch up and only inflation is higher.": "刺激過頭會把 AD 推過原本的位置。成長暫時高於 3%，等預期追上後只剩通膨變高。", "Stimulus size": "刺激規模", "score": "得分", "Which T does it fail?": "它違反了哪一個 T？", "Each stimulus breaks one rule of a good stimulus. Find it.": "每個刺激方案都違反了好刺激的一個原則，找出來。", "Timely": "及時", "Targeted": "精準", "Temporary": "暫時", "A new rail line needs land purchases and three years of environmental review before work starts.": "新的鐵路要先徵收土地、做三年環評才能動工。", "It fails timely. By the time money flows, the recession may be over.": "違反及時。等錢流出去時，衰退可能已經結束了。", "A road project hires workers away from other construction firms, while laid-off shop staff stay unemployed.": "道路工程把其他營造公司的工人挖過來，被裁的店員卻還是失業。", "It fails targeted. Hiring people who already had jobs costs society much more than hiring the unemployed.": "違反精準。雇用本來就有工作的人，社會代價比雇用失業者高得多。", "A spending program set up in a recession keeps growing for ten years after the recovery.": "衰退時設立的支出計畫，在復甦後還持續擴大了十年。", "It fails temporary. Spending that continues in good times adds to debt and competes with private spending.": "違反暫時。好時候還繼續的支出會增加債務，也會和民間支出搶資源。", "Parliament spends eight months debating a stimulus bill.": "國會花了八個月辯論刺激法案。", "It fails timely. This is the legislative lag.": "違反及時。這就是立法時差。", "A flat cash handout goes to almost every adult, including people whose income never fell.": "幾乎每個成年人都領到一樣的現金，包括收入根本沒減少的人。", "It fails targeted. Much of the money goes to people who did not lose income and may save it.": "違反精準。很多錢發給收入沒減少的人，他們可能會存起來。", "A one-year stimulus is renewed every year, even in booms.": "原本一年的刺激方案每年續辦，連景氣好時也一樣。", "It fails temporary. This is the public choice problem: spending in good times because you can.": "違反暫時。這就是公共選擇問題：好時候因為可以就照花。", "Next case": "下一題", "Who cancels the stimulus?": "誰抵銷了刺激？", "Match each response to the offset it creates.": "把每種反應對應到它造成的抵銷。", "Monetary offset": "貨幣抵銷", "Crowding out": "排擠效果", "Ricardian equivalence": "李嘉圖等價", "Inflation is above target, so the central bank raises rates after the government boosts spending.": "通膨高於目標，所以政府增加支出後，央行升息。", "The central bank shifts AD back in to hold down inflation. That is monetary offset.": "央行為了壓住通膨把 AD 推回去，這就是貨幣抵銷。", "The government borrows heavily, interest rates rise and firms delay new factories.": "政府大量借錢，利率上升，企業延後蓋新工廠。", "Higher interest rates in the loanable funds market cut private investment. G rises, I falls.": "可貸資金市場利率上升，減少民間投資。G 增加、I 減少。", "After a tax cut, a family saves the money because it expects taxes to rise later.": "減稅後，一個家庭預期以後會加稅，就把錢存起來。", "Saving a tax cut in expectation of future taxes is Ricardian equivalence.": "因為預期未來加稅而把減稅存起來，就是李嘉圖等價。", "At full employment the government hires engineers away from private firms.": "充分就業時，政府把民間企業的工程師挖過來。", "With no idle workers, government hiring just takes resources from the private sector.": "沒有閒置的工人時，政府雇人只是從民間拿走資源。", "The central bank sells bonds to keep spending growth steady after a fiscal expansion.": "財政擴張後，央行賣出債券，讓支出成長維持穩定。", "Contractionary monetary policy that cancels a fiscal expansion is monetary offset.": "用緊縮貨幣政策抵消財政擴張，就是貨幣抵銷。", "Investors fear a heavily indebted government will default, so they pull back spending and investment.": "投資人擔心負債累累的政府會違約，所以減少支出和投資。", "This is the Argentina case: private spending falls by more than G rises, over 100% crowding out.": "這就是阿根廷的情況：民間支出減少的比 G 增加的還多，超過 100% 的排擠。"});
+
+  const sp=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v))+'%';
+  const pc=v=>(v<0?'−':'')+num(Math.abs(Math.round(v*10)/10))+'%';
+  const lab=(P,q,p,s,anchor='start',dx=5,dy=-6)=>{const t=P.tag(q,p,s,anchor,dy);t.setAttribute('dx',dx);t.setAttribute('class','cvl');t.style.fill='var(--fg)';return t;};
+
+  /* 1. Fiscal multiplier: rounds of spending, with leaks and crowding out. */
+  W_.fmult=host=>{
+    const s=shell(host,tr('How 100 billion baht of new spending ripples out'),tr('Set how much of each extra baht people spend, and how much private spending gets crowded out. Predict the total first.'),[[tr('Total spending after each round'),'var(--cs)'],[tr('Where the total ends up'),colors.d],[tr('First round, the government spending itself'),'var(--muted)']]);
+    let mpc=50,crowd=0,idle=true;
+    const draw=()=>{
+      const c=mpc/100,G=100,first=idle?G*(1-crowd/100):0;
+      const rounds=[];let d=first,tot=0;for(let i=0;i<8;i++){tot+=d;rounds.push(tot);d*=c;}
+      const total=first/(1-c);
+      const step=niceStep(Math.max(200,total*1.2),4),top=Math.ceil(Math.max(200,total*1.2)/step)*step,ticks=[];for(let t=0;t<=top+1e-9;t+=step)ticks.push(t);
+      const P=Plot(s.svgs[0],8.6,top,0,0.4);P.axes(tr('Round of spending'),tr('Total new spending (billion baht)'));
+      P.xticks([1,2,3,4,5,6,7,8],v=>String(v));P.yticks(ticks,v=>num(v));
+      rounds.forEach((v,i)=>{P.rect(i+1-.3,i+1+.3,0,v,'a-cs');});
+      P.hline(G,'var(--muted)',true);P.tag(8.5,G,tr('Government spends')+' 100','end',-6);
+      if(total>0.5){P.hline(total,colors.d,true);P.tag(0.55,total,tr('Ends at')+' '+num(Math.round(total)),'start',-6);}
+      s.show([[tr('Share of each extra baht people spend'),mpc+'%'],[tr('Private spending crowded out'),idle?crowd+'%':'100%'],[tr('Multiplier'),(total/G).toFixed(2)+'×',true],[tr('Total new spending (billion baht)'),num(Math.round(total)),true]],
+        !idle?tr('At full employment there are no idle workers. Every worker the government hires is pulled from another job, so total spending does not rise.')
+        :crowd>0?tr('Crowding out cuts the first round, because higher interest rates or a nervous public reduce private spending. Every later round shrinks with it.')
+        :tr('Hired workers spend part of their pay, the people they pay spend part of theirs, and so on. The more of each baht people spend, the bigger the total.'));
+    };
+    s.seg(tr('Economy'),[['rec',tr('Recession: idle workers')],['full',tr('Full employment')]],'rec',v=>{idle=v==='rec';draw();});
+    const a=s.slider('mpc',tr('Share of each extra baht people spend'),0,80,10,mpc,v=>v+'%',x=>{mpc=x;draw();});
+    const b=s.slider('cr',tr('Private spending crowded out'),0,100,10,crowd,v=>v+'%',x=>{crowd=x;draw();});
+    const set=(x,y)=>{mpc=x;crowd=y;a.set(x);b.set(y);draw();};
+    s.button(tr('Textbook: spend half, no crowding out'),()=>set(50,0));
+    s.button(tr('Higher rates crowd out 40%'),()=>set(50,40));
+    s.button(tr('People save almost everything'),()=>set(10,0));
+    live(s,draw);
+  };
+
+  /* 2. Fiscal best case on the AD-AS graph. */
+  W_.fbest=host=>{
+    const s=shell(host,tr('Government spending against a fall in demand'),tr('Fear hits first. Then choose how big the stimulus is and step through.'),[[tr('AD'),colors.d],[tr('SRAS, E(π) = 7%'),'var(--policy)'],[tr('LRAS'),colors.mc],[tr('Earlier curve'),'var(--muted)']]);
+    const X0=-3,X1=8,Y0=2,Y1=12,LR=3,E=7,k=.25;
+    const R={small:{S:7,label:tr('Too small')},right:{S:10,label:tr('Just right')},big:{S:12,label:tr('Too big')}};
+    let size='right',st=0;
+    const onS=S=>{const g=(S-E+k*LR)/(1+k);return [g,S-g];};
+    const draw=()=>{
+      const P=Plot(s.svgs[0],X1,Y1,Y0,X0);P.axes(tr('Real GDP growth (%)'),tr('Inflation (%)'));
+      P.xticks([-2,0,2,4,6,8],v=>v+'%');P.yticks([2,4,6,8,10,12],v=>v+'%');
+      const ad=(S,col,dash,t)=>{P.path([[X0,S-X0],[X1,S-X1]],col,dash);const x=Math.min(X1-1.3,S-Y0-1.3);lab(P,x,S-x,t);};
+      P.path([[LR,Y0],[LR,Y1]],colors.mc);lab(P,LR,Y1-.5,'LRAS');
+      P.path([[X0,E+k*(X0-LR)],[X1,E+k*(X1-LR)]],'var(--policy)');lab(P,X1-.3,E+k*(X1-.3-LR),'SRAS, E(π) = 7%','end',-6,-8);
+      const A=[3,7],B=[-1,6],r=R[size];
+      const pt=(p,n,on)=>{P.point(p[0],p[1],on?'var(--fg)':'var(--muted)');lab(P,p[0],p[1],n,'start',8,on?-6:12);};
+      let cur=A,stage=tr('Start: A'),note=tr('Growth 3%, inflation 7%, spending grows 10%. Predict: when consumers turn fearful, which curve moves?');
+      if(st===0){ad(10,colors.d,false,'AD (10%)');pt(A,'A',true);}
+      else if(st===1){ad(10,'var(--muted)',true,'AD (10%)');ad(5,colors.d,false,'AD (5%)');pt(A,'A',false);P.guide(B[0],B[1]);pt(B,'B',true);cur=B;stage=tr('Fear hits: B');note=tr('Consumers cut spending, so AD shifts in. Growth falls to −1%. Idle workers and machines are now available. Predict: how big should the stimulus be?');}
+      else{
+        ad(5,'var(--muted)',true,'AD (5%)');pt(A,'A',false);pt(B,'B',false);
+        const C=onS(r.S);ad(r.S,colors.d,false,'AD ('+r.S+'%)');P.guide(C[0],C[1]);pt(C,size==='right'?'A':'C',true);cur=C;
+        stage=r.label;
+        note=size==='right'?tr('Higher G raises spending growth back to 10%. AD returns and so does A. Thanks to the multiplier, G did not need to rise as much as C fell.')
+          :size==='small'?tr('The stimulus helps but does not close the gap. Growth stays below 3% until fear fades. With only a small share of the budget truly discretionary, this is a real risk.')
+          :tr('Too much stimulus pushes AD past where it started. Growth runs above 3% for a while, then expectations catch up and only inflation is higher.');
+      }
+      s.show([[tr('Stage'),stage],[tr('Real growth'),pc(cur[0]),true],[tr('Inflation'),pc(cur[1]),true],[tr('Stimulus size'),st>=2?r.label:'?']],note);
+      next.disabled=st>=2;
+    };
+    s.seg(tr('Stimulus size'),[['small',tr('Too small')],['right',tr('Just right')],['big',tr('Too big')]],size,v=>{size=v;draw();});
+    const next=s.button(tr('Next step'),()=>{st++;draw();});
+    s.button(tr('Start over'),()=>{st=0;draw();});
+    live(s,draw);
+  };
+
+  /* 3 and 4. Quick classification quizzes. */
+  function quiz(host,kicker,title,sub,O,Q,nextLabel){
+    host.classList.add('graph','wide');
+    const head=make('div','g-head',null,host);make('span','g-kicker',kicker,head);make('h4',null,title,head);make('p',null,sub,head);
+    const count=make('p','rung-q',null,host),box=make('p','key',null,host);
+    const opts=make('div','g-ctrl sort-tools',null,host);
+    const verdict=make('p','rung-a',null,host),fb=make('p','g-note',null,host);
+    const nav=make('div','g-ctrl sort-tools',null,host);
+    const next=make('button','g-btn',nextLabel,nav);next.type='button';
+    const again=make('button','g-btn',tr('Start over'),nav);again.type='button';
+    let i=0,pick=null,score=0;
+    const render=()=>{
+      const [q,ans,ex]=Q[i];
+      count.textContent=(i+1)+' / '+Q.length+' · '+tr('score')+' '+score;
+      box.textContent=q;opts.replaceChildren();
+      O.forEach((p,k)=>{const b=make('button','g-btn',p,opts);b.type='button';
+        if(pick!==null){b.disabled=true;if(k===ans)b.classList.add('is-ok');else if(k===pick)b.classList.add('is-no');}
+        b.addEventListener('click',()=>{if(pick!==null)return;pick=k;if(k===ans)score++;render();});});
+      if(pick===null){verdict.textContent='';fb.textContent='';}
+      else{verdict.textContent=pick===ans?tr('Right.'):tr('Not quite.');fb.textContent=ex;}
+      next.disabled=pick===null||i>=Q.length-1;
+    };
+    next.addEventListener('click',()=>{if(i<Q.length-1){i++;pick=null;render();}});
+    again.addEventListener('click',()=>{i=0;pick=null;score=0;render();});
+    render();
+  }
+  W_.threet=host=>quiz(host,tr('Check yourself'),tr('Which T does it fail?'),tr('Each stimulus breaks one rule of a good stimulus. Find it.'),
+    [tr('Timely'),tr('Targeted'),tr('Temporary')],[
+    [tr('A new rail line needs land purchases and three years of environmental review before work starts.'),0,tr('It fails timely. By the time money flows, the recession may be over.')],
+    [tr('A road project hires workers away from other construction firms, while laid-off shop staff stay unemployed.'),1,tr('It fails targeted. Hiring people who already had jobs costs society much more than hiring the unemployed.')],
+    [tr('A spending program set up in a recession keeps growing for ten years after the recovery.'),2,tr('It fails temporary. Spending that continues in good times adds to debt and competes with private spending.')],
+    [tr('Parliament spends eight months debating a stimulus bill.'),0,tr('It fails timely. This is the legislative lag.')],
+    [tr('A flat cash handout goes to almost every adult, including people whose income never fell.'),1,tr('It fails targeted. Much of the money goes to people who did not lose income and may save it.')],
+    [tr('A one-year stimulus is renewed every year, even in booms.'),2,tr('It fails temporary. This is the public choice problem: spending in good times because you can.')]
+  ],tr('Next case'));
+  W_.offsets=host=>quiz(host,tr('Check yourself'),tr('Who cancels the stimulus?'),tr('Match each response to the offset it creates.'),
+    [tr('Monetary offset'),tr('Crowding out'),tr('Ricardian equivalence')],[
+    [tr('Inflation is above target, so the central bank raises rates after the government boosts spending.'),0,tr('The central bank shifts AD back in to hold down inflation. That is monetary offset.')],
+    [tr('The government borrows heavily, interest rates rise and firms delay new factories.'),1,tr('Higher interest rates in the loanable funds market cut private investment. G rises, I falls.')],
+    [tr('After a tax cut, a family saves the money because it expects taxes to rise later.'),2,tr('Saving a tax cut in expectation of future taxes is Ricardian equivalence.')],
+    [tr('At full employment the government hires engineers away from private firms.'),1,tr('With no idle workers, government hiring just takes resources from the private sector.')],
+    [tr('The central bank sells bonds to keep spending growth steady after a fiscal expansion.'),0,tr('Contractionary monetary policy that cancels a fiscal expansion is monetary offset.')],
+    [tr('Investors fear a heavily indebted government will default, so they pull back spending and investment.'),1,tr('This is the Argentina case: private spending falls by more than G rises, over 100% crowding out.')]
+  ],tr('Next case'));
+
+
+  function assume(host){const a=host.dataset.assume;if(!a)return;const p=make('p','g-assume',a,host.querySelector('.g-plot')||host);if(host.dataset.assumeZh){const s=make('span','zh-full',host.dataset.assumeZh,p);s.lang='zh-Hant';}}
+  window.EconWidgets={mount(root){root.querySelectorAll('[data-widget]').forEach(host=>{const init=W_[host.dataset.widget];if(init&&!host.dataset.ready){host.dataset.ready='1';init(host);assume(host);}});}};
+})();
+</script>
+<script>
+(() => {
+ const toc=document.getElementById('toc'),rail=document.getElementById('rail'),button=document.getElementById('tocBtn');
+ const headings=[...document.querySelectorAll('.doc > h2,.doc > h3')];
+ headings.forEach(h=>{const li=document.createElement('li'),a=document.createElement('a');li.className=h.tagName.toLowerCase();li.dataset.id=h.id;a.href='#'+h.id;a.textContent=h.childNodes[0].textContent.trim();const z=h.querySelector(':scope > .zh-full');if(z){const s=document.createElement('span');s.className='zh-full';s.lang='zh-Hant';s.textContent=z.textContent;a.append(s);}li.append(a);toc.append(li);});
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;toc.querySelectorAll('.on').forEach(a=>a.classList.remove('on'));const a=toc.querySelector('[data-id="'+e.target.id+'"] a');if(a)a.classList.add('on');}),{rootMargin:'-100px 0px -65% 0px'});headings.forEach(h=>spy.observe(h));
+ function close(){rail.classList.remove('open');button.setAttribute('aria-expanded','false');}
+ button.addEventListener('click',()=>{const open=rail.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
+ toc.addEventListener('click',e=>{if(e.target.closest('a'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){close();button.focus();}});
+ const all=document.getElementById('qaAll');all.addEventListener('click',()=>{const ds=[...document.querySelectorAll('.qa details')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);all.textContent=open?'Hide all answers':'Show all answers';});
+ window.EconWidgets.mount(document);
+})();
+</script>
+<script>(() => {
+ 'use strict';
+ const dict={
+  "Interactive graph":"互動圖表","Classification":"分類練習","Contents":"目錄","Show all answers":"展開全部答案","Hide all answers":"收合全部答案","View numerical readout":"查看數值結果","Yes":"是","No":"否","Reset":"重設"
+ };
+ const patterns=[];
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ function enText(el){const copy=el.cloneNode(true);copy.querySelectorAll('.zh-full,.zh-svg,.zh').forEach(n=>n.remove());return norm(copy.textContent);}
+ function translate(en){if(dict[en])return dict[en];const dyn=window.ZH_DYN||{};if(dyn[en])return dyn[en];for(const [re,f] of patterns){const m=en.match(re);if(m)return f(m);}return '';}
+ const observer=new MutationObserver(()=>schedule());let pending=false;
+ const selector='.doc h4,.doc p,.doc th,.doc td,.doc summary,.doc .formula,.doc .plot-legend>span,.doc .tw-t,.doc .g-stats dt,.doc .g-stats dd,.doc .g-ctrl button,.doc .g-btn,.doc .rc-t,.doc .rc-tag,.doc .sl label>span,.doc .sl output,.g-kicker,.rail a,#tocBtn,#qaAll';
+ function apply(){
+  pending=false;observer.disconnect();
+  document.querySelectorAll(selector).forEach(el=>{
+   if(el.closest('.zh-full,.hint,.practice-prompt')||el.querySelector(':scope > .zh-full'))return;
+   const chinese=translate(enText(el));if(!chinese)return;
+   const span=document.createElement('span');span.className='zh-full';span.lang='zh-Hant';span.textContent=chinese;el.append(span);
+  });
+  document.querySelectorAll('.g-plot svg text.axl,.g-plot svg text.tk').forEach(el=>{
+   if(el.querySelector('.zh-svg'))return;const chinese=translate(enText(el));if(!chinese)return;
+   const t=document.createElementNS('http://www.w3.org/2000/svg','tspan');t.setAttribute('class','zh-svg');t.setAttribute('lang','zh-Hant');t.setAttribute('x',el.getAttribute('x')||'0');t.setAttribute('dy','13');t.textContent=chinese;el.append(t);
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
+ const toggle=document.getElementById('zhToggle'),label=document.getElementById('zhModeLabel');
+ function setZh(on){toggle.checked=on;document.body.classList.toggle('show-zh',on);label.textContent=on?'ON':'OFF';try{localStorage.setItem('study-notes-show-zh',on?'1':'0')}catch(e){}window.dispatchEvent(new Event('econ-language-change'));apply();}
+ let initial=false;try{initial=localStorage.getItem('study-notes-show-zh')==='1'}catch(e){}
+ toggle.addEventListener('change',()=>setZh(toggle.checked));
+ const practice=document.getElementById('practiceToggle'),state=document.getElementById('practiceState');
+ practice.addEventListener('click',()=>{const on=practice.getAttribute('aria-pressed')!=='true';practice.setAttribute('aria-pressed',String(on));state.textContent=on?'On':'Off';practice.querySelector(':scope > .zh-full').textContent='練習模式：'+(on?'開啟':'關閉');document.querySelectorAll('.practice-prompt').forEach(p=>p.hidden=!on);});
+ const header=document.querySelector('.top');function measure(){document.documentElement.style.setProperty('--header-height',Math.ceil(header.getBoundingClientRect().height)+'px');}
+ if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);measure();setZh(initial);
+ window.refreshChineseSupport=apply;
+})();
+</script></body></html>
