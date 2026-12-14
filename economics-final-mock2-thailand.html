@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Economics Final Mock 2: Thailand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: #FFFFFF; background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six > div > span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: #FFFFFF; background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+.eq-route{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.eq-route figcaption{font-weight:600;color:var(--accent-ink);margin-bottom:14px}
+.eq-route-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:6px}
+.eq-route-steps>div{min-width:0;border-top:3px solid var(--accent);background:var(--bg);padding:12px 10px}
+.eq-step{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:5px}
+.eq-route-steps b{display:block;font-size:.9rem}.eq-route-steps p{font-size:.86rem;line-height:1.65;margin:8px 0;color:var(--muted)}
+.eq-route-steps a{display:block;font-size:.75rem;line-height:1.6}.eq-route-steps>i{align-self:center;font-style:normal;color:var(--accent)}
+.eq-route-result{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:10px;background:var(--tint);border-radius:7px;font-size:.86rem}
+@media(max-width:720px){.eq-route-steps{grid-template-columns:minmax(0,1fr);gap:5px}.eq-route-steps>i{text-align:center;transform:rotate(90deg)}.eq-route-steps>div{padding:10px 12px}}
+
+
+.doc a.case-text-link{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;font-weight:500}.doc a.case-text-link:hover{text-decoration-color:var(--accent-ink)}.doc a.case-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+
+.six > div > p{flex:1;min-width:0;margin:0}.steps > li{align-items:flex-start}.steps > li > .step-copy{flex:1;min-width:0;margin:0}
+
+.zhp { color: var(--accent-ink); background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .93rem; margin: .5rem 0 1rem; }
+.zi { display: block; color: var(--accent-ink); font-size: .86rem; margin-top: 3px; }
+body.nozh .zhp, body.nozh .zh, body.nozh .zi { display: none !important; }
+.zbtn { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.zbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+body.practice .pm { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+body.practice .pm.shown { filter: none; }
+.pat { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: .5rem 0; }
+.pat .lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.pat .en { font-family: var(--serif); font-size: 1.02rem; }
+.blank { color: var(--accent-ink); font-weight: 700; }
+.ex { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: .5rem 0 1rem; font-size: .95rem; }
+.ex b.lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .8rem 0 1.2rem; }
+.kc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.kc h4 { margin: 0 0 4px; font-size: 1rem; }
+.kc h4 small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.kc .q { font-size: .9rem; color: var(--muted); margin: 0 0 6px; }
+.kc .say { font-family: var(--serif); margin: 6px 0 0; font-size: .97rem; }
+.kc .chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.kc .chips span { font-size: .8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 1px 9px; }
+.line3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.line3 div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.line3 div b { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--accent-ink); }
+.line3 div span.k { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill li { margin: .6rem 0; }
+.drill .ans { display: block; margin-top: 4px; font-family: var(--serif); }
+@media (max-width: 700px) { .cards, .line3 { grid-template-columns: minmax(0, 1fr); } }
+
+
+.fwc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: .6rem 0 1.4rem; }
+.fwc .op { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 10px; }
+.fwc .op .lab, .fwc .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; display: block; margin-bottom: 2px; }
+.fwc .op .en { font-family: var(--serif); font-size: 1.02rem; }
+.fwc .sec { margin: 12px 0 4px; color: var(--muted); }
+.fwc ul { margin: 0; padding-left: 1.2em; }
+.fwc li { margin: .35rem 0; }
+.fwc li .en { font-family: var(--serif); }
+.fwc .about { margin: 0; }
+.fwc .trap { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.fwc .trap b { color: var(--dwl); }
+.src2 { font-size: .72rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+.skel { counter-reset: k; list-style: none; padding-left: 0 !important; }
+.skel li { counter-increment: k; position: relative; padding-left: 2.1em; margin: .6rem 0; }
+.skel li::before { content: counter(k); position: absolute; left: 0; top: .15em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem/1.5em var(--sans); text-align: center; }
+.tmpl { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: .6rem 0 1rem; }
+.tmpl h4 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.tmpl p { margin: .3rem 0; }
+.tmpl .en { font-family: var(--serif); }
+
+body.nozh .zi{display:none!important}.zi{font-family:var(--sans);font-weight:400}
+.tools{margin-bottom:4px}.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 20px 14px}
+.case h3{margin-top:.8rem}.qbox{background:var(--tint);border-radius:10px;padding:12px 16px}.qbox p{margin:.3rem 0}
+.stepl{font-weight:700;color:var(--accent-ink);margin:1.4rem 0 .4rem}
+details.ansd{background:var(--paper);border:1px solid var(--accent);border-radius:10px;margin:1rem 0;padding:0 16px}
+details.ansd summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0}
+details.ansd .en{font-family:var(--serif)}
+.src2,.skel li::before,.zbtn.on{color:var(--paper)!important}
+@media(max-width:560px){.doc th,.doc td{padding:8px 9px}}
+@media(max-width:900px){.rail{overflow:auto}}
+.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wb{margin:1rem 0}.wb textarea{width:100%;min-height:130px;font:400 1rem/1.7 var(--sans);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.wb div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.adas{margin:1rem 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.adas svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.adas figcaption{font-size:.92rem;margin-bottom:6px}.adbtn{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}.adbtn .zbtn{font-size:.8rem}
+.adas .ax{stroke:var(--fg);stroke-width:1.4}.adas .ahm{fill:var(--fg)}.adas .aam{fill:var(--policy,var(--accent))}
+.adas .c{stroke-width:2.6;fill:none}.adas .lras{stroke:var(--fg)}.adas .sras{stroke:var(--supply)}.adas .ad{stroke:var(--demand)}
+.adas text{font:500 12.5px var(--sans);fill:var(--fg)}.adas .axl{font-size:12px;fill:var(--muted)}.adas .tk{font:500 11.5px var(--mono);fill:var(--fg)}.adas .pn{font-weight:700}
+.adas .srast{fill:var(--supply)}.adas .adt{fill:var(--demand)}.adas .gd{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1}.adas .pt{fill:var(--fg)}
+.adas .ar{stroke:var(--policy,var(--accent));stroke-width:2}.adas .el.old .c{stroke-dasharray:7 5;opacity:.6}.adas .el.old text{opacity:.6}.adas .el.hid{display:none}
+.drawlist{background:var(--tint);border-radius:10px;padding:8px 14px;font-size:.92rem}.drawlist p{margin:.3rem 0}.frame{margin-bottom:14px;background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:8px 16px}.frame p{margin:.5rem 0;font-family:var(--serif)}</style></head><body class="nozh"><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Final exams</a><span>/</span><b>Economics · Final mock 2</b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents</button><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="zbtn" id="zBtn" type="button" aria-pressed="false">中文 OFF</button><button class="zbtn" id="pBtn" type="button" aria-pressed="false">Practice mode OFF</button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">The Asian Economies in the Global Context · Final · Mock 2</p><h1>Mock 2: Thailand, floods and a fight over rates</h1><p class="lead">One case, four questions. One hint per question, and shorter answers.<span class="zi" lang="zh-Hant">一個個案四題。每題一個提示，答案較短。</span></p><p class="note-small">Practice mode blurs the sentences. Say one yourself, then click to check.<span class="zi" lang="zh-Hant">練習模式會把句子弄模糊，自己先說，再點開核對。</span></p></div>
+<h2 id="case">The case</h2><p class="note-small">Practice case written for this mock. The country is real, but the people, quotes and numbers are invented or simplified. Do not cite them as facts.<span class="zi" lang="zh-Hant">為模擬考寫的練習個案。國家是真的，但人物、引述、數字是虛構或簡化的，不要當事實引用。</span></p><div class="case"><h3>Thailand: floods, then a fight over interest rates</h3><p>BANGKOK. After weeks of heavy rain, floodwater broke into four industrial estates north of Bangkok. Car-parts and hard-drive factories were under water for a month, and makers in Japan and Malaysia had to stop lines because Thai parts did not arrive. In the Northeast, a drought earlier in the year had already cut the rice harvest. Real GDP growth fell from 3.0% to 1.2% this year, the slowest outside a crisis year. Prices went the other way: rice, vegetables and repaired cars all cost more, and inflation rose from 1.0% to 3.6%, above the Bank of Thailand’s target of 1 to 3%.<span class="zi" lang="zh-Hant">連日大雨，洪水灌進曼谷北邊四個工業區，汽車零件和硬碟工廠泡水一個月，日本、馬來西亞的工廠也因缺零件停線。東北部年初乾旱已讓稻米減產。實質成長從 3.0% 降到 1.2%，通膨卻從 1.0% 升到 3.6%，超過央行 1% 到 3% 的目標。</span></p><p>The government estimated that 300 billion baht of factories, homes and cars had been destroyed. “The floods will cut our GDP by 300 billion baht,” a deputy minister told reporters. The government paid 5,000 baht to every flooded household and said it would spend 40 billion baht on new floodwalls and drainage. Insurance companies have started to pay claims, and factory owners are buying new machines from Japan to restart production.<span class="zi" lang="zh-Hant">政府估計 3,000 億銖的工廠、住宅、汽車被毀。副部長說：「洪水會讓 GDP 少 3,000 億銖。」政府發給每個受災戶 5,000 銖，並將花 400 億銖蓋新防洪牆和排水。保險公司開始理賠，工廠向日本買新機器復工。</span></p><p>Meanwhile, foreign tourists kept coming to Phuket and Chiang Mai, and Thai workers in Taiwan and Israel sent home a record amount.<span class="zi" lang="zh-Hant">外國遊客照樣到普吉、清邁；在台灣、以色列工作的泰國人匯回創紀錄的金額。</span></p><p>The finance minister wants the Bank of Thailand to cut its policy rate from 1.75% to 1.25% “to save growth”. “The central bank is choking the economy,” he said. The Bank of Thailand kept the rate unchanged. Its governor said that a rate cut “cannot rebuild a factory” and could push inflation higher.<span class="zi" lang="zh-Hant">財政部長要求央行把政策利率從 1.75% 降到 1.25%「救成長」，說央行在「勒死經濟」。央行維持利率，總裁說降息「蓋不回工廠」，還可能推高通膨。</span></p><p>Even before the floods, Thailand’s growth had slowed for a decade, and the country has stayed a middle-income economy for over thirty years. Its workforce is shrinking as the population ages. Many students leave school without the skills employers want, and Thai scores on international tests have fallen. Most cars and electronics made in Thailand are designed abroad, and spending on research is low. Since 2006 the country has had two coups and many changes of government, so long-term plans are often dropped. A few large business groups dominate retail, energy and telecoms. On the other hand, Thailand sits in the middle of mainland Southeast Asia, with a deep-sea port at Laem Chabang and road links to its neighbors. Much of its industry, however, is built on a low, flat river plain that floods often.<span class="zi" lang="zh-Hant">洪水前成長已放緩十年，三十多年停在中所得。人口老化、勞動力減少；很多學生畢業沒有雇主要的技能，國際測驗成績下降。多數車和電子產品是國外設計，研發支出低。2006 年以來兩次政變、政府更迭頻繁，長期計畫常中斷。少數大集團主導零售、能源、電信。另一方面，泰國位於東南亞大陸中心，有林查班深水港和通往鄰國的道路。但很多工業蓋在常淹水的低平河川平原上。</span></p></div><h2 id="paper">The paper</h2><p>Two hours, four questions. One hint per question. Write first, then open the hint only if you are stuck.<span class="zi" lang="zh-Hant">兩小時四題，每題一個提示，卡住才打開。</span></p><ol><li>(a) Define GDP and explain the four parts of C + I + G + NX. (b) Say whether each item is in Thailand’s GDP and in which part: (i) foreign tourists’ spending in Phuket; (ii) money sent home by Thai workers in Taiwan; (iii) the 5,000 baht paid to each flooded household; (iv) the 40 billion baht of floodwalls; (v) new machines bought from Japan to restart factories. (c) The deputy minister says the floods “will cut our GDP by 300 billion baht”. Is that how GDP measures the loss? Explain.<span class="zi" lang="zh-Hant">(a) 定義 GDP 和四個組成。(b) 各項是否算、屬於哪個組成。(c) 副部長的說法對嗎？</span></li><li>Thailand has stayed a middle-income country for over thirty years. Using the Puzzle of Growth, identify three factors in the case that hold Thailand back from becoming a high-income country. Explain each one and say whether it is immediate or ultimate.<span class="zi" lang="zh-Hant">用成長之謎找三個讓泰國停在中所得的因素，說明並判斷層次。</span></li><li>Identify the shock that hit Thailand this year. Use a fully labeled AD-AS diagram to show what happens to real GDP growth and inflation. Explain your diagram.<span class="zi" lang="zh-Hant">判斷衝擊，用完整標示的 AD-AS 圖說明成長和通膨。</span></li><li>The finance minister wants a rate cut “to save growth”, but the Bank of Thailand refuses. (a) Use AD-AS diagrams to show what would happen if the Bank of Thailand cut rates, and what would happen if it raised them. (b) Who is right? Discuss, and suggest a better response by the government.<span class="zi" lang="zh-Hant">(a) 用 AD-AS 圖說明降息和升息各會怎樣。(b) 誰對？並建議政府更好的做法。</span></li></ol><h2 id="q1">Q1 · GDP, transfers and the floods<span class="zi" lang="zh-Hant">GDP、移轉與洪水</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>(a) Define GDP and explain the four parts of C + I + G + NX. (b) Say whether each item is in Thailand’s GDP and in which part: (i) foreign tourists’ spending in Phuket; (ii) money sent home by Thai workers in Taiwan; (iii) the 5,000 baht paid to each flooded household; (iv) the 40 billion baht of floodwalls; (v) new machines bought from Japan to restart factories. (c) The deputy minister says the floods “will cut our GDP by 300 billion baht”. Is that how GDP measures the loss? Explain.<span class="zi" lang="zh-Hant">(a) 定義 GDP 和四個組成。(b) 各項是否算、屬於哪個組成。(c) 副部長的說法對嗎？</span></p></div><div class="wb" data-q="1" data-text="(a) Define GDP and explain the four parts of C + I + G + NX. (b) Say whether each item is in Thailand’s GDP and in which part: (i) foreign tourists’ spending in Phuket; (ii) money sent home by Thai workers in Taiwan; (iii) the 5,000 baht paid to each flooded household; (iv) the 40 billion baht of floodwalls; (v) new machines bought from Japan to restart factories. (c) The deputy minister says the floods “will cut our GDP by 300 billion baht”. Is that how GDP measures the loss? Explain."><textarea aria-label="Your answer to question 1" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>One hint 一個提示</summary><p>For (c), think about the words “produced” and “in a given period”. GDP measures this year’s production, a flow. The destroyed factories were a stock of wealth built in earlier years.<span class="zi" lang="zh-Hant">(c) 想「生產」和「期間」：GDP 是流量，被毀的是以前累積的存量。</span></p></details><details class="ansd"><summary>Exam answer 考場答案（249 words）</summary><div class="tbl"><table><thead><tr><th>Item<span class="zi" lang="zh-Hant">項目</span></th><th>Counted?<span class="zi" lang="zh-Hant">算嗎</span></th><th>Part<span class="zi" lang="zh-Hant">組成</span></th></tr></thead><tbody><tr><td>(i) tourists in Phuket</td><td>Yes</td><td>Exports of services</td></tr><tr><td>(ii) money from Taiwan</td><td>No</td><td>GNI; spending it is C</td></tr><tr><td>(iii) 5,000 baht</td><td>No</td><td>Transfer</td></tr><tr><td>(iv) floodwalls</td><td>Yes</td><td>G</td></tr><tr><td>(v) machines from Japan</td><td>Yes, then subtracted</td><td>I, and imports</td></tr></tbody></table></div><p><span class="lab2">(a)</span><span class="en pm">GDP is the market value of all final goods and services produced within a country in a given period. It can be split by who buys the output. C is household spending on final goods and services. I is firms’ spending on new capital goods such as machines, buildings and inventories. G is government purchases of goods and services. NX is exports minus imports.</span><span class="zi" lang="zh-Hant">定義與四組成</span></p><p><span class="lab2">(b)</span><span class="en pm">(i) Counted as exports: the hotel and food services are produced in Thailand and sold to foreigners. (ii) Not in GDP: the work was done in Taiwan, so it is part of Thai GNI. When families spend it in Thailand, that spending is C. (iii) Not counted: it is a transfer, and nothing is produced. (iv) Counted as G: the government buys construction work done in Thailand this year. (v) The machines are counted in I, but they were made in Japan, so the same amount is subtracted as imports. The net effect on Thai GDP is zero, though installing them is Thai production.</span><span class="zi" lang="zh-Hant">各項</span></p><p><span class="lab2">(c)</span><span class="en pm">No. GDP is a flow: the value of what is produced this year. The 300 billion baht of factories, homes and cars is a stock of wealth built in earlier years, and GDP does not subtract it. The floods lower GDP because factories stop producing for a month and the rice harvest is smaller. That lost output is what GDP records. Rebuilding even adds to GDP as new investment, but the country is not richer: it is replacing what it lost.</span><span class="zi" lang="zh-Hant">流量與存量</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Calling the 5,000 baht G.<span class="zi" lang="zh-Hant">補助當 G</span></li><li>Counting the Japanese machines as Thai production.<span class="zi" lang="zh-Hant">進口機器算泰國</span></li><li>Agreeing with the deputy minister.<span class="zi" lang="zh-Hant">同意副部長</span></li></ul></details><h2 id="q2">Q2 · The middle-income trap<span class="zi" lang="zh-Hant">中所得陷阱</span></h2><div class="qbox"><p><b>Question · 8 points</b></p><p>Thailand has stayed a middle-income country for over thirty years. Using the Puzzle of Growth, identify three factors in the case that hold Thailand back from becoming a high-income country. Explain each one and say whether it is immediate or ultimate.<span class="zi" lang="zh-Hant">用成長之謎找三個讓泰國停在中所得的因素，說明並判斷層次。</span></p></div><div class="wb" data-q="2" data-text="Thailand has stayed a middle-income country for over thirty years. Using the Puzzle of Growth, identify three factors in the case that hold Thailand back from becoming a high-income country. Explain each one and say whether it is immediate or ultimate."><textarea aria-label="Your answer to question 2" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>One hint 一個提示</summary><p>Use the last paragraph. Choose factors from different layers, and connect at least one to the floods.<span class="zi" lang="zh-Hant">用最後一段，跨層挑，至少一個連到洪水。</span></p></details><details class="ansd"><summary>Exam answer 考場答案（201 words）</summary><div class="tbl"><table><thead><tr><th>Case says<span class="zi" lang="zh-Hant">個案</span></th><th>Factor<span class="zi" lang="zh-Hant">因素</span></th><th>Layer<span class="zi" lang="zh-Hant">層次</span></th></tr></thead><tbody><tr><td>Skills mismatch, falling test scores, shrinking workforce</td><td>Human capital</td><td>Immediate</td></tr><tr><td>Designed abroad, low research spending</td><td>Technology</td><td>Immediate</td></tr><tr><td>Two coups, many governments, plans dropped</td><td>Institutions: political stability</td><td>Middle</td></tr><tr><td>A few groups dominate retail, energy, telecoms</td><td>Institutions: competitive markets</td><td>Middle</td></tr><tr><td>Industry on a low river plain</td><td>Geography</td><td>Ultimate</td></tr><tr><td>Central location, deep-sea port</td><td>Geography (helps)</td><td>Ultimate</td></tr></tbody></table></div><p><span class="lab2">Framework</span><span class="en pm">The Puzzle of Growth has layers: immediate causes such as physical capital, human capital and technology; incentives and institutions behind them; and ultimate causes such as geography, history, culture and luck.</span><span class="zi" lang="zh-Hant">框架</span></p><p><span class="lab2">Factor 1</span><span class="en pm">Human capital, an immediate factor. Many students leave school without the skills employers want, test scores have fallen, and the workforce is shrinking as people age. Fewer and less skilled workers mean lower output per worker, so Thai firms find it hard to move into higher-value work.</span><span class="zi" lang="zh-Hant">人力資本</span></p><p><span class="lab2">Factor 2</span><span class="en pm">Political instability, an institution, in the middle layer. Two coups since 2006 and frequent changes of government mean that long-term plans are dropped. Investors build factories only if the rules will last long enough to repay them, so instability lowers investment and slows the growth of capital.</span><span class="zi" lang="zh-Hant">政治穩定</span></p><p><span class="lab2">Factor 3</span><span class="en pm">Geography, an ultimate factor. Much of Thai industry sits on a low river plain that floods often. Floods destroy capital and stop production, as this year shows, so firms face extra risk and some may invest in other countries instead. Geography also helps Thailand: its central location and Laem Chabang port keep trade costs low.</span><span class="zi" lang="zh-Hant">地理</span></p><p><span class="lab2">Link</span><span class="en pm">Technology is a fourth problem: most products are designed abroad and research is low, so Thailand earns little of their value.</span><span class="zi" lang="zh-Hant">技術</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Giving “aging” with no link to output.<span class="zi" lang="zh-Hant">只寫老化沒說影響</span></li><li>Writing “politics is bad” without the mechanism: no stable rules, less investment.<span class="zi" lang="zh-Hant">沒有機制</span></li></ul></details><h2 id="q3">Q3 · The shock<span class="zi" lang="zh-Hant">衝擊</span></h2><div class="qbox"><p><b>Question · 8 points</b></p><p>Identify the shock that hit Thailand this year. Use a fully labeled AD-AS diagram to show what happens to real GDP growth and inflation. Explain your diagram.<span class="zi" lang="zh-Hant">判斷衝擊，用完整標示的 AD-AS 圖說明成長和通膨。</span></p></div><div class="wb" data-q="3" data-text="Identify the shock that hit Thailand this year. Use a fully labeled AD-AS diagram to show what happens to real GDP growth and inflation. Explain your diagram."><textarea aria-label="Your answer to question 3" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>One hint 一個提示</summary><p>Growth fell and inflation rose: they moved in opposite directions. Which shock does that?<span class="zi" lang="zh-Hant">成長降、通膨升，反向，是哪種衝擊？</span></p></details><details class="ansd"><summary>Exam answer 考場答案（158 words）</summary><div class="tbl"><table><thead><tr><th>Check<span class="zi" lang="zh-Hant">檢查</span></th><th>Case<span class="zi" lang="zh-Hant">個案</span></th><th>So<span class="zi" lang="zh-Hant">所以</span></th></tr></thead><tbody><tr><td>Ability to produce?</td><td>Factories under water, smaller rice harvest</td><td>Changed: real shock</td></tr><tr><td>Direction</td><td>Growth 3.0% → 1.2%, inflation 1.0% → 3.6%</td><td>Negative</td></tr><tr><td>Curve</td><td></td><td>LRAS left</td></tr></tbody></table></div><figure class="adas" data-s="1"><figcaption><b>Thailand: floods and drought</b></figcaption><div class="adbtn"><button type="button" class="zbtn" data-s="0">Start<span class="zi" lang="zh-Hant">原本</span></button><button type="button" class="zbtn on" data-s="1">After the shock<span class="zi" lang="zh-Hant">衝擊後</span></button></div><svg viewBox="0 0 470 330" role="img" aria-label="Thailand: floods and drought"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahm"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="aam"/></marker></defs><line x1="54.0" y1="284.0" x2="372.0" y2="284.0" class="ax" marker-end="url(#ah)"/><line x1="54.0" y1="284.0" x2="54.0" y2="8.0" class="ax" marker-end="url(#ah)"/><text x="370.0" y="316.0" text-anchor="end" class="axl">Real GDP growth rate (%)</text><text transform="translate(16 14.0) rotate(-90)" text-anchor="end" class="axl">Inflation rate, π (%)</text><g class="el lr" data-step="0" data-old="1"><line x1="210.0" y1="284.0" x2="210.0" y2="22.0" class="c lras"/><text x="214.0" y="28.0" text-anchor="start" class="lb">LRAS0</text></g><g class="el " data-step="0" data-old="1"><line x1="54.0" y1="266.0" x2="366.0" y2="86.0" class="c sras"/><text x="370.0" y="90.0" text-anchor="start" class="lb srast">SRAS, E(π)=π0</text></g><g class="el " data-step="0"><line x1="54.0" y1="41.0" x2="334.8" y2="284.0" class="c ad"/><text x="338.8" y="276.0" text-anchor="start" class="lb adt">AD0</text></g><g class="el p" data-step="0"><line x1="210.0" y1="176.0" x2="210.0" y2="284.0" class="gd"/><line x1="54.0" y1="176.0" x2="210.0" y2="176.0" class="gd"/><text x="210.0" y="299.0" text-anchor="middle" class="tk">g*</text><text x="49.0" y="180.0" text-anchor="end" class="tk">π0</text><circle cx="210.0" cy="176.0" r="4.5" class="pt"/><text x="217.0" y="169.0" text-anchor="start" class="pn">A</text></g><g class="el lr" data-step="1"><line x1="147.6" y1="284.0" x2="147.6" y2="22.0" class="c lras"/><text x="151.6" y="28.0" text-anchor="start" class="lb">LRAS1</text></g><g class="el " data-step="1"><line x1="210.0" y1="51.8" x2="152.3" y2="51.8" class="ar" marker-end="url(#aa)"/></g><g class="el p" data-step="1"><line x1="147.6" y1="122.0" x2="147.6" y2="284.0" class="gd"/><line x1="54.0" y1="122.0" x2="147.6" y2="122.0" class="gd"/><text x="147.6" y="299.0" text-anchor="middle" class="tk">g1</text><text x="49.0" y="126.0" text-anchor="end" class="tk">π1</text><circle cx="147.6" cy="122.0" r="4.5" class="pt"/><text x="154.6" y="115.0" text-anchor="start" class="pn">B</text></g><g class="el " data-step="1"><line x1="54.0" y1="176.0" x2="334.8" y2="14.0" class="c sras"/><text x="338.8" y="24.0" text-anchor="start" class="lb srast">SRAS1, E(π)=π1</text></g></svg></figure><p><span class="lab2">Shock</span><span class="en pm">This is a negative real shock. The floods put factories under water and the drought cut the rice harvest, so Thailand can produce less with the same workers and capital. The shock also spread: factories in Japan and Malaysia stopped because Thai parts did not arrive.</span><span class="zi" lang="zh-Hant">負實質衝擊</span></p><p><span class="lab2">Diagram</span><span class="en pm">LRAS shifts left from LRAS0 at g* to LRAS1 at g1. AD does not shift, because spending growth has not changed.</span><span class="zi" lang="zh-Hant">LRAS 左移</span></p><p><span class="lab2">Result</span><span class="en pm">The new equilibrium is B, where AD meets the new LRAS. Real growth falls from g* to g1, and inflation rises from π0 to π1. The same spending growth now chases fewer goods, so prices rise faster: rice and car repairs cost more. This matches the case: growth fell to 1.2% and inflation rose to 3.6%. Expected inflation rises too, so SRAS shifts up through B.</span><span class="zi" lang="zh-Hant">結果</span></p><p><span class="lab2">How long</span><span class="en pm">Growth stays low while the factories and fields are damaged. It recovers when the capital is rebuilt and the harvest returns, which moves LRAS back.</span><span class="zi" lang="zh-Hant">持續多久</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Calling it an AD shock because spending on repairs changed.<span class="zi" lang="zh-Hant">當需求衝擊</span></li><li>Showing inflation falling.<span class="zi" lang="zh-Hant">通膨畫成下降</span></li><li>Drawing an AD shift with no change in LRAS.<span class="zi" lang="zh-Hant">只移 AD</span></li></ul></details><h2 id="q4">Q4 · Who is right about rates?<span class="zi" lang="zh-Hant">誰對？</span></h2><div class="qbox"><p><b>Question · 8 points</b></p><p>The finance minister wants a rate cut “to save growth”, but the Bank of Thailand refuses. (a) Use AD-AS diagrams to show what would happen if the Bank of Thailand cut rates, and what would happen if it raised them. (b) Who is right? Discuss, and suggest a better response by the government.<span class="zi" lang="zh-Hant">(a) 用 AD-AS 圖說明降息和升息各會怎樣。(b) 誰對？並建議政府更好的做法。</span></p></div><div class="wb" data-q="4" data-text="The finance minister wants a rate cut “to save growth”, but the Bank of Thailand refuses. (a) Use AD-AS diagrams to show what would happen if the Bank of Thailand cut rates, and what would happen if it raised them. (b) Who is right? Discuss, and suggest a better response by the government."><textarea aria-label="Your answer to question 4" placeholder="Write your answer here. 在這裡寫，中英夾雜也可以。"></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback 複製去批改</button></div></div><details class="ansd"><summary>One hint 一個提示</summary><p>A negative real shock is the dilemma case: monetary policy can help growth or inflation, not both. Then ask what actually brings LRAS back.<span class="zi" lang="zh-Hant">負實質衝擊是兩難：只能顧一邊。再想什麼能讓 LRAS 回來。</span></p></details><details class="ansd"><summary>Exam answer 考場答案（222 words）</summary><div class="tbl"><table><thead><tr><th>Option<span class="zi" lang="zh-Hant">選項</span></th><th>AD</th><th>Growth<span class="zi" lang="zh-Hant">成長</span></th><th>Inflation<span class="zi" lang="zh-Hant">通膨</span></th></tr></thead><tbody><tr><td>Cut rates</td><td>Right</td><td>A little higher</td><td>Much higher</td></tr><tr><td>Raise rates</td><td>Left</td><td>Even lower</td><td>Lower</td></tr><tr><td>Rebuild capital</td><td>No change</td><td>LRAS moves back</td><td>Falls back</td></tr></tbody></table></div><figure class="adas" data-s="2"><figcaption><b>If the Bank of Thailand cuts rates</b></figcaption><div class="adbtn"><button type="button" class="zbtn" data-s="0">Start<span class="zi" lang="zh-Hant">原本</span></button><button type="button" class="zbtn" data-s="1">After the shock<span class="zi" lang="zh-Hant">衝擊後</span></button><button type="button" class="zbtn on" data-s="2">If it loosens<span class="zi" lang="zh-Hant">若寬鬆</span></button></div><svg viewBox="0 0 470 330" role="img" aria-label="If the Bank of Thailand cuts rates"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahm"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="aam"/></marker></defs><line x1="54.0" y1="284.0" x2="372.0" y2="284.0" class="ax" marker-end="url(#ah)"/><line x1="54.0" y1="284.0" x2="54.0" y2="8.0" class="ax" marker-end="url(#ah)"/><text x="370.0" y="316.0" text-anchor="end" class="axl">Real GDP growth rate (%)</text><text transform="translate(16 14.0) rotate(-90)" text-anchor="end" class="axl">Inflation rate, π (%)</text><g class="el lr" data-step="0" data-old="1"><line x1="210.0" y1="284.0" x2="210.0" y2="22.0" class="c lras"/><text x="214.0" y="28.0" text-anchor="start" class="lb">LRAS0</text></g><g class="el " data-step="0" data-old="1"><line x1="54.0" y1="266.0" x2="366.0" y2="86.0" class="c sras"/><text x="370.0" y="90.0" text-anchor="start" class="lb srast">SRAS, E(π)=π0</text></g><g class="el " data-step="0" data-old="2"><line x1="54.0" y1="41.0" x2="334.8" y2="284.0" class="c ad"/><text x="338.8" y="276.0" text-anchor="start" class="lb adt">AD0</text></g><g class="el p" data-step="0"><line x1="210.0" y1="176.0" x2="210.0" y2="284.0" class="gd"/><line x1="54.0" y1="176.0" x2="210.0" y2="176.0" class="gd"/><text x="210.0" y="299.0" text-anchor="middle" class="tk">g*</text><text x="49.0" y="180.0" text-anchor="end" class="tk">π0</text><circle cx="210.0" cy="176.0" r="4.5" class="pt"/><text x="217.0" y="169.0" text-anchor="start" class="pn">A</text></g><g class="el lr" data-step="1"><line x1="147.6" y1="284.0" x2="147.6" y2="22.0" class="c lras"/><text x="151.6" y="28.0" text-anchor="start" class="lb">LRAS1</text></g><g class="el " data-step="1"><line x1="210.0" y1="51.8" x2="152.3" y2="51.8" class="ar" marker-end="url(#aa)"/></g><g class="el p" data-step="1"><line x1="147.6" y1="122.0" x2="147.6" y2="284.0" class="gd"/><line x1="54.0" y1="122.0" x2="147.6" y2="122.0" class="gd"/><text x="147.6" y="299.0" text-anchor="middle" class="tk">g1</text><text x="49.0" y="126.0" text-anchor="end" class="tk">π1</text><circle cx="147.6" cy="122.0" r="4.5" class="pt"/><text x="154.6" y="115.0" text-anchor="start" class="pn">B</text></g><g class="el " data-step="1"><line x1="54.0" y1="176.0" x2="334.8" y2="14.0" class="c sras"/><text x="338.8" y="24.0" text-anchor="start" class="lb srast">SRAS1, E(π)=π1</text></g><g class="el " data-step="2"><line x1="116.4" y1="95.0" x2="142.9" y2="72.1" class="ar" marker-end="url(#aa)"/></g><g class="el " data-step="2"><line x1="85.2" y1="14.0" x2="366.0" y2="257.0" class="c ad"/><text x="370.0" y="261.0" text-anchor="start" class="lb adt">AD1</text></g><g class="el p" data-step="2"><line x1="185.0" y1="100.4" x2="185.0" y2="284.0" class="gd"/><line x1="54.0" y1="100.4" x2="185.0" y2="100.4" class="gd"/><text x="49.0" y="104.4" text-anchor="end" class="tk">π2</text><circle cx="185.0" cy="100.4" r="4.5" class="pt"/><text x="192.0" y="93.4" text-anchor="start" class="pn">C</text></g></svg></figure><figure class="adas" data-s="2"><figcaption><b>If the Bank of Thailand raises rates</b></figcaption><div class="adbtn"><button type="button" class="zbtn" data-s="0">Start<span class="zi" lang="zh-Hant">原本</span></button><button type="button" class="zbtn" data-s="1">After the shock<span class="zi" lang="zh-Hant">衝擊後</span></button><button type="button" class="zbtn on" data-s="2">If it tightens<span class="zi" lang="zh-Hant">若緊縮</span></button></div><svg viewBox="0 0 470 330" role="img" aria-label="If the Bank of Thailand raises rates"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahm"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="aam"/></marker></defs><line x1="54.0" y1="284.0" x2="372.0" y2="284.0" class="ax" marker-end="url(#ah)"/><line x1="54.0" y1="284.0" x2="54.0" y2="8.0" class="ax" marker-end="url(#ah)"/><text x="370.0" y="316.0" text-anchor="end" class="axl">Real GDP growth rate (%)</text><text transform="translate(16 14.0) rotate(-90)" text-anchor="end" class="axl">Inflation rate, π (%)</text><g class="el lr" data-step="0" data-old="1"><line x1="210.0" y1="284.0" x2="210.0" y2="22.0" class="c lras"/><text x="214.0" y="28.0" text-anchor="start" class="lb">LRAS0</text></g><g class="el " data-step="0" data-old="1"><line x1="54.0" y1="266.0" x2="366.0" y2="86.0" class="c sras"/><text x="370.0" y="90.0" text-anchor="start" class="lb srast">SRAS, E(π)=π0</text></g><g class="el " data-step="0" data-old="2"><line x1="54.0" y1="41.0" x2="334.8" y2="284.0" class="c ad"/><text x="338.8" y="276.0" text-anchor="start" class="lb adt">AD0</text></g><g class="el p" data-step="0"><line x1="210.0" y1="176.0" x2="210.0" y2="284.0" class="gd"/><line x1="54.0" y1="176.0" x2="210.0" y2="176.0" class="gd"/><text x="210.0" y="299.0" text-anchor="middle" class="tk">g*</text><text x="49.0" y="180.0" text-anchor="end" class="tk">π0</text><circle cx="210.0" cy="176.0" r="4.5" class="pt"/><text x="217.0" y="169.0" text-anchor="start" class="pn">A</text></g><g class="el lr" data-step="1"><line x1="147.6" y1="284.0" x2="147.6" y2="22.0" class="c lras"/><text x="151.6" y="28.0" text-anchor="start" class="lb">LRAS1</text></g><g class="el " data-step="1"><line x1="210.0" y1="51.8" x2="152.3" y2="51.8" class="ar" marker-end="url(#aa)"/></g><g class="el p" data-step="1"><line x1="147.6" y1="122.0" x2="147.6" y2="284.0" class="gd"/><line x1="54.0" y1="122.0" x2="147.6" y2="122.0" class="gd"/><text x="147.6" y="299.0" text-anchor="middle" class="tk">g1</text><text x="49.0" y="126.0" text-anchor="end" class="tk">π1</text><circle cx="147.6" cy="122.0" r="4.5" class="pt"/><text x="154.6" y="115.0" text-anchor="start" class="pn">B</text></g><g class="el " data-step="1"><line x1="54.0" y1="176.0" x2="334.8" y2="14.0" class="c sras"/><text x="338.8" y="24.0" text-anchor="start" class="lb srast">SRAS1, E(π)=π1</text></g><g class="el " data-step="2"><line x1="116.4" y1="95.0" x2="89.9" y2="117.9" class="ar" marker-end="url(#aa)"/></g><g class="el " data-step="2"><line x1="54.0" y1="95.0" x2="272.4" y2="284.0" class="c ad"/><text x="276.4" y="276.0" text-anchor="start" class="lb adt">AD1</text></g><g class="el p" data-step="2"><line x1="110.2" y1="143.6" x2="110.2" y2="284.0" class="gd"/><line x1="54.0" y1="143.6" x2="110.2" y2="143.6" class="gd"/><text x="110.2" y="299.0" text-anchor="middle" class="tk">g2</text><text x="49.0" y="147.6" text-anchor="end" class="tk">π2</text><circle cx="110.2" cy="143.6" r="4.5" class="pt"/><text x="117.2" y="136.6" text-anchor="start" class="pn">C</text></g></svg></figure><p><span class="lab2">(a) Cut</span><span class="en pm">A rate cut is expansionary. The Bank of Thailand would buy bonds, rates fall, borrowing is cheaper and AD shifts right. Because the economy cannot produce more while factories are flooded, growth rises only a little above g1, and inflation rises further, from π1 to π2.</span><span class="zi" lang="zh-Hant">降息</span></p><p><span class="lab2">(a) Raise</span><span class="en pm">A rate rise is contractionary. Selling bonds raises rates and shifts AD left. Inflation falls back toward the target, but growth falls even further, to g2.</span><span class="zi" lang="zh-Hant">升息</span></p><p><span class="lab2">(b) Who is right</span><span class="en pm">The Bank of Thailand is mostly right. This is a negative real shock, so monetary policy faces a trade-off: it cannot bring back lost production without adding inflation, and inflation is already above target. A cut would also take 6 to 18 months to work. The governor is right that a rate cut “cannot rebuild a factory”. The minister’s attack is political pressure. If the bank gave in, it would lose credibility, people would expect higher inflation, and rates would have to be higher later. Holding rates, as it did, is a reasonable middle path.</span><span class="zi" lang="zh-Hant">央行大致對</span></p><p><span class="lab2">Better response</span><span class="en pm">The government should target the real problem. Spending on floodwalls, drainage and fast repair of factories and supply chains restores the capital that was lost and moves LRAS back to the right. Cash help to flooded households is a well-targeted transfer to people who lost income. A broad stimulus for everyone would mostly add inflation.</span><span class="zi" lang="zh-Hant">更好的做法</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Saying a rate cut “solves” the floods.<span class="zi" lang="zh-Hant">說降息能解決</span></li><li>Showing only one option. The question asks for both.<span class="zi" lang="zh-Hant">只畫一個</span></li><li>Ignoring central bank independence.<span class="zi" lang="zh-Hant">沒提央行獨立</span></li></ul></details><h2 id="check">Self-marking checklist</h2><p>Tick each one in your own answer.<span class="zi" lang="zh-Hant">對照自己的答案逐項打勾。</span></p><ul><li>Q1: the definition, the four parts, a reason for each item, and stock versus flow in (c).<span class="zi" lang="zh-Hant">定義、四組成、理由、存量流量</span></li><li>Q2: three factors, each with a layer, case evidence and the effect on growth.<span class="zi" lang="zh-Hant">三個因素都有層次、證據、影響</span></li><li>Q3: negative real shock, LRAS left, inflation up.<span class="zi" lang="zh-Hant">負實質、LRAS 左移、通膨升</span></li><li>Q4: two diagrams, the trade-off, independence and a targeted government response.<span class="zi" lang="zh-Hant">兩張圖、取捨、獨立性、精準政策</span></li></ul>
+</article></main></div><script>(()=>{const b=document.getElementById('zBtn');b.onclick=()=>{const off=document.body.classList.toggle('nozh');b.classList.toggle('on',!off);b.setAttribute('aria-pressed',!off);b.textContent='中文 '+(off?'OFF':'ON')};const p=document.getElementById('pBtn');if(p){p.onclick=()=>{const on=document.body.classList.toggle('practice');p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);p.textContent='Practice mode '+(on?'ON':'OFF');document.querySelectorAll('.pm.shown').forEach(e=>e.classList.remove('shown'))};document.addEventListener('click',e=>{const t=e.target.closest('.pm');if(t&&document.body.classList.contains('practice'))t.classList.toggle('shown')})}})()</script>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); all.textContent = open ? 'Hide all answers' : 'Show all answers';
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script><script>(()=>{document.querySelectorAll('.wb').forEach(w=>{const t=w.querySelector('textarea'),c=w.querySelector('.wc'),b=w.querySelector('button'),k=location.pathname.split('/').pop()+':'+w.dataset.q;
+const n=()=>{const m=t.value.trim();c.textContent=(m?m.split(/\s+/).length:0)+' words'};
+try{t.value=localStorage.getItem(k)||''}catch(e){}n();
+t.addEventListener('input',()=>{n();try{localStorage.setItem(k,t.value)}catch(e){}});
+b.addEventListener('click',()=>{const x=document.title+' | Q'+w.dataset.q+'\nQuestion: '+w.dataset.text+'\n\nMy answer:\n'+t.value;const ok=()=>{b.textContent='Copied 已複製';setTimeout(()=>b.textContent='Copy for feedback 複製去批改',1500)};
+const fb=()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(ok,fb);else fb()})})})()</script><script>(()=>{document.querySelectorAll('figure.adas').forEach(f=>{const set=s=>{f.querySelectorAll('.el').forEach(e=>{const st=+e.dataset.step,o=e.dataset.old;e.classList.toggle('hid',st>s||(e.dataset.hide!==undefined&&s>=+e.dataset.hide));e.classList.toggle('old',o!==undefined&&s>=+o)});f.querySelectorAll('.adbtn .zbtn').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))};f.querySelectorAll('.adbtn .zbtn').forEach(b=>b.onclick=()=>set(+b.dataset.s));set(+f.dataset.s)})})()</script></body></html>
