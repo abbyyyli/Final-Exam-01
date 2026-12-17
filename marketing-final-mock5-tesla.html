@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Marketing Final Mock 5: Tesla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: #FFFFFF; background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six > div > span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: #FFFFFF; background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+.eq-route{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.eq-route figcaption{font-weight:600;color:var(--accent-ink);margin-bottom:14px}
+.eq-route-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:6px}
+.eq-route-steps>div{min-width:0;border-top:3px solid var(--accent);background:var(--bg);padding:12px 10px}
+.eq-step{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:5px}
+.eq-route-steps b{display:block;font-size:.9rem}.eq-route-steps p{font-size:.86rem;line-height:1.65;margin:8px 0;color:var(--muted)}
+.eq-route-steps a{display:block;font-size:.75rem;line-height:1.6}.eq-route-steps>i{align-self:center;font-style:normal;color:var(--accent)}
+.eq-route-result{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:10px;background:var(--tint);border-radius:7px;font-size:.86rem}
+@media(max-width:720px){.eq-route-steps{grid-template-columns:minmax(0,1fr);gap:5px}.eq-route-steps>i{text-align:center;transform:rotate(90deg)}.eq-route-steps>div{padding:10px 12px}}
+
+
+.doc a.case-text-link{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;font-weight:500}.doc a.case-text-link:hover{text-decoration-color:var(--accent-ink)}.doc a.case-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+
+.six > div > p{flex:1;min-width:0;margin:0}.steps > li{align-items:flex-start}.steps > li > .step-copy{flex:1;min-width:0;margin:0}
+
+.zhp { color: var(--accent-ink); background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .93rem; margin: .5rem 0 1rem; }
+.zi { display: block; color: var(--accent-ink); font-size: .86rem; margin-top: 3px; }
+body.nozh .zhp, body.nozh .zh, body.nozh .zi { display: none !important; }
+.zbtn { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.zbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+body.practice .pm { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+body.practice .pm.shown { filter: none; }
+.pat { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: .5rem 0; }
+.pat .lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.pat .en { font-family: var(--serif); font-size: 1.02rem; }
+.blank { color: var(--accent-ink); font-weight: 700; }
+.ex { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: .5rem 0 1rem; font-size: .95rem; }
+.ex b.lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .8rem 0 1.2rem; }
+.kc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.kc h4 { margin: 0 0 4px; font-size: 1rem; }
+.kc h4 small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.kc .q { font-size: .9rem; color: var(--muted); margin: 0 0 6px; }
+.kc .say { font-family: var(--serif); margin: 6px 0 0; font-size: .97rem; }
+.kc .chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.kc .chips span { font-size: .8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 1px 9px; }
+.line3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.line3 div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.line3 div b { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--accent-ink); }
+.line3 div span.k { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill li { margin: .6rem 0; }
+.drill .ans { display: block; margin-top: 4px; font-family: var(--serif); }
+@media (max-width: 700px) { .cards, .line3 { grid-template-columns: minmax(0, 1fr); } }
+
+
+.fwc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: .6rem 0 1.4rem; }
+.fwc .op { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 10px; }
+.fwc .op .lab, .fwc .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; display: block; margin-bottom: 2px; }
+.fwc .op .en { font-family: var(--serif); font-size: 1.02rem; }
+.fwc .sec { margin: 12px 0 4px; color: var(--muted); }
+.fwc ul { margin: 0; padding-left: 1.2em; }
+.fwc li { margin: .35rem 0; }
+.fwc li .en { font-family: var(--serif); }
+.fwc .about { margin: 0; }
+.fwc .trap { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.fwc .trap b { color: var(--dwl); }
+.src2 { font-size: .72rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+.skel { counter-reset: k; list-style: none; padding-left: 0 !important; }
+.skel li { counter-increment: k; position: relative; padding-left: 2.1em; margin: .6rem 0; }
+.skel li::before { content: counter(k); position: absolute; left: 0; top: .15em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem/1.5em var(--sans); text-align: center; }
+.tmpl { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: .6rem 0 1rem; }
+.tmpl h4 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.tmpl p { margin: .3rem 0; }
+.tmpl .en { font-family: var(--serif); }
+
+body.nozh .zi{display:none!important}.zi{font-family:var(--sans);font-weight:400}
+.tools{margin-bottom:4px}.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 20px 14px}
+.case h3{margin-top:.8rem}.qbox{background:var(--tint);border-radius:10px;padding:12px 16px}.qbox p{margin:.3rem 0}
+.stepl{font-weight:700;color:var(--accent-ink);margin:1.4rem 0 .4rem}
+details.ansd{background:var(--paper);border:1px solid var(--accent);border-radius:10px;margin:1rem 0;padding:0 16px}
+details.ansd summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0}
+details.ansd .en{font-family:var(--serif)}
+.src2,.skel li::before,.zbtn.on{color:var(--paper)!important}
+@media(max-width:560px){.doc th,.doc td{padding:8px 9px}}
+@media(max-width:900px){.rail{overflow:auto}}
+.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wb{margin:1rem 0}.wb textarea{width:100%;min-height:130px;font:400 1rem/1.7 var(--sans);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.wb div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.chain{background:var(--tint);border-radius:8px;padding:6px 12px;font-size:.92rem}@font-face{font-family:"LQ";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto");unicode-range:U+2018-201F,U+2026}
+@font-face{font-family:"LQS";src:local("Georgia"),local("Times New Roman"),local("Noto Serif");unicode-range:U+2018-201F,U+2026}
+:root{--sans:"LQ","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--serif:"LQS","Noto Serif TC","Songti TC",Georgia,serif}</style></head><body class="nozh"><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Final exams</a><span>/</span><b>Marketing · Final mock 5</b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents</button><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="zbtn" id="zBtn" type="button" aria-pressed="false">中文 OFF</button><button class="zbtn" id="pBtn" type="button" aria-pressed="false">Practice mode OFF</button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">Strategic Marketing · Final · Mock 5</p><h1>Marketing Final Mock 5: Tesla Thailand</h1><p class="lead">A real international brand, like the midterm: price cuts, grey imports, dealers, advertising and the sales force. Write it under exam conditions, then check the thinking and full answers.<span class="zi" lang="zh-Hant">跟期中考一樣是真實國際品牌：降價、平行輸入、經銷商、廣告、業務。先照考試寫，再看思路和完整答案。</span></p><p class="note-small">Practice mode blurs the sentences. Say one yourself, then click to check.<span class="zi" lang="zh-Hant">練習模式會把句子弄模糊，自己先說，再點開核對。</span></p></div>
+<h2 id="case">The case</h2><p class="note-small">Practice case built around a real brand, in the style of the midterm news article. The people, quotes, events and numbers are invented for practice. They are not facts about Tesla.<span class="zi" lang="zh-Hant">以真實品牌為背景的練習個案，形式仿期中考的新聞報導。人物、引言、事件和數字都是為了練習而編的，不是 Tesla 的真實資料。</span></p><div class="case"><h3>Tesla wants Thailand beyond Bangkok</h3><p>Tesla will spend 2 billion baht to win back Thai buyers after its share of the electric-car market fell from 25% to 9% in two years. Chinese brands with lower prices and dealers in almost every province have taken most of the growth. Tesla sells only through its website, with three showrooms in Bangkok shopping malls and two service centers, all in Bangkok. It has never run a TV or print advertisement in Thailand.<span class="zi" lang="zh-Hant">Tesla 將投入 20 億銖贏回泰國買家，因為它在電動車市場的占有率兩年內從 25% 掉到 9%。價格較低、幾乎每個府都有經銷商的中國品牌拿走了大部分成長。Tesla 只透過官網銷售，在曼谷商場有三間展示間、兩個服務中心，全部在曼谷。它在泰國從沒打過電視或平面廣告。</span></p><p><b>A price cut</b></p><p>Last month Tesla cut the price of its Model 3 by 15%, from 1.6 million to 1.36 million baht, with no warning. Orders rose from about 300 a month to 650 in the month after the cut. But 420 people who bought in the previous 30 days are angry, and some are asking for refunds. Prices of used Teslas fell by about 15%. In a survey of people thinking of buying an EV, 30% said that they would now wait for the next price cut.<span class="zi" lang="zh-Hant">上個月 Tesla 毫無預警地把 Model 3 降價 15%，從 160 萬降到 136 萬銖。訂單從每月約 300 台增加到降價後一個月的 650 台。但前 30 天內買車的 420 人很生氣，有人要求退錢。二手 Tesla 價格跌了約 15%。在考慮買電動車的人中，30% 說現在會等下一次降價。</span></p><p><b>Grey imports</b></p><p>Before Tesla opened officially in Thailand, independent traders imported about 1,000 Teslas and sold them for around 2.5 million baht each. Their owners now come to Tesla’s service centers, which accept them only after official customers, so they wait about three weeks. Traders still import a Performance version that Tesla Thailand does not sell, at about 400,000 baht above the official Model 3 price. Grey-import owners share their repair stories in a Facebook group with 15,000 members.<span class="zi" lang="zh-Hant">Tesla 正式進入泰國之前，獨立貿易商進口了約 1,000 台 Tesla，每台約 250 萬銖。這些車主現在到 Tesla 服務中心，但要排在官方客戶之後，平均等三週。貿易商還在進口 Tesla Thailand 沒賣的 Performance 版，比官方 Model 3 貴約 40 萬銖。平行輸入車主在一個 1.5 萬人的臉書社團分享維修經驗。</span></p><p><b>Outside Bangkok</b></p><p>About 35% of visitors to Tesla’s Thai website are from outside Bangkok, but they must drive to Bangkok for a test drive or a repair. One plan is to sign 20 local car dealers in the provinces. They would earn a 6% margin, and several have already asked whether they could offer discounts. The other plan is to open five Tesla-owned stores in Chiang Mai, Khon Kaen, Korat, Hat Yai and Pattaya, with ten mobile service vans. Over three years, the two plans would cost about the same.<span class="zi" lang="zh-Hant">Tesla 泰國官網約 35% 訪客來自曼谷以外，但他們要開到曼谷才能試駕或維修。一個方案是在各府簽 20 家當地經銷商，經銷商賺 6% 價差，已經有幾家問能不能打折。另一個方案是在清邁、孔敬、呵叻、合艾、芭達雅開五家 Tesla 直營店，加上十台行動服務車。三年下來兩案成本差不多。</span></p><p><b>Advertising</b></p><p>In a survey of people planning to buy a car this year, 85% know Tesla, but only 15% have ever driven an electric car. Their top worries are charging on long trips and how long the battery lasts. A famous Thai actor has offered to be Tesla’s presenter for 8 million baht a year. He drives a large pickup truck. The marketing team would rather spend the same money on weekend test-drive events at large condo projects and shopping malls in five provincial cities, and on short videos of real owners from those cities.<span class="zi" lang="zh-Hant">在今年打算買車的人當中，85% 知道 Tesla，但只有 15% 開過電動車，最擔心的是長途充電和電池能用多久。一位泰國知名演員開價每年 800 萬銖當 Tesla 代言人，他開的是大型皮卡。行銷團隊比較想把同樣的錢花在五個府城的大型公寓和商場週末試駕活動，以及當地真實車主的短影片。</span></p><p><b>Sales</b></p><p>Tesla’s showroom advisors earn a salary with no commission. They wait for visitors in the malls, and they say that 60% of their time goes to people who are “just looking”. Last quarter, a hotel group asked for a visit and a price for 40 cars with chargers. Nobody at Tesla was responsible for this, and the hotel bought a Chinese brand whose salesperson visited three times. Now a ride-hailing company wants 300 cars.<span class="zi" lang="zh-Hant">Tesla 展示間顧問領薪水、沒有佣金，在商場等客人上門，他們說 60% 的時間花在「只是看看」的人身上。上一季有個飯店集團要求拜訪，想買 40 台車加充電樁。Tesla 沒有人負責這件事，飯店最後買了中國品牌，對方業務來拜訪了三次。現在有一家叫車平台想買 300 台。</span></p></div><h2 id="paper">The paper</h2><p>Five questions, 7 points each, about a real international brand, like the midterm. Write it under exam conditions first: about 30 minutes a question. Then check the thinking and the full answers.<span class="zi" lang="zh-Hant">5 題各 7 分，跟期中考一樣是真實國際品牌。先照考試寫，每題約 30 分鐘，再看思路和完整答案。</span></p><ol><li>Tesla cut the Model 3 price by 15% last month, and recent buyers are angry. What pricing approach would you recommend for Tesla in Thailand from now on? Name the pricing strategy, give at least two reasons to support your answer, and suggest how Tesla should handle the owners who bought last month.<span class="zi" lang="zh-Hant">Tesla 上個月把 Model 3 降價 15%，最近的買家很生氣。你建議 Tesla 在泰國接下來採取怎樣的定價做法？說出定價策略、至少給兩個理由支持你的答案，並建議怎麼處理上個月買車的車主。</span></li><li>What would you recommend Tesla Thailand do about the grey-import cars and their owners? Give at least two recommendations and the reasons for them.<span class="zi" lang="zh-Hant">你建議 Tesla Thailand 怎麼處理平行輸入車和車主？至少給兩個建議和理由。</span></li><li>The managers are debating signing 20 provincial dealers or opening Tesla’s own stores. Which would you recommend, and why? Give at least two reasons to support your answer.<span class="zi" lang="zh-Hant">主管們在爭論要簽 20 家外府經銷商，還是開 Tesla 自己的店。你建議哪個？為什麼？至少給兩個理由支持你的答案。</span></li><li>What advertising objective would you recommend for Tesla, and how would you recommend it spend the 8 million baht? Give reasons to support your answer.<span class="zi" lang="zh-Hant">你建議 Tesla 的廣告目標是什麼？800 萬銖你建議怎麼花？給理由支持你的答案。</span></li><li>How would you recommend Tesla organize and pay its salespeople? Give at least two recommendations and the reasons for them.<span class="zi" lang="zh-Hant">你建議 Tesla 怎麼組織業務人員、怎麼付薪？至少給兩個建議和理由。</span></li></ol><h2 id="q1">Q1 · The price cut<span class="zi" lang="zh-Hant">降價</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>Tesla cut the Model 3 price by 15% last month, and recent buyers are angry. What pricing approach would you recommend for Tesla in Thailand from now on? Name the pricing strategy, give at least two reasons to support your answer, and suggest how Tesla should handle the owners who bought last month.<span class="zi" lang="zh-Hant">Tesla 上個月把 Model 3 降價 15%，最近的買家很生氣。你建議 Tesla 在泰國接下來採取怎樣的定價做法？說出定價策略、至少給兩個理由支持你的答案，並建議怎麼處理上個月買車的車主。</span></p></div><details class="ansd"><summary>1. Which concept <span class="zi" lang="zh-Hant">用哪個概念</span></summary><p>A high launch price that falls over time is <b>skimming</b>. The question is whether this cut was right, so use <b>price cuts</b> and the <b>price signal</b>: what happens to trust and to people who are waiting.<span class="zi" lang="zh-Hant">先高價再慢慢降＝吸脂定價。題目問這次降價對不對，所以用降價與價格訊號：信任會怎樣、等待的人會怎樣。</span></p><p>Playbook: <a href="marketing-final-playbook.html#f-skim">Skimming vs penetration</a> · <a href="marketing-final-playbook.html#f-cut">Price cuts</a> · <a href="marketing-final-playbook.html#f-limits">Price signal</a></p></details><details class="ansd"><summary>2. Use it on the case <span class="zi" lang="zh-Hant">套進題幹</span></summary><div class="tbl"><table><thead><tr><th>Effect of the cut<span class="zi" lang="zh-Hant">降價的影響</span></th><th>Evidence<span class="zi" lang="zh-Hant">證據</span></th><th>Good or bad<span class="zi" lang="zh-Hant">好或壞</span></th></tr></thead><tbody><tr><td>More orders now<span class="zi" lang="zh-Hant">現在訂單變多</span></td><td>300 → 650 a month<span class="zi" lang="zh-Hant">每月 300 → 650</span></td><td>Good, but may be pulled from the future<span class="zi" lang="zh-Hant">好，但可能是提前買</span></td></tr><tr><td>Last month’s buyers<span class="zi" lang="zh-Hant">上個月的買家</span></td><td>420 angry; lost 240,000 baht each<span class="zi" lang="zh-Hant">420 人、每人少 24 萬</span></td><td>Bad: trust<span class="zi" lang="zh-Hant">壞：信任</span></td></tr><tr><td>Used-car value<span class="zi" lang="zh-Hant">二手價</span></td><td>About −15%<span class="zi" lang="zh-Hant">約 −15%</span></td><td>Bad: every owner loses<span class="zi" lang="zh-Hant">壞：每個車主都虧</span></td></tr><tr><td>People waiting<span class="zi" lang="zh-Hant">等待的人</span></td><td>30% will wait for the next cut<span class="zi" lang="zh-Hant">30% 要等下一次</span></td><td>Bad: future sales<span class="zi" lang="zh-Hant">壞：未來的銷售</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (311 words)</summary><p><span class="lab2">Concept</span><span class="en pm">Tesla uses skimming: it launches at a high price and lowers it over time. Skimming works when some buyers will pay more and rivals cannot undercut quickly. Price also signals value, and a sudden cut tells customers that the old price was too high.</span><span class="zi" lang="zh-Hant">Tesla 用的是吸脂定價：高價上市，再隨時間降價。吸脂適用於有人願意多付、對手又無法很快削價的情況。價格也是價值的訊號，突然降價等於告訴顧客原價太高。</span></p><p><span class="lab2">Decision</span><span class="en pm">I recommend that Tesla keep the lower price but change how it changes prices. The cut itself can be right, but the way Tesla did it was wrong. The conditions for skimming have weakened, because cheaper Chinese brands now undercut Tesla, so a lower price was probably needed. But a 15% cut with no warning hurt the people who trust Tesla most.</span><span class="zi" lang="zh-Hant">我建議 Tesla 保留較低的價格，但改變調價的方式。降價本身可以是對的，但做法錯了。吸脂的條件變弱了，便宜的中國品牌正在削價競爭，所以可能需要降價。但毫無預警降 15%，傷到的是最信任 Tesla 的人。</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, the cut damaged trust. The 420 people who bought in the last 30 days lost 240,000 baht of value overnight, and every owner’s used car is now worth about 15% less. Angry owners tell friends, and word of mouth is Tesla’s main promotion.</span><span class="zi" lang="zh-Hant">第一，降價傷了信任。前 30 天買車的 420 人一夜之間少了 24 萬銖，每位車主的二手車也少了約 15%。生氣的車主會告訴朋友，而口碑正是 Tesla 主要的宣傳方式。</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, the cut teaches people to wait. Orders more than doubled in the first month, but some of those buyers would have bought later anyway. And 30% of people thinking of an EV now say they will wait for the next cut, so future months may be weak.</span><span class="zi" lang="zh-Hant">第二，降價讓人學會等。第一個月訂單多一倍以上，但有些人本來就會晚點買。而且 30% 考慮電動車的人說要等下一次降價，之後幾個月可能會變差。</span></p><p><span class="lab2">Advice: owners</span><span class="en pm">Tesla should not refund cash to everyone, because that would create a rule for every future change. But it should give buyers from the last 30 days something of real value, such as two years of free charging or a longer battery warranty. This keeps the price low for new buyers and shows respect for loyal ones.</span><span class="zi" lang="zh-Hant">Tesla 不必退現金給所有人，否則以後每次調價都要照辦。但應該給最近 30 天的買家實質價值，例如兩年免費充電或延長電池保固。這樣新買家的價格維持低，也表現出對忠實顧客的尊重。</span></p><p><span class="lab2">Advice: future</span><span class="en pm">In future, Tesla should change prices at clear moments, such as a new model year, and announce them in advance. It could also offer 30-day price protection, so nobody loses money for buying at the wrong week. I would judge the cut by orders over three months and by used-car prices, not by the first month.</span><span class="zi" lang="zh-Hant">以後應該在清楚的時間點調價，例如新年式，並事先公告。也可以提供 30 天價格保障，讓沒有人因為買錯週而虧錢。我會用三個月的訂單和二手價來判斷降價，不是只看第一個月。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Saying the cut worked because orders doubled.<span class="zi" lang="zh-Hant">因為訂單加倍就說有效</span></li><li>Naming no pricing strategy.<span class="zi" lang="zh-Hant">沒說出定價策略</span></li><li>Refunding everyone, or ignoring the owners.<span class="zi" lang="zh-Hant">全部退錢，或完全不理車主</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">Tesla launched with skimming: a high price first, then lower prices over time. Cutting the price can be right, because cheaper Chinese EVs are taking buyers, and orders more than doubled. But a sudden 15% cut damaged trust. Last month’s buyers lost 240,000 baht of value overnight, used Teslas lost value, and 30% of people who are thinking of an EV now say they will wait for the next cut. Tesla should not refund cash to everyone, but it should give buyers from the last 30 days something real, such as two years of free charging. In future, it should change prices with a new model year and offer 30-day price protection. I would judge the cut by orders over three months, not one.</span><span class="zi" lang="zh-Hant">Tesla 用的是吸脂定價：先高價，再慢慢降。降價本身可以是對的，因為更便宜的中國電動車在搶客人，訂單也多了一倍以上。但突然降 15% 傷了信任：上個月的買家一夜之間少了 24 萬銖價值，二手 Tesla 也跌價，而且 30% 考慮電動車的人說要等下一次降價。Tesla 不必退現金給每個人，但應該給最近 30 天的買家實質補償，例如兩年免費充電。以後要隨新年式調價，並提供 30 天價格保障。我會用三個月的訂單來判斷降價有沒有效，不是一個月。</span></p><p class="chain zi" lang="zh-Hant">吸脂定價 → 降價本身可以 → 突然降 15% 傷信任 → 舊車主虧、二手跌、30% 等下一次 → 補償近 30 天買家 → 新年式調價、價格保障 → 看三個月</p></details><div class="wb" data-q="1" data-text="Tesla cut the Model 3 price by 15% last month, and recent buyers are angry. What pricing approach would you recommend for Tesla in Thailand from now on? Name the pricing strategy, give at least two reasons to support your answer, and suggest how Tesla should handle the owners who bought last month."><textarea aria-label="Your answer to question 1" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q2">Q2 · Grey imports<span class="zi" lang="zh-Hant">平行輸入</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>What would you recommend Tesla Thailand do about the grey-import cars and their owners? Give at least two recommendations and the reasons for them.<span class="zi" lang="zh-Hant">你建議 Tesla Thailand 怎麼處理平行輸入車和車主？至少給兩個建議和理由。</span></p></div><details class="ansd"><summary>1. Which concept <span class="zi" lang="zh-Hant">用哪個概念</span></summary><p>Real cars sold outside the official channel are a <b>grey market</b>. They are not fakes. Ask why the gap exists, then give official buyers something extra, which is the <b>augmented product</b> (warranty, service).<span class="zi" lang="zh-Hant">在官方通路外賣的真車＝灰色市場，不是假貨。先問缺口為什麼存在，再給官方買家額外的東西，也就是延伸產品（保固、服務）。</span></p><p>Playbook: <a href="marketing-final-playbook.html#f-grey">Grey market</a> · <a href="marketing-final-playbook.html#f-levels">Product levels</a></p></details><details class="ansd"><summary>2. Use it on the case <span class="zi" lang="zh-Hant">套進題幹</span></summary><div class="tbl"><table><thead><tr><th>Why the grey market exists<span class="zi" lang="zh-Hant">為什麼有灰色市場</span></th><th>What Tesla can do<span class="zi" lang="zh-Hant">Tesla 可以做什麼</span></th></tr></thead><tbody><tr><td>Cars came before the official launch<span class="zi" lang="zh-Hant">官方上市前就進來</span></td><td>Serve the owners: paid inspection and warranty<span class="zi" lang="zh-Hant">服務車主：付費檢查加保固</span></td></tr><tr><td>Performance version not sold officially<span class="zi" lang="zh-Hant">官方沒賣 Performance 版</span></td><td>Sell it officially, or take orders for it<span class="zi" lang="zh-Hant">正式販售或接受訂購</span></td></tr><tr><td>Owners feel like second-class customers<span class="zi" lang="zh-Hant">車主覺得被當次等顧客</span></td><td>Fair service; answer in their Facebook group<span class="zi" lang="zh-Hant">公平服務；在社團回應</span></td></tr><tr><td>Official buyers get nothing extra<span class="zi" lang="zh-Hant">官方買家沒多得什麼</span></td><td>Full warranty, charging credit, trade-in<span class="zi" lang="zh-Hant">完整保固、充電額度、換購</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (285 words)</summary><p><span class="lab2">Concept</span><span class="en pm">A grey market is real products resold outside the authorized channel, usually because of a price or product gap. It is unauthorized, but it is different from selling fakes. The brand loses control of price, image and after-sales service.</span><span class="zi" lang="zh-Hant">灰色市場是在授權通路之外轉賣的真品，通常因為價格或產品有落差。它沒有授權，但跟賣假貨不同。品牌會失去對價格、形象和售後服務的控制。</span></p><p><span class="lab2">Situation</span><span class="en pm">Here the gap came from timing and range. About 1,000 cars arrived before Tesla opened, and traders still import a Performance version that Tesla Thailand does not sell. These owners are still Tesla drivers, and people see them as Tesla customers. When they wait three weeks for a repair, they tell 15,000 people in their group.</span><span class="zi" lang="zh-Hant">這裡的缺口來自時間和車款。約 1,000 台車在 Tesla 正式營運前就進來，貿易商還在進口官方沒賣的 Performance 版。這些車主還是開 Tesla 的人，別人也把他們當 Tesla 的顧客。等三週修車，他們就會告訴社團裡的 1.5 萬人。</span></p><p><span class="lab2">Advice 1</span><span class="en pm">First, Tesla should serve grey-import owners fairly instead of pushing them away. It can offer a paid official inspection, and cars that pass can buy an official warranty. This turns a complaint into revenue and makes the owners part of the official network. Tesla should also answer questions in their Facebook group, because silence lets the bad stories lead.</span><span class="zi" lang="zh-Hant">第一，公平服務平行輸入車主，而不是把他們推開。提供付費的官方檢查，通過的車可以購買官方保固。這把抱怨變成收入，也讓車主進入官方體系。也要在臉書社團回答問題，因為沉默會讓負面故事主導。</span></p><p><span class="lab2">Advice 2</span><span class="en pm">Second, Tesla should close the gap. If Thai buyers want the Performance version enough to pay 400,000 baht more through a trader, Tesla should sell it officially or take orders for it. Then traders have no reason to import it.</span><span class="zi" lang="zh-Hant">第二，縮小缺口。如果泰國買家願意透過貿易商多付 40 萬銖買 Performance 版，Tesla 就應該正式販售或接受訂購，貿易商就沒有理由進口了。</span></p><p><span class="lab2">Advice 3</span><span class="en pm">Third, Tesla should give official buyers something that traders cannot give. The core benefit of both cars is the same, so the difference must be in the augmented product: a full battery warranty, free charging credit, software support and trade-in help. These make the official car worth its price.</span><span class="zi" lang="zh-Hant">第三，給官方買家貿易商給不了的東西。兩台車的核心利益一樣，差別要在延伸產品：完整電池保固、免費充電額度、軟體支援、舊車換購。這些讓官方車值得那個價格。</span></p><p><span class="lab2">Avoid</span><span class="en pm">Tesla should not call these cars fake or threaten the owners. That would be untrue and would make the brand look cold. I would measure the number of grey-import cars that join the official warranty and the tone of the Facebook group.</span><span class="zi" lang="zh-Hant">不要說這些車是假貨，也不要威脅車主。那不是事實，也會讓品牌顯得冷漠。我會看加入官方保固的平行輸入車數量，以及臉書社團的討論氣氛。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Calling grey imports counterfeit.<span class="zi" lang="zh-Hant">把平行輸入說成假貨</span></li><li>Only saying “stop the traders”.<span class="zi" lang="zh-Hant">只說阻止貿易商</span></li><li>No reason why the gap exists.<span class="zi" lang="zh-Hant">沒說缺口為什麼存在</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">The grey-import cars are real Teslas sold outside the official channel, so they are not fakes. The grey market exists because of a gap: the cars came before the official launch, and traders still bring in a Performance version that Tesla Thailand does not sell. Tesla should not refuse these owners, because their bad repair stories spread in a 15,000-member group and hurt the brand. It should offer a paid official inspection that lets them buy a warranty, which turns them into customers. It should close the gap by selling the Performance version officially. And it should give official buyers what traders cannot: a full warranty, free charging credit and trade-in support.</span><span class="zi" lang="zh-Hant">平行輸入車是在官方通路外賣的真 Tesla，不是假貨。灰色市場存在是因為有缺口：這些車比官方上市更早進來，貿易商現在還在進口 Tesla Thailand 沒賣的 Performance 版。Tesla 不應該拒絕這些車主，因為他們的維修抱怨會在 1.5 萬人的社團裡擴散、傷害品牌。應該提供付費的官方檢查，讓他們能買保固，把他們變成顧客；正式推出 Performance 版來縮小缺口；並給官方買家貿易商給不了的東西：完整保固、免費充電額度和舊車換購。</span></p><p class="chain zi" lang="zh-Hant">真車不是假貨 → 有缺口：先進來、沒賣的版本 → 不要拒絕：抱怨會擴散 → 付費檢查加保固 → 正式賣 Performance → 官方買家多保固、充電、換購</p></details><div class="wb" data-q="2" data-text="What would you recommend Tesla Thailand do about the grey-import cars and their owners? Give at least two recommendations and the reasons for them."><textarea aria-label="Your answer to question 2" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q3">Q3 · Dealers or own stores<span class="zi" lang="zh-Hant">經銷商或直營店</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>The managers are debating signing 20 provincial dealers or opening Tesla’s own stores. Which would you recommend, and why? Give at least two reasons to support your answer.<span class="zi" lang="zh-Hant">主管們在爭論要簽 20 家外府經銷商，還是開 Tesla 自己的店。你建議哪個？為什麼？至少給兩個理由支持你的答案。</span></p></div><details class="ansd"><summary>1. Which concept <span class="zi" lang="zh-Hant">用哪個概念</span></summary><p>Dealers are <b>intermediaries</b>, and a dealer who discounts while Tesla sells online at a fixed price creates <b>channel conflict</b>. Owning the stores is <b>vertical integration</b>, which is mainly for control. Remember the class rule: if you remove the middleman, someone else must do its work.<span class="zi" lang="zh-Hant">經銷商是中間商；經銷商打折、Tesla 官網賣固定價，就會有通路衝突。開直營店是垂直整合，主要是為了控制。記得課堂規則：拿掉中間商，它的工作就要有人做。</span></p><p>Playbook: <a href="marketing-final-playbook.html#f-inter">Intermediaries and channel conflict</a> · <a href="marketing-final-playbook.html#f-vert">Vertical integration</a> · <a href="marketing-final-playbook.html#f-intens">Distribution intensity</a></p></details><details class="ansd"><summary>2. Use it on the case <span class="zi" lang="zh-Hant">套進題幹</span></summary><div class="tbl"><table><thead><tr><th></th><th>20 dealers<span class="zi" lang="zh-Hant">20 家經銷商</span></th><th>5 own stores + 10 vans<span class="zi" lang="zh-Hant">5 家直營＋10 台服務車</span></th></tr></thead><tbody><tr><td>Reach<span class="zi" lang="zh-Hant">覆蓋</span></td><td>More provinces<span class="zi" lang="zh-Hant">更多府</span></td><td>Five big cities plus vans<span class="zi" lang="zh-Hant">五大城加服務車</span></td></tr><tr><td>Price control<span class="zi" lang="zh-Hant">價格控制</span></td><td>Weak: dealers want to discount<span class="zi" lang="zh-Hant">弱：想打折</span></td><td>Strong: one fixed price<span class="zi" lang="zh-Hant">強：單一價格</span></td></tr><tr><td>Conflict with the website<span class="zi" lang="zh-Hant">和官網衝突</span></td><td>Yes<span class="zi" lang="zh-Hant">有</span></td><td>No<span class="zi" lang="zh-Hant">沒有</span></td></tr><tr><td>Who does test drives and service<span class="zi" lang="zh-Hant">誰負責試駕和維修</span></td><td>Dealers<span class="zi" lang="zh-Hant">經銷商</span></td><td>Tesla must do it<span class="zi" lang="zh-Hant">Tesla 自己做</span></td></tr><tr><td>Cost over three years<span class="zi" lang="zh-Hant">三年成本</span></td><td>About the same<span class="zi" lang="zh-Hant">差不多</span></td><td>About the same<span class="zi" lang="zh-Hant">差不多</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (278 words)</summary><p><span class="lab2">Decision</span><span class="en pm">Tesla should open its own five stores with ten mobile service vans, and it should not sign the dealers.</span><span class="zi" lang="zh-Hant">開五家直營店加十台行動服務車，不簽經銷商。</span></p><p><span class="lab2">Concept</span><span class="en pm">Intermediaries do useful work, such as test drives, delivery and service. Each layer adds a margin, and a new channel can fight with a current one, which is channel conflict. Vertical integration means owning more of the chain, and it is mainly for control.</span><span class="zi" lang="zh-Hant">中間商做有用的工作，例如試駕、交車、維修。每一層都會加價，新通路也可能跟現有通路打架，這就是通路衝突。垂直整合是擁有更多環節，主要是為了控制。</span></p><p><span class="lab2">Reason 1</span><span class="en pm">First, Tesla needs control of price. One fixed price online is part of the Tesla brand. Several dealers have already asked whether they can offer discounts. If one dealer gives 5% off, buyers will compare dealers and the website, and Tesla’s own channel will fight with its partners. That is channel conflict.</span><span class="zi" lang="zh-Hant">第一，Tesla 需要控制價格。官網單一固定價格是 Tesla 品牌的一部分，已經有好幾家經銷商問能不能打折。只要一家打九五折，買家就會比較經銷商和官網，Tesla 自己的通路就會跟夥伴打架，這就是通路衝突。</span></p><p><span class="lab2">Reason 2</span><span class="en pm">Second, Tesla needs control of the experience. The two plans cost about the same over three years, so the choice is about control, not money. With its own stores, Tesla decides how test drives, delivery and service feel.</span><span class="zi" lang="zh-Hant">第二，Tesla 需要控制體驗。兩案三年成本差不多，所以重點是控制，不是錢。開直營店，試駕、交車、維修的感受由 Tesla 決定。</span></p><p><span class="lab2">Do the work</span><span class="en pm">But removing dealers means Tesla must do their work itself. Provincial buyers are 35% of website visitors, and today they must drive to Bangkok for a test drive or a repair. The five stores must offer test drives and delivery, and the vans must bring service to people’s homes.</span><span class="zi" lang="zh-Hant">但拿掉經銷商，代表經銷商的工作 Tesla 要自己做。外府訪客占官網 35%，現在試駕和維修都要開到曼谷。五家店要能試駕、交車，服務車要把維修帶到顧客家門口。</span></p><p><span class="lab2">Intensity</span><span class="en pm">This is selective distribution: a few chosen outlets, not one in every province. A car is a shopping product that people compare and travel to see, so they do not need a store on every corner. Tesla should choose cities where website visits already show demand.</span><span class="zi" lang="zh-Hant">這是選擇性通路：少數挑選過的據點，不是每個府都開。車子是選購品，大家會比較、願意跑一趟去看，不需要到處都有店。Tesla 應該挑官網流量已經顯示有需求的城市。</span></p><p><span class="lab2">Measure</span><span class="en pm">I would measure test drives, orders and service waiting time in each province. If a province with no store shows strong demand, Tesla can add a pop-up test-drive point there.</span><span class="zi" lang="zh-Hant">我會依府別看試駕數、訂單和維修等待時間。沒有店的府如果需求很強，可以先加一個快閃試駕點。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>“Cut out the middleman to save money”, with no word on who does the work.<span class="zi" lang="zh-Hant">只說省掉中間商，沒說誰做工作</span></li><li>Choosing dealers only because they reach more provinces.<span class="zi" lang="zh-Hant">只因為覆蓋多就選經銷</span></li><li>Forgetting the dealers who want to discount.<span class="zi" lang="zh-Hant">忘了經銷商想打折</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">Tesla should open five company-owned stores in the big provincial cities and add mobile service vans, and it should not sign dealers. Tesla’s fixed price is part of its brand, and dealers who earn a margin would want to discount and fight with Tesla’s own website, which is channel conflict. Vertical integration is mainly for control, and Tesla needs control of price and service. But removing dealers means Tesla must do their work itself. Provincial buyers, who are 35% of website visitors, need test drives, delivery and service near home. So the stores should be selective, in cities where demand already shows online. I would measure test drives, orders and service waiting time by province.</span><span class="zi" lang="zh-Hant">Tesla 應該在五個大型府城開直營店，加上行動服務車，不要找經銷商。Tesla 的固定價格是品牌的一部分，賺價差的經銷商會想打折，還會和 Tesla 自己的網站搶客人，這是通路衝突。垂直整合主要是為了控制，而 Tesla 需要控制價格和服務。但拿掉經銷商，代表經銷商的工作要 Tesla 自己做：佔網站訪客 35% 的外府買家，需要在家附近試駕、交車和維修。所以要選擇性地開在網路需求已經出現的城市。我會依府別看試駕數、訂單和維修等待時間。</span></p><p class="chain zi" lang="zh-Hant">直營店＋行動服務車，不找經銷 → 固定價格是品牌 → 經銷會打折、跟官網衝突 → 整合是為了控制 → 但經銷的工作要自己做：試駕、交車、維修 → 選擇性開在需求高的城市</p></details><div class="wb" data-q="3" data-text="The managers are debating signing 20 provincial dealers or opening Tesla’s own stores. Which would you recommend, and why? Give at least two reasons to support your answer."><textarea aria-label="Your answer to question 3" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q4">Q4 · Advertising and the actor<span class="zi" lang="zh-Hant">廣告與演員</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>What advertising objective would you recommend for Tesla, and how would you recommend it spend the 8 million baht? Give reasons to support your answer.<span class="zi" lang="zh-Hant">你建議 Tesla 的廣告目標是什麼？800 萬銖你建議怎麼花？給理由支持你的答案。</span></p></div><details class="ansd"><summary>1. Which concept <span class="zi" lang="zh-Hant">用哪個概念</span></summary><p>First set the <b>advertising objective</b>. A brand that 85% already know does not need awareness. Then judge the <b>presenter</b>: is he credible and right for the product? Events let the target try the car.<span class="zi" lang="zh-Hant">先定廣告目標：85% 已經知道的品牌不需要知名度。再判斷代言人：可信嗎？跟產品搭嗎？活動讓目標客群親自試。</span></p><p>Playbook: <a href="marketing-final-playbook.html#f-adobj">Advertising objective</a> · <a href="marketing-final-playbook.html#f-presenter">Message and presenter</a> · <a href="marketing-final-playbook.html#f-event">Events</a> · <a href="marketing-final-playbook.html#f-imc">IMC</a></p></details><details class="ansd"><summary>2. Use it on the case <span class="zi" lang="zh-Hant">套進題幹</span></summary><div class="tbl"><table><thead><tr><th>Step<span class="zi" lang="zh-Hant">步驟</span></th><th>Fact<span class="zi" lang="zh-Hant">事實</span></th><th>So<span class="zi" lang="zh-Hant">所以</span></th></tr></thead><tbody><tr><td>Awareness<span class="zi" lang="zh-Hant">知名度</span></td><td>85% know Tesla<span class="zi" lang="zh-Hant">85% 知道</span></td><td>Not the goal<span class="zi" lang="zh-Hant">不是目標</span></td></tr><tr><td>Trial<span class="zi" lang="zh-Hant">試用</span></td><td>Only 15% have driven an EV<span class="zi" lang="zh-Hant">只有 15% 開過</span></td><td>Goal: test drives<span class="zi" lang="zh-Hant">目標：試駕</span></td></tr><tr><td>Worries<span class="zi" lang="zh-Hant">擔心</span></td><td>Charging on long trips, battery life<span class="zi" lang="zh-Hant">長途充電、電池</span></td><td>Message: rational facts<span class="zi" lang="zh-Hant">訊息：理性事實</span></td></tr><tr><td>The actor<span class="zi" lang="zh-Hant">演員</span></td><td>Drives a pickup; 8 million<span class="zi" lang="zh-Hant">開皮卡、800 萬</span></td><td>No fit; vampire effect<span class="zi" lang="zh-Hant">不搭、吸血鬼效應</span></td></tr><tr><td>Real owners<span class="zi" lang="zh-Hant">真實車主</span></td><td>Provincial, real experience<span class="zi" lang="zh-Hant">外府、有真實經驗</span></td><td>Credible presenters<span class="zi" lang="zh-Hant">可信的代言人</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (271 words)</summary><p><span class="lab2">Objective</span><span class="en pm">Tesla’s objective should be trial: more test drives among people who plan to buy a car this year. Awareness is not the problem, because 85% already know Tesla. The problem is that only 15% have ever driven an electric car.</span><span class="zi" lang="zh-Hant">Tesla 的目標應該是試用：讓今年打算買車的人去試駕。知名度不是問題，85% 已經知道 Tesla。問題是只有 15% 開過電動車。</span></p><p><span class="lab2">Message</span><span class="en pm">The message should answer the two worries in the case, charging on long trips and battery life. A rational appeal fits here, with facts such as a charging map for a Bangkok to Chiang Mai trip and the battery warranty.</span><span class="zi" lang="zh-Hant">訊息要回應個案中的兩個擔心：長途充電和電池壽命。這裡適合理性訴求，用事實說話，例如曼谷到清邁的充電地圖、電池保固。</span></p><p><span class="lab2">The actor</span><span class="en pm">Tesla should not hire the actor. A presenter works when people find him credible and right for the product. He drives a large pickup truck and has no link to electric cars, so people may not believe him. A celebrity also brings a risk that people remember the star and forget the car, which is the vampire effect.</span><span class="zi" lang="zh-Hant">不應該請那位演員。代言人要讓人覺得可信、跟產品搭才有效。他開大型皮卡、跟電動車沒關聯，大家可能不相信他。明星還有風險：大家記得明星、忘了車子，這就是吸血鬼效應。</span></p><p><span class="lab2">Spend</span><span class="en pm">Tesla should spend the 8 million baht as the team suggests. Weekend test-drive events at large condo projects and malls in five provincial cities put the car in front of the target, and people can try it face to face. Short videos of real owners from those cities make better presenters, because they have real experience and are like the people watching. Each video can show a real long trip with charging stops.</span><span class="zi" lang="zh-Hant">800 萬照團隊的建議花：在五個府城的大型公寓和商場辦週末試駕，讓目標客群面對面試車。當地真實車主的短影片是更好的代言人，因為他們有真實經驗、也跟觀眾很像。每支影片可以拍一趟真實長途和充電停靠。</span></p><p><span class="lab2">IMC</span><span class="en pm">All pieces should share one theme, for example “Drive it home”, so the videos, events and website remind people of each other. Each video should link to a booking page for the nearest event.</span><span class="zi" lang="zh-Hant">所有內容用同一個主題，例如「開回家試試」，讓影片、活動、官網互相提醒。每支影片連到最近一場活動的預約頁。</span></p><p><span class="lab2">Measure</span><span class="en pm">I would measure test drives booked, test drives taken and the share of drivers who order within three months. Views and likes are not the goal.</span><span class="zi" lang="zh-Hant">我會看預約試駕數、實際試駕數，以及三個月內下訂的比例。觀看數和按讚不是目標。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Choosing awareness as the objective when 85% already know the brand.<span class="zi" lang="zh-Hant">85% 已知還把目標設成知名度</span></li><li>“Use a famous star” with no reason for the fit.<span class="zi" lang="zh-Hant">只說用明星、沒說為什麼搭</span></li><li>Measuring views and likes.<span class="zi" lang="zh-Hant">用觀看數和按讚衡量</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">The objective should be trial, not awareness. Eighty-five percent of buyers already know Tesla, but only 15% have ever driven an EV, and their worries are charging on long trips and battery life. So the goal is test drives among people planning to buy a car this year. Tesla should not pay 8 million baht for the actor. He has no link to EVs, and people may remember the star and forget the car. Real owners from the provinces are better presenters, because they have real experience and are like the target. Weekend test drives at condos and malls let people try the car face to face. The same theme should run everywhere, and I would measure test drives and the share that order.</span><span class="zi" lang="zh-Hant">目標應該是試駕，不是知名度。85% 的買車人已經知道 Tesla，但只有 15% 開過電動車，擔心的是長途充電和電池壽命。所以目標是讓今年打算買車的人去試駕。Tesla 不應該花 800 萬請那位演員：他跟電動車沒有關聯，大家可能記得明星、忘了車子。外府的真實車主是更好的代言人，因為有真實經驗、也像目標客群。週末在公寓和商場的試駕活動，讓人能面對面試。各處用同一個主題，我會看試駕數和下訂比例。</span></p><p class="chain zi" lang="zh-Hant">目標是試駕不是知名度 → 85% 知道、15% 開過 → 擔心充電和電池 → 不請演員：沒關聯、吸血鬼效應 → 真實車主代言 → 週末試駕活動 → 同一主題、看試駕和下訂</p></details><div class="wb" data-q="4" data-text="What advertising objective would you recommend for Tesla, and how would you recommend it spend the 8 million baht? Give reasons to support your answer."><textarea aria-label="Your answer to question 4" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q5">Q5 · Salespeople<span class="zi" lang="zh-Hant">業務人員</span></h2><div class="qbox"><p><b>Question · 7 points</b></p><p>How would you recommend Tesla organize and pay its salespeople? Give at least two recommendations and the reasons for them.<span class="zi" lang="zh-Hant">你建議 Tesla 怎麼組織業務人員、怎麼付薪？至少給兩個建議和理由。</span></p></div><details class="ansd"><summary>1. Which concept <span class="zi" lang="zh-Hant">用哪個概念</span></summary><p>Personal selling is the most persuasive tool and the most expensive one, so it pays when each sale is large. Separate <b>order takers</b> who wait for customers from <b>order getters</b> who go out to find them, and choose pay that rewards the right behavior.<span class="zi" lang="zh-Hant">人員銷售最有說服力也最貴，所以單筆金額大才划算。分清楚等客人上門的接單型業務，和主動開發的開發型業務，再選能獎勵正確行為的薪酬。</span></p><p>Playbook: <a href="marketing-final-playbook.html#f-sales">Sales force</a></p></details><details class="ansd"><summary>2. Use it on the case <span class="zi" lang="zh-Hant">套進題幹</span></summary><div class="tbl"><table><thead><tr><th></th><th>Mall advisors<span class="zi" lang="zh-Hant">商場顧問</span></th><th>Fleet buyers<span class="zi" lang="zh-Hant">車隊客戶</span></th></tr></thead><tbody><tr><td>Type of seller needed<span class="zi" lang="zh-Hant">需要的業務</span></td><td>Order takers<span class="zi" lang="zh-Hant">接單型</span></td><td>Order getters<span class="zi" lang="zh-Hant">開發型</span></td></tr><tr><td>Size of a sale<span class="zi" lang="zh-Hant">單筆金額</span></td><td>One car, 1.36 million<span class="zi" lang="zh-Hant">一台 136 萬</span></td><td>300 cars, about 408 million<span class="zi" lang="zh-Hant">300 台約 4.08 億</span></td></tr><tr><td>What happens now<span class="zi" lang="zh-Hant">現況</span></td><td>60% of time on “just looking”<span class="zi" lang="zh-Hant">六成時間在看看的人</span></td><td>Nobody responsible; hotel lost<span class="zi" lang="zh-Hant">沒人負責、丟了飯店</span></td></tr><tr><td>Pay<span class="zi" lang="zh-Hant">薪酬</span></td><td>Salary + bonus for test drives that become orders<span class="zi" lang="zh-Hant">薪水＋試駕轉單獎金</span></td><td>Salary + commission per car, quota<span class="zi" lang="zh-Hant">底薪＋每台佣金、配額</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (250 words)</summary><p><span class="lab2">Concept</span><span class="en pm">Personal selling is the most persuasive promotion tool and the most expensive one, so it pays when each sale is large enough to cover the visits. An order taker waits for customers, and an order getter goes out to find them. Salespeople can be organized by area, product or customer.</span><span class="zi" lang="zh-Hant">人員銷售是最有說服力、也最貴的推廣工具，所以單筆金額要大到能負擔拜訪才划算。接單型業務等客人上門，開發型業務主動去找客人。業務可以依區域、產品或客戶分工。</span></p><p><span class="lab2">Advice 1</span><span class="en pm">First, Tesla should create a small fleet team of order getters, organized by customer type: ride-hailing, hotels and companies. A 300-car order is worth about 408 million baht, so it easily pays for many visits. Tesla has already lost a 40-car hotel deal because nobody was responsible and a rival visited three times.</span><span class="zi" lang="zh-Hant">第一，成立依客戶類型分工的小型車隊開發團隊：叫車平台、飯店、企業。300 台訂單約值 4.08 億銖，很多次拜訪都划算。Tesla 已經因為沒人負責、對手拜訪三次而丟了 40 台的飯店生意。</span></p><p><span class="lab2">Advice 2</span><span class="en pm">Second, the fleet team should earn a salary plus a commission for each car delivered, with a quota based on deal size. Large deals take months, so the salary keeps them going, and the commission rewards winning. There should be no ceiling, so they keep selling after the quota.</span><span class="zi" lang="zh-Hant">第二，車隊團隊用底薪加每交一台車的佣金，配額依訂單規模設定。大案子要談好幾個月，底薪讓他們撐得下去，佣金獎勵拿下訂單。佣金不設上限，達標後才會繼續賣。</span></p><p><span class="lab2">Advice 3</span><span class="en pm">Third, the mall advisors should stay on salary, because Tesla sells at one fixed price and buyers like a visit with no pressure. But they should earn a bonus for test drives that become orders and for customer satisfaction after delivery. This makes them follow up with interested visitors instead of spending time on people who are only looking.</span><span class="zi" lang="zh-Hant">第三，商場顧問維持薪水制，因為 Tesla 是單一固定價格，買家喜歡沒有壓力的參觀。但要用「試駕轉成訂單」和交車後的顧客滿意度給獎金，讓他們去追蹤有興趣的人，而不是把時間花在只是看看的人身上。</span></p><p><span class="lab2">Measure</span><span class="en pm">I would not measure sales alone, because advisors would then drop service. For the fleet team, I would track visits, proposals and cars delivered. For the advisors, I would track test drives, orders from test drives and satisfaction scores.</span><span class="zi" lang="zh-Hant">不能只看銷售，否則顧問會放掉服務。車隊團隊看拜訪數、提案數和交車數；顧問看試駕數、試駕轉單數和滿意度。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Giving everyone the same commission plan.<span class="zi" lang="zh-Hant">每個人都用同一套佣金</span></li><li>Measuring sales only.<span class="zi" lang="zh-Hant">只看銷售</span></li><li>No numbers on why fleet visits pay.<span class="zi" lang="zh-Hant">沒用數字說明拜訪為什麼划算</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">Tesla needs two kinds of salespeople. Its mall advisors are order takers: they wait for walk-ins, and 60% of their time goes to people who are only looking. That is fine for a fixed-price product, and a salary without commission keeps them from pushing customers. But fleet buyers need order getters. A ride-hailing company wants 300 cars, about 408 million baht, which easily pays for many visits, and Tesla already lost a hotel deal because nobody visited. Tesla should set up a small fleet team organized by customer type, paid a salary plus commission per car delivered, with a quota based on deal size. Mall advisors should get a bonus for test drives that become orders and for customer satisfaction, not for sales alone.</span><span class="zi" lang="zh-Hant">Tesla 需要兩種業務。商場顧問是接單型：等客人上門，60% 時間花在只是看看的人身上。對固定價格的產品來說這沒問題，只拿薪水、沒有佣金，也讓他們不會強迫推銷。但車隊客戶需要開發型業務：一家叫車平台要 300 台，約 4.08 億銖，足以負擔很多次拜訪；Tesla 已經因為沒人去拜訪而丟了飯店的生意。應該成立依客戶類型分工的小型車隊業務團隊，底薪加每交一台車的佣金，配額依訂單規模設定。商場顧問則用「試駕轉成訂單」和顧客滿意度給獎金，不是只看銷售。</span></p><p class="chain zi" lang="zh-Hant">兩種業務 → 商場顧問是接單型、薪水制 OK → 車隊要開發型：300 台、4 億 → 已經丟了飯店 → 依客戶類型成立車隊團隊、底薪＋佣金＋配額 → 顧問看試駕轉單和滿意度</p></details><div class="wb" data-q="5" data-text="How would you recommend Tesla organize and pay its salespeople? Give at least two recommendations and the reasons for them."><textarea aria-label="Your answer to question 5" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div>
+</article></main></div><script>(()=>{const b=document.getElementById('zBtn');b.onclick=()=>{const off=document.body.classList.toggle('nozh');b.classList.toggle('on',!off);b.setAttribute('aria-pressed',!off);b.textContent='中文 '+(off?'OFF':'ON')};const p=document.getElementById('pBtn');if(p){p.onclick=()=>{const on=document.body.classList.toggle('practice');p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);p.textContent='Practice mode '+(on?'ON':'OFF');document.querySelectorAll('.pm.shown').forEach(e=>e.classList.remove('shown'))};document.addEventListener('click',e=>{const t=e.target.closest('.pm');if(t&&document.body.classList.contains('practice'))t.classList.toggle('shown')})}})()</script>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); all.textContent = open ? 'Hide all answers' : 'Show all answers';
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script><script>(()=>{document.querySelectorAll('.wb').forEach(w=>{const t=w.querySelector('textarea'),c=w.querySelector('.wc'),b=w.querySelector('button'),k=location.pathname.split('/').pop()+':'+w.dataset.q;
+const n=()=>{const m=t.value.trim();c.textContent=(m?m.split(/\s+/).length:0)+' words'};
+try{t.value=localStorage.getItem(k)||''}catch(e){}n();
+t.addEventListener('input',()=>{n();try{localStorage.setItem(k,t.value)}catch(e){}});
+b.addEventListener('click',()=>{const x=document.title+' | Q'+w.dataset.q+'\nQuestion: '+w.dataset.text+'\n\nMy answer:\n'+t.value;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy for feedback',1500)};
+const fb=()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(ok,fb);else fb()})})})()</script></body></html>
