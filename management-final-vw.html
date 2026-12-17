@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Management Final: Volkswagen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: #FFFFFF; background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six > div > span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: #FFFFFF; background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+.eq-route{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.eq-route figcaption{font-weight:600;color:var(--accent-ink);margin-bottom:14px}
+.eq-route-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:6px}
+.eq-route-steps>div{min-width:0;border-top:3px solid var(--accent);background:var(--bg);padding:12px 10px}
+.eq-step{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:5px}
+.eq-route-steps b{display:block;font-size:.9rem}.eq-route-steps p{font-size:.86rem;line-height:1.65;margin:8px 0;color:var(--muted)}
+.eq-route-steps a{display:block;font-size:.75rem;line-height:1.6}.eq-route-steps>i{align-self:center;font-style:normal;color:var(--accent)}
+.eq-route-result{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:10px;background:var(--tint);border-radius:7px;font-size:.86rem}
+@media(max-width:720px){.eq-route-steps{grid-template-columns:minmax(0,1fr);gap:5px}.eq-route-steps>i{text-align:center;transform:rotate(90deg)}.eq-route-steps>div{padding:10px 12px}}
+
+
+.doc a.case-text-link{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;font-weight:500}.doc a.case-text-link:hover{text-decoration-color:var(--accent-ink)}.doc a.case-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+
+.six > div > p{flex:1;min-width:0;margin:0}.steps > li{align-items:flex-start}.steps > li > .step-copy{flex:1;min-width:0;margin:0}
+
+.zhp { color: var(--accent-ink); background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .93rem; margin: .5rem 0 1rem; }
+.zi { display: block; color: var(--accent-ink); font-size: .86rem; margin-top: 3px; }
+body.nozh .zhp, body.nozh .zh, body.nozh .zi { display: none !important; }
+.zbtn { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.zbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+body.practice .pm { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+body.practice .pm.shown { filter: none; }
+.pat { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: .5rem 0; }
+.pat .lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.pat .en { font-family: var(--serif); font-size: 1.02rem; }
+.blank { color: var(--accent-ink); font-weight: 700; }
+.ex { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: .5rem 0 1rem; font-size: .95rem; }
+.ex b.lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .8rem 0 1.2rem; }
+.kc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.kc h4 { margin: 0 0 4px; font-size: 1rem; }
+.kc h4 small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.kc .q { font-size: .9rem; color: var(--muted); margin: 0 0 6px; }
+.kc .say { font-family: var(--serif); margin: 6px 0 0; font-size: .97rem; }
+.kc .chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.kc .chips span { font-size: .8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 1px 9px; }
+.line3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.line3 div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.line3 div b { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--accent-ink); }
+.line3 div span.k { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill li { margin: .6rem 0; }
+.drill .ans { display: block; margin-top: 4px; font-family: var(--serif); }
+@media (max-width: 700px) { .cards, .line3 { grid-template-columns: minmax(0, 1fr); } }
+
+
+.fwc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: .6rem 0 1.4rem; }
+.fwc .op { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 10px; }
+.fwc .op .lab, .fwc .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; display: block; margin-bottom: 2px; }
+.fwc .op .en { font-family: var(--serif); font-size: 1.02rem; }
+.fwc .sec { margin: 12px 0 4px; color: var(--muted); }
+.fwc ul { margin: 0; padding-left: 1.2em; }
+.fwc li { margin: .35rem 0; }
+.fwc li .en { font-family: var(--serif); }
+.fwc .about { margin: 0; }
+.fwc .trap { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.fwc .trap b { color: var(--dwl); }
+.src2 { font-size: .72rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+.skel { counter-reset: k; list-style: none; padding-left: 0 !important; }
+.skel li { counter-increment: k; position: relative; padding-left: 2.1em; margin: .6rem 0; }
+.skel li::before { content: counter(k); position: absolute; left: 0; top: .15em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem/1.5em var(--sans); text-align: center; }
+.tmpl { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: .6rem 0 1rem; }
+.tmpl h4 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.tmpl p { margin: .3rem 0; }
+.tmpl .en { font-family: var(--serif); }
+
+body.nozh .zi{display:none!important}.zi{font-family:var(--sans);font-weight:400}
+.tools{margin-bottom:4px}.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 20px 14px}
+.case h3{margin-top:.8rem}.qbox{background:var(--tint);border-radius:10px;padding:12px 16px}.qbox p{margin:.3rem 0}
+.stepl{font-weight:700;color:var(--accent-ink);margin:1.4rem 0 .4rem}
+details.ansd{background:var(--paper);border:1px solid var(--accent);border-radius:10px;margin:1rem 0;padding:0 16px}
+details.ansd summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0}
+details.ansd .en{font-family:var(--serif)}
+.src2,.skel li::before,.zbtn.on{color:var(--paper)!important}
+@media(max-width:560px){.doc th,.doc td{padding:8px 9px}}
+@media(max-width:900px){.rail{overflow:auto}}
+.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wb{margin:1rem 0}.wb textarea{width:100%;min-height:130px;font:400 1rem/1.7 var(--sans);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.wb div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.chain{background:var(--tint);border-radius:8px;padding:6px 12px;font-size:.92rem}@font-face{font-family:"LQ";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto");unicode-range:U+2018-201F,U+2026}
+@font-face{font-family:"LQS";src:local("Georgia"),local("Times New Roman"),local("Noto Serif");unicode-range:U+2018-201F,U+2026}
+:root{--sans:"LQ","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--serif:"LQS","Noto Serif TC","Songti TC",Georgia,serif}.frame{margin-bottom:14px;background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:8px 16px}.frame p{margin:.5rem 0;font-family:var(--serif)}</style></head><body class="nozh"><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Final exams</a><span>/</span><b>Management · Volkswagen</b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents</button><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="zbtn" id="zBtn" type="button" aria-pressed="false">中文 OFF</button><button class="zbtn" id="pBtn" type="button" aria-pressed="false">Practice mode OFF</button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">Managing People in Organizations · Lecturer’s last practice case</p><h1>The Volkswagen Scandal</h1><p class="lead">The lecturer’s last practice case: corporate responsibilities, stakeholders and ethical culture, with full answers.<span class="zi" lang="zh-Hant">老師最後一份練習個案：企業責任、利害關係人、倫理文化，附完整答案。</span></p><p class="note-small">Practice mode blurs the sentences. Say one yourself, then click to check.<span class="zi" lang="zh-Hant">練習模式會把句子弄模糊，自己先說，再點開核對。</span></p></div>
+<h2 id="case">The case</h2><p>This is the lecturer’s last practice case before the final. He says the answers can be short. Read the original first.<span class="zi" lang="zh-Hant">這是老師期末前最後一份練習個案，他說答案可以很短。先讀原文。</span></p><details class="ansd"><summary>Full case: The Volkswagen Scandal <span class="zi" lang="zh-Hant">完整個案</span></summary><p><a href="management-final-vw-case.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a><span class="zi" lang="zh-Hant">在新分頁開啟 PDF</span></p><iframe src="management-final-vw-case.pdf" title="The Volkswagen Scandal" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:8px"></iframe></details><p class="stepl"><b>The facts you will use</b><span class="zi" lang="zh-Hant">會用到的事實</span></p><div class="tbl"><table><thead><tr><th>Topic<span class="zi" lang="zh-Hant">主題</span></th><th>Facts in the case<span class="zi" lang="zh-Hant">個案事實</span></th></tr></thead><tbody><tr><td>The cheat<span class="zi" lang="zh-Hant">作弊</span></td><td>Software switched on emission controls only during lab tests. On the road, diesel cars emitted up to 40 times more nitrogen oxides. Model years 2009 to 2015, about 11 million cars, 500,000 in the US.<span class="zi" lang="zh-Hant">軟體只在實驗室測試時開啟排放控制，上路時氮氧化物最高 40 倍。2009 到 2015 年款，約 1,100 萬輛，美國 50 萬輛。</span></td></tr><tr><td>Why<span class="zi" lang="zh-Hant">原因</span></td><td>Engineers built the defeat devices because the diesel models could not pass US tests without them, and they hid them on purpose.<span class="zi" lang="zh-Hant">工程師做作弊裝置，因為柴油車沒有它過不了美國測試，而且刻意隱瞞。</span></td></tr><tr><td>How it was found<span class="zi" lang="zh-Hant">怎麼被發現</span></td><td>In 2014, a study for California regulators used road tests. Scientists at West Virginia University found extra emissions. In September 2015, the US EPA issued a notice of violation of the Clean Air Act.<span class="zi" lang="zh-Hant">2014 年加州監管機關委託的研究用道路測試，西維吉尼亞大學的科學家發現多出的排放。2015 年 9 月美國環保署發出違反《清淨空氣法》通知。</span></td></tr><tr><td>Money<span class="zi" lang="zh-Hant">金錢</span></td><td>Share price fell by a third in days. 16.2 billion euros to fix the problem. 2.8 billion dollar criminal fine (2017).<span class="zi" lang="zh-Hant">股價幾天跌三分之一，162 億歐元修正，2017 年 28 億美元刑事罰款。</span></td></tr><tr><td>People<span class="zi" lang="zh-Hant">人</span></td><td>CEO Winterkorn resigned and was charged with fraud and conspiracy (2018). Three senior heads were suspended. In 2025, four former managers were convicted, two went to prison, and 31 more are under investigation in Germany.<span class="zi" lang="zh-Hant">CEO 辭職，2018 年被起訴詐欺與共謀。三位高層停職。2025 年四位前經理被判刑、兩人入獄，德國還有 31 人在調查。</span></td></tr><tr><td>Customers<span class="zi" lang="zh-Hant">顧客</span></td><td>Recall and refit: 8.5 million cars in Europe and 500,000 in the US.<span class="zi" lang="zh-Hant">召回改裝：歐洲 850 萬輛、美國 50 萬輛。</span></td></tr><tr><td>Wider effects<span class="zi" lang="zh-Hant">其他影響</span></td><td>Regulators in many countries investigated. Other carmakers were investigated too. People began to ask whether car software should be open for public checks.<span class="zi" lang="zh-Hant">多國調查，其他車廠也被查，開始討論車用軟體是否該公開檢查。</span></td></tr></tbody></table></div><h2 id="paper">The questions</h2><ol><li>Please use the model of corporate responsibilities to explain the situation at Volkswagen before the scandal in 2015.<span class="zi" lang="zh-Hant">請用企業責任模型，解釋 2015 年醜聞之前 Volkswagen 的情況。</span></li><li>What is the impact of this scandal for different Volkswagen stakeholders?<span class="zi" lang="zh-Hant">這個醜聞對 Volkswagen 不同的利害關係人有什麼影響？</span></li><li>If you were a consultant to the new CEO of Volkswagen, what would you advise him to do in order to create an ethical corporate culture? Please explain your reasons.<span class="zi" lang="zh-Hant">如果你是 Volkswagen 新 CEO 的顧問，你會建議他怎麼建立合乎倫理的企業文化？請說明理由。</span></li></ol><h2 id="q1">Q1 · VW before 2015<span class="zi" lang="zh-Hant">企業責任模型</span></h2><div class="qbox"><p><b>Question</b></p><p>Please use the model of corporate responsibilities to explain the situation at Volkswagen before the scandal in 2015.<span class="zi" lang="zh-Hant">請用企業責任模型，解釋 2015 年醜聞之前 Volkswagen 的情況。</span></p></div><details class="ansd"><summary>1. How to start <span class="zi" lang="zh-Hant">怎麼開始想</span></summary><p>The question asks about the time <b>before</b> 2015, so describe what VW did from 2009 to 2015, not what happened after. Go up the model one level at a time and say for each level whether VW met it, with a fact.<span class="zi" lang="zh-Hant">題目問的是 2015 年「以前」，所以寫 2009 到 2015 年 VW 做了什麼，不寫之後的處罰。從模型最底層往上，一層一層說 VW 有沒有做到，每層配一個事實。重點是：經濟層做到了，但它是用違法和不道德的方法做到的，所以整個金字塔是歪的。</span></p><p>Playbook: <a href="management-final-playbook.html#f-ethics">Ethical culture and stakeholders</a></p></details><details class="ansd"><summary>2. Framework, reality, gap <span class="zi" lang="zh-Hant">框架、現實、差距</span></summary><div class="tbl"><table><thead><tr><th>Level<span class="zi" lang="zh-Hant">層級</span></th><th>What it means<span class="zi" lang="zh-Hant">意思</span></th><th>VW before 2015<span class="zi" lang="zh-Hant">2015 年前的 VW</span></th><th>Met?<span class="zi" lang="zh-Hant">有做到嗎</span></th></tr></thead><tbody><tr><td>Economic (base)<span class="zi" lang="zh-Hant">經濟（基礎）</span></td><td>Be profitable: the foundation for the rest<span class="zi" lang="zh-Hant">獲利，是其他責任的基礎</span></td><td>Kept selling diesel cars in the US, even though they could not pass the tests<span class="zi" lang="zh-Hant">柴油車過不了測試還是照賣</span></td><td>Yes, in the short term<span class="zi" lang="zh-Hant">短期有</span></td></tr><tr><td>Legal<span class="zi" lang="zh-Hant">法律</span></td><td>Obey the law<span class="zi" lang="zh-Hant">守法</span></td><td>Defeat devices broke the Clean Air Act for six years<span class="zi" lang="zh-Hant">作弊裝置六年違反《清淨空氣法》</span></td><td>No<span class="zi" lang="zh-Hant">沒有</span></td></tr><tr><td>Ethical<span class="zi" lang="zh-Hant">倫理</span></td><td>Do what is right, just and fair; avoid harm<span class="zi" lang="zh-Hant">做對、公正、公平的事，避免傷害</span></td><td>Deceived regulators and customers; more pollution for the public; hidden on purpose<span class="zi" lang="zh-Hant">欺騙監管和顧客、讓大眾受污染、刻意隱瞞</span></td><td>No<span class="zi" lang="zh-Hant">沒有</span></td></tr><tr><td>Discretionary (top)<span class="zi" lang="zh-Hant">自願（最上層）</span></td><td>Be a good corporate citizen: contribute resources to the community<span class="zi" lang="zh-Hant">當好企業公民、回饋社區</span></td><td>The case gives no information<span class="zi" lang="zh-Hant">個案沒提</span></td><td>Cannot conclude<span class="zi" lang="zh-Hant">無法判斷</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (323 words)</summary><p><span class="lab2">Framework</span><span class="en pm">The model of corporate responsibilities says that a company has four responsibilities. From the bottom up, they are economic, legal, ethical and discretionary. Economic means being profitable, which is the foundation for the rest. Legal means obeying the law and playing by the rules of the game. Ethical means doing what is right, just and fair, and avoiding harm, even when no law requires it. Discretionary means being a good corporate citizen who contributes to the community. A responsible company meets all four, and success at the bottom does not excuse failure above it.</span><span class="zi" lang="zh-Hant">企業責任模型說公司有四種責任，由下往上是經濟、法律、倫理、自願。經濟是獲利，是其他責任的基礎；法律是守法、照遊戲規則走；倫理是就算沒有法律要求，也做對的、公正公平的事，避免傷害；自願是當好企業公民、回饋社區。負責任的公司四層都要做到，底層做得好，不能抵銷上層的失敗。</span></p><p><span class="lab2">Economic</span><span class="en pm">Before 2015, VW focused on the economic level. Its diesel models could not pass US emission tests. Instead of fixing the engines or giving up the market, engineers built software so that the cars could still be sold, including 500,000 in the US.</span><span class="zi" lang="zh-Hant">2015 年以前，VW 只顧經濟層。它的柴油車過不了美國排放測試。工程師沒有去改引擎、也沒有放棄市場，而是寫了軟體讓車照樣能賣，美國就賣了 50 萬輛。</span></p><p><span class="lab2">Legal</span><span class="en pm">VW failed the legal level. From model years 2009 to 2015, the software switched on emission controls only during lab tests. On the road, the cars emitted up to 40 times more nitrogen oxides than US standards allow. This broke the Clean Air Act, and VW later pleaded guilty.</span><span class="zi" lang="zh-Hant">VW 法律層失敗。2009 到 2015 年款的車，軟體只在實驗室測試時開啟排放控制。上路時，氮氧化物排放最高是美國標準的 40 倍。這違反《清淨空氣法》，VW 後來也認罪了。</span></p><p><span class="lab2">Ethical</span><span class="en pm">VW also failed the ethical level. It deceived regulators and the customers who believed they had bought clean, legal cars. It exposed the public to more air pollution. And it was not a mistake: the engineers hid the software on purpose, in about 11 million cars.</span><span class="zi" lang="zh-Hant">VW 倫理層也失敗。它欺騙了監管機關，也欺騙了以為自己買到乾淨、合法車子的顧客。它讓大眾承受更多空氣污染。而且這不是失誤：工程師刻意隱藏軟體，裝在大約 1,100 萬輛車上。</span></p><p><span class="lab2">Discretionary</span><span class="en pm">The case does not describe what VW gave to the community, so I cannot judge this level. In any case, being a good corporate citizen cannot make up for cheating.</span><span class="zi" lang="zh-Hant">個案沒有描述 VW 對社區的回饋，所以這一層無法判斷。無論如何，當好企業公民也彌補不了作弊。</span></p><p><span class="lab2">Issue</span><span class="en pm">The issue is that VW put the economic level above everything else. It met only the bottom of the model, and it did so by failing the legal and ethical levels for six years. Because engineers built and hid the cheat and several managers were later convicted, this was not one person’s mistake. It was a problem of culture and leadership.</span><span class="zi" lang="zh-Hant">問題在於 VW 把經濟層放在一切之上。它只做到模型最底層，而且是靠法律和倫理兩層失敗六年才做到的。因為是工程師做出並隱藏作弊，後來好幾位經理被判刑，所以這不是一個人的錯，而是文化和領導的問題。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Writing about the fines and recalls. They happened after 2015, and Q2 asks about them.<span class="zi" lang="zh-Hant">寫罰款和召回。那是 2015 年後，屬於 Q2。</span></li><li>Saying VW failed the economic level. Before 2015, it made money.<span class="zi" lang="zh-Hant">說 VW 經濟層失敗。2015 年前它有賺錢。</span></li><li>Inventing facts for the discretionary level. Say the case does not tell you.<span class="zi" lang="zh-Hant">自己編自願層的事實。直接說個案沒寫。</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">The model of corporate responsibilities has four levels: economic, legal, ethical and discretionary. A responsible company meets all four. Before 2015, Volkswagen met only the economic level. Its diesel cars could not pass US emission tests, so engineers built software that switched on emission controls only during lab tests. On the road, the cars emitted up to 40 times more nitrogen oxides than the US limit. This broke the Clean Air Act, so VW failed the legal level. It also deceived regulators and customers and exposed the public to more pollution, so it failed the ethical level. The case says nothing about VW’s giving to the community, but being a good corporate citizen cannot make up for cheating. VW put sales above law and ethics for six years in 11 million cars.</span><span class="zi" lang="zh-Hant">企業責任模型有四層：經濟、法律、倫理、自願（discretionary）。負責任的企業四層都要做到。2015 年以前，VW 只做到經濟層。它的柴油車過不了美國排放測試，所以工程師寫了只在實驗室測試時才開啟排放控制的軟體。實際上路時，氮氧化物排放最高是美國標準的 40 倍。這違反《清淨空氣法》，所以法律層失敗。它也欺騙了監管機關和顧客，讓大眾承受更多污染，所以倫理層也失敗。個案沒有提到 VW 回饋社區，但當好企業公民也彌補不了作弊。VW 在六年間、1,100 萬輛車上，把銷售放在法律和倫理之上。</span></p><p class="chain zi" lang="zh-Hant">四層：經濟、法律、倫理、自願 → 過不了測試 → 作弊軟體 → 只有經濟層 → 法律、倫理都失敗 → 銷售放在最上面</p></details><div class="wb" data-q="1" data-text="Please use the model of corporate responsibilities to explain the situation at Volkswagen before the scandal in 2015."><textarea aria-label="Your answer to question 1" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q2">Q2 · Impact on stakeholders<span class="zi" lang="zh-Hant">利害關係人</span></h2><div class="qbox"><p><b>Question</b></p><p>What is the impact of this scandal for different Volkswagen stakeholders?<span class="zi" lang="zh-Hant">這個醜聞對 Volkswagen 不同的利害關係人有什麼影響？</span></p></div><details class="ansd"><summary>1. How to start <span class="zi" lang="zh-Hant">怎麼開始想</span></summary><p>Use the class stakeholder diagram: four arenas around the quality of management. Marketplace is shareholders and customers. Workplace is employees. Community is local people. Environment is government, NGOs and nature. Give each arena a fact from the case. Use “may” for effects the case does not show.<span class="zi" lang="zh-Hant">用課堂的利害關係人圖：管理品質外面有四個場域。市場：股東、顧客；職場：員工；社區：在地居民；環境：政府、NGO、自然環境。每個場域配一個個案事實，至少寫五群人。個案沒寫的影響用 may，例如一般員工的士氣、二手車價值，個案都沒提。結尾用一句話收：短期的銷售利益變成所有人的長期損失。</span></p><p>Playbook: <a href="management-final-playbook.html#f-ethics">Ethical culture and stakeholders</a></p></details><details class="ansd"><summary>2. Framework, reality, gap <span class="zi" lang="zh-Hant">框架、現實、差距</span></summary><div class="tbl"><table><thead><tr><th>Stakeholder<span class="zi" lang="zh-Hant">利害關係人</span></th><th>Impact in the case<span class="zi" lang="zh-Hant">個案中的影響</span></th><th>May also<span class="zi" lang="zh-Hant">可能也（推論）</span></th></tr></thead><tbody><tr><td>Shareholders<span class="zi" lang="zh-Hant">股東</span></td><td>Share price fell by a third in days; 16.2 billion euros to fix; 2.8 billion dollar fine<span class="zi" lang="zh-Hant">股價跌三分之一、162 億歐元、28 億美元罰款</span></td><td>Lower profits for years<span class="zi" lang="zh-Hant">多年獲利下降</span></td></tr><tr><td>Customers<span class="zi" lang="zh-Hant">顧客</span></td><td>11 million cars polluted far more than promised; recalls and refits<span class="zi" lang="zh-Hant">1,100 萬輛車污染超標、召回改裝</span></td><td>Lost trust; lower resale value<span class="zi" lang="zh-Hant">失去信任、二手價下降</span></td></tr><tr><td>Leaders and managers<span class="zi" lang="zh-Hant">領導與經理</span></td><td>CEO resigned and was charged; three heads suspended; four managers convicted in 2025, two jailed; 31 more investigated<span class="zi" lang="zh-Hant">CEO 辭職被起訴、三人停職、四人判刑兩人入獄、31 人調查中</span></td><td>Fear of blame inside the company<span class="zi" lang="zh-Hant">公司內部怕被究責</span></td></tr><tr><td>Other employees<span class="zi" lang="zh-Hant">其他員工</span></td><td>The case does not say<span class="zi" lang="zh-Hant">個案沒寫</span></td><td>Shame, lower morale, job worries if costs are cut<span class="zi" lang="zh-Hant">羞愧、士氣低、怕裁員</span></td></tr><tr><td>Government and regulators<span class="zi" lang="zh-Hant">政府與監管</span></td><td>Deceived for years; investigations in many countries; fine collected<span class="zi" lang="zh-Hant">被騙多年、多國調查、收到罰款</span></td><td>Stricter road testing<span class="zi" lang="zh-Hant">更嚴的道路測試</span></td></tr><tr><td>Society and environment<span class="zi" lang="zh-Hant">社會與環境</span></td><td>Up to 40 times more nitrogen oxides on the road<span class="zi" lang="zh-Hant">上路時氮氧化物最高 40 倍</span></td><td>Health harm from dirtier air<span class="zi" lang="zh-Hant">空氣更髒、健康受害</span></td></tr><tr><td>Other carmakers<span class="zi" lang="zh-Hant">其他車廠</span></td><td>Investigations into other diesel brands; debate on open software<span class="zi" lang="zh-Hant">其他柴油品牌被調查、討論公開軟體</span></td><td>Lower trust in all diesel cars<span class="zi" lang="zh-Hant">大家對柴油車失去信任</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (284 words)</summary><p><span class="lab2">Stakeholders</span><span class="en pm">Stakeholders are the groups affected by the business. The class diagram places them in four arenas: the marketplace (shareholders and customers), the workplace (employees and unions), the community and the environment (government, NGOs and nature). This scandal hurt all four arenas.</span><span class="zi" lang="zh-Hant">利害關係人是受企業影響的群體。課堂的圖把他們分成四個場域：市場（股東、顧客）、職場（員工、工會）、社區、環境（政府、NGO、自然）。這次醜聞四個場域都受傷。</span></p><p><span class="lab2">Marketplace: shareholders</span><span class="en pm">Shareholders lost money quickly. The share price fell by a third in the days after the news. VW then had to spend 16.2 billion euros to fix the cars and pay a 2.8 billion dollar criminal fine, which may reduce profits for years.</span><span class="zi" lang="zh-Hant">股東很快就虧錢。消息出來後幾天股價跌了三分之一。VW 之後要花 162 億歐元修車，再付 28 億美元刑事罰款，未來幾年的獲利可能都會受影響。</span></p><p><span class="lab2">Marketplace: customers</span><span class="en pm">About 11 million customers bought cars that polluted far more than they were told. Millions of cars, 8.5 million in Europe and 500,000 in the US, had to be recalled and refitted. Customers may also lose trust in the brand.</span><span class="zi" lang="zh-Hant">大約 1,100 萬名顧客買到的車，污染遠超過被告知的程度。歐洲 850 萬輛、美國 50 萬輛車要召回改裝。顧客也可能不再信任這個品牌。</span></p><p><span class="lab2">Workplace: employees</span><span class="en pm">For leaders, the impact was personal. The CEO resigned and was later charged with fraud and conspiracy. Three senior heads were suspended. In 2025, four former managers were convicted, two received prison sentences and 31 more are still under investigation. The case does not describe ordinary employees, but they may feel ashamed and worry about their jobs if VW cuts costs.</span><span class="zi" lang="zh-Hant">對領導者來說，影響很直接。CEO 辭職，後來被起訴詐欺和共謀。三位高層被停職。2025 年四位前經理被判刑，兩人入獄，另外 31 人還在調查中。個案沒寫一般員工，但他們可能感到羞愧，也可能擔心 VW 削減成本時丟工作。</span></p><p><span class="lab2">Community and environment</span><span class="en pm">Regulators were deceived for years and had to open investigations in many countries. Society and the environment were harmed, because the cars emitted up to 40 times more nitrogen oxides on the road. This means dirtier air for everyone.</span><span class="zi" lang="zh-Hant">監管機關被騙多年，多國都要展開調查。社會和環境受害，因為這些車上路時氮氧化物排放最高 40 倍，大家吸到更髒的空氣。</span></p><p><span class="lab2">Industry</span><span class="en pm">Even other carmakers were affected. The scandal showed that many diesel cars exceeded limits on the road, so other brands were investigated, and people began to ask whether car software should be open for checks.</span><span class="zi" lang="zh-Hant">連其他車廠也受影響。醜聞讓大家發現很多柴油車上路時都超標，其他品牌也被調查，大家開始討論車用軟體是否應該公開檢查。</span></p><p><span class="lab2">Conclusion</span><span class="en pm">A short-term gain in sales became a long-term loss for almost every stakeholder. This shows why the ethical level of the model cannot be skipped.</span><span class="zi" lang="zh-Hant">短期的銷售利益，變成幾乎所有利害關係人的長期損失。這說明模型的倫理層不能跳過。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Writing about customers only. “Different stakeholders” needs at least four or five groups.<span class="zi" lang="zh-Hant">只寫顧客。「不同利害關係人」至少要四、五群。</span></li><li>No facts. Each group needs a number or event from the case.<span class="zi" lang="zh-Hant">沒有事實，每群都要配個案數字或事件。</span></li><li>“Employees lost their jobs.” The case shows this only for leaders.<span class="zi" lang="zh-Hant">說員工失業。個案只寫到高層。</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">Almost every stakeholder lost. Shareholders saw the share price fall by a third in days, and the company had to spend 16.2 billion euros on fixes and pay a 2.8 billion dollar criminal fine. Customers owned 11 million cars that polluted far more than they were told, and millions of cars were recalled. Leaders lost their jobs: the CEO resigned and was later charged, three senior heads were suspended, and four former managers were convicted in 2025. Other employees may now work under a damaged name. Regulators had been deceived and opened investigations in many countries. Society breathed more polluted air. Even other carmakers were investigated. A short-term sales gain became a long-term loss for everyone.</span><span class="zi" lang="zh-Hant">幾乎每個利害關係人都受損。股東看到股價幾天內跌了三分之一，公司要花 162 億歐元修正，還付 28 億美元刑事罰款。顧客擁有的 1,100 萬輛車，污染遠高於被告知的程度，數百萬輛被召回。領導者丟了工作：CEO 辭職後被起訴，三位高層被停職，2025 年四位前經理被判詐欺。其他員工可能要在受損的名聲下工作。監管機關被騙，多國展開調查。社會吸了更多污染的空氣。連其他車廠也被調查。短期的銷售利益，變成所有人的長期損失。</span></p><p class="chain zi" lang="zh-Hant">股東：股價跌三分之一、罰款 → 顧客：污染車、召回 → 員工：高層下台、判刑 → 政府：被騙、調查 → 社會：污染 → 同業：被查 → 短期賺、長期全輸</p></details><div class="wb" data-q="2" data-text="What is the impact of this scandal for different Volkswagen stakeholders?"><textarea aria-label="Your answer to question 2" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="q3">Q3 · An ethical culture at VW<span class="zi" lang="zh-Hant">文化與倫理</span></h2><div class="qbox"><p><b>Question</b></p><p>If you were a consultant to the new CEO of Volkswagen, what would you advise him to do in order to create an ethical corporate culture? Please explain your reasons.<span class="zi" lang="zh-Hant">如果你是 Volkswagen 新 CEO 的顧問，你會建議他怎麼建立合乎倫理的企業文化？請說明理由。</span></p></div><details class="ansd"><summary>1. How to start <span class="zi" lang="zh-Hant">怎麼開始想</span></summary><p>First say in one sentence what the culture is now: targets mattered more than the truth. Then build the new culture with the development steps and <b>all six culture elements</b>. The lecturer corrected groups who missed some of the six. The question also asks for reasons, so give a “because” for each step.<span class="zi" lang="zh-Hant">先用一句話說現在的文化：業績目標比真話重要。再用文化發展步驟，加上六個文化要素全部寫齊（價值、英雄、傳統與象徵、儀式、典禮、故事），老師在課堂上糾正過沒寫齊的組。題目還說 explain your reasons，所以每一步都要有 because。VW 特別要加兩件事：目標要合法做得到，還有保護說出問題的人，因為作弊就是從「做不到又不敢說」開始的。</span></p><p>Playbook: <a href="management-final-playbook.html#f-culture">Culture development</a> · <a href="management-final-playbook.html#f-ethics">Ethical culture</a></p></details><details class="ansd"><summary>2. Framework, reality, gap <span class="zi" lang="zh-Hant">框架、現實、差距</span></summary><div class="tbl"><table><thead><tr><th>Culture element<span class="zi" lang="zh-Hant">文化要素</span></th><th>At VW now<span class="zi" lang="zh-Hant">VW 現在</span></th><th>Advice<span class="zi" lang="zh-Hant">建議</span></th></tr></thead><tbody><tr><td>Values<span class="zi" lang="zh-Hant">價值</span></td><td>Sales targets above the truth<span class="zi" lang="zh-Hant">業績高於真話</span></td><td>Integrity and compliance at the center<span class="zi" lang="zh-Hant">誠信與守法放中心</span></td></tr><tr><td>Heroes<span class="zi" lang="zh-Hant">英雄</span></td><td>People who deliver the numbers<span class="zi" lang="zh-Hant">交出數字的人</span></td><td>The engineer who says “this cannot pass”<span class="zi" lang="zh-Hant">敢說「過不了」的工程師</span></td></tr><tr><td>Traditions and symbols<span class="zi" lang="zh-Hant">傳統與象徵</span></td><td>Hidden software<span class="zi" lang="zh-Hant">隱藏的軟體</span></td><td>Integrity sign-off on every release<span class="zi" lang="zh-Hant">每次發布誠信簽核</span></td></tr><tr><td>Rites and rituals<span class="zi" lang="zh-Hant">儀式</span></td><td>None for ethics<span class="zi" lang="zh-Hant">沒有倫理相關</span></td><td>Ethics induction; integrity check in reviews<span class="zi" lang="zh-Hant">倫理入職、審查時誠信檢查</span></td></tr><tr><td>Ceremonies<span class="zi" lang="zh-Hant">典禮</span></td><td>Rewards for results<span class="zi" lang="zh-Hant">獎勵成果</span></td><td>Yearly award for raising a concern<span class="zi" lang="zh-Hant">年度提出疑慮獎</span></td></tr><tr><td>Stories<span class="zi" lang="zh-Hant">故事</span></td><td>Silence about the cheat<span class="zi" lang="zh-Hant">對作弊沉默</span></td><td>Dieselgate as the story we never repeat<span class="zi" lang="zh-Hant">柴油門是絕不重演的故事</span></td></tr></tbody></table></div></details><details class="ansd"><summary>3. Exam answer <span class="zi" lang="zh-Hant">考場答案</span> (418 words)</summary><p><span class="lab2">Framework</span><span class="en pm">Culture is the way we do things around here, especially when no one is watching. To develop a culture, a company identifies core values and supports them through six elements: values, heroes, traditions and symbols, rites and rituals, ceremonies and stories. In an ethical culture, ethics is one of the core values.</span><span class="zi" lang="zh-Hant">文化是「我們這裡做事的方式」，特別是沒人看的時候。發展文化時，公司先找出核心價值，再用六個要素支撐：價值、英雄、傳統與象徵、儀式、典禮、故事。在合乎倫理的文化裡，倫理是核心價值之一。</span></p><p><span class="lab2">Now</span><span class="en pm">At VW, meeting sales targets mattered more than telling the truth. Engineers could not pass the US tests, but they did not stop the project. They cheated and hid it, so they did not feel safe saying, “We cannot do this.” Rules and laws existed, but they did not stop people.</span><span class="zi" lang="zh-Hant">在 VW，達成業績比說真話重要。工程師過不了美國測試，卻沒有停下專案，而是作弊再隱瞞，可見他們不覺得說「我們做不到」是安全的。規則和法律都在，卻擋不住人。</span></p><p><span class="lab2">Advice 1</span><span class="en pm">Values: The new CEO should make integrity and compliance the core values. He should ask employees to help write them and turn them into one clear rule: “If it cannot pass legally, we do not sell it.” Reason: people need a simple rule for hard moments.</span><span class="zi" lang="zh-Hant">價值：新 CEO 要把誠信和守法定為核心價值，請員工一起寫，再變成一條清楚的規則：「不能合法通過，就不賣。」理由：遇到困難時，大家需要一條簡單的規則。</span></p><p><span class="lab2">Advice 2</span><span class="en pm">Role model and heroes: He should act first. He should apologize in public, cooperate fully with investigations and fix every car. Inside the company, the heroes should be people who stop a bad product, such as an engineer who says, “This cannot pass.” Reason: people copy what leaders do and what leaders praise.</span><span class="zi" lang="zh-Hant">榜樣與英雄：他自己先做。公開道歉、全面配合調查、把每一輛車修好。在公司內部，英雄應該是阻止壞產品的人，例如說「這過不了」的工程師。理由：大家會模仿領導者做的事和稱讚的人。</span></p><p><span class="lab2">Advice 3</span><span class="en pm">Symbols, rituals, ceremonies and stories: Every software release can need an integrity sign-off from an independent team (a symbol). Every engineering review can begin with one question, “Does this pass in real driving?” (a ritual). Every new employee should attend an ethics induction (a rite). A yearly award can honor people who raised a concern (a ceremony). And dieselgate should be told to every employee as the story we never repeat. Reason: values must appear in daily work, or they stay words on a wall.</span><span class="zi" lang="zh-Hant">象徵、儀式、典禮、故事：每次軟體發布都要獨立團隊誠信簽核（象徵）。每次工程審查都先問一句：「實際上路也過得了嗎？」（儀式）。每位新員工都上倫理入職訓練（入職儀式）。每年頒獎給提出疑慮的人（典禮）。並把柴油門當作「絕不重演」的故事告訴每位員工。理由：價值要出現在日常工作裡，不然只是牆上的字。</span></p><p><span class="lab2">Advice 4</span><span class="en pm">Hiring and promotion: VW should hire and promote people who show integrity, and leaders’ bonuses should include compliance, not only sales. It should avoid layoffs where possible, because cutting workers who did not cheat would look unfair. Reason: people learn the real values from who gets promoted.</span><span class="zi" lang="zh-Hant">招募與升遷：VW 要招募和升遷展現誠信的人，主管獎金要包含守法，不只看業績。能不裁員就不裁，因為裁掉沒作弊的員工會顯得不公平。理由：大家從誰被升遷學到真正的價值。</span></p><p><span class="lab2">Advice 5</span><span class="en pm">Targets and protection: Leaders should set targets that can be met legally and accept bad news. VW also needs a safe reporting channel outside the line manager, protection for people who report and visible punishment for cheating. Reason: the cheat started because a target could not be met and nobody felt safe saying so.</span><span class="zi" lang="zh-Hant">目標與保護：主管要訂合法做得到的目標，並願意接受壞消息。VW 也需要一個繞過直屬主管的安全通報管道、保護通報的人，並公開懲處作弊。理由：作弊就是從「目標做不到、卻沒人敢說」開始的。</span></p><p><span class="lab2">Check</span><span class="en pm">Culture takes years to change. I would check employee ethics surveys, the number of concerns reported and how fast they are solved, and independent road tests of every new model.</span><span class="zi" lang="zh-Hant">文化要好幾年才會變。我會檢查員工倫理調查、通報的疑慮數量和處理速度，以及每款新車的獨立道路測試。</span></p><p class="stepl"><b>Where marks are lost</b><span class="zi" lang="zh-Hant">哪裡會丟分</span></p><ul><li>Writing only “make a code of conduct”. Rules existed at VW and failed.<span class="zi" lang="zh-Hant">只寫訂行為準則。VW 本來就有規定，還是失敗。</span></li><li>Missing some of the six culture elements.<span class="zi" lang="zh-Hant">六個文化要素沒寫齊。</span></li><li>No reasons. The question says “explain your reasons”.<span class="zi" lang="zh-Hant">沒寫理由，題目要求說明理由。</span></li></ul></details><details class="ansd"><summary>Short version to remember <span class="zi" lang="zh-Hant">記這個版本</span></summary><p><span class="en pm">VW’s problem was a culture where meeting sales targets mattered more than telling the truth. The new CEO should rebuild the culture around ethics using all six elements. Values: put integrity and compliance at the center, with one clear rule, “If it cannot pass legally, we do not sell it.” Heroes: reward the engineer who says no. Symbols: an integrity sign-off on every software release. Rites and rituals: an ethics induction for every new employee and an integrity check in every engineering review. Ceremonies: a yearly award for people who raised a concern. Stories: tell dieselgate as the story we never repeat. He should be the role model himself, hire and promote for integrity, set targets that can be met legally, and protect people who speak up through a safe outside channel. Rules alone failed at VW, so the culture must change what people do when no one is watching.</span><span class="zi" lang="zh-Hant">VW 的問題是一種「達成業績比說真話重要」的文化。新 CEO 要用六個要素，把文化重建在倫理上。價值：把誠信和守法放在中心，定一條清楚的規則：「不能合法通過，就不賣。」英雄：獎勵敢說不的工程師。象徵：每次軟體發布都要誠信簽核。儀式：每位新員工都上倫理入職訓練，每次工程審查都有誠信檢查。典禮：每年頒獎給提出疑慮的人。故事：把柴油門當作「絕不重演」的故事來講。他自己要以身作則、用誠信來招募和升遷、訂合法做得到的目標，並用外部的安全管道保護說話的人。光有規定在 VW 失敗了，所以文化要改變沒人看時大家怎麼做。</span></p><p class="chain zi" lang="zh-Hant">業績比真話重要 → 倫理放中心 → 六要素：價值、英雄、象徵、儀式、典禮、故事 → 以身作則、招募升遷、合理目標、保護說話的人</p></details><div class="wb" data-q="3" data-text="If you were a consultant to the new CEO of Volkswagen, what would you advise him to do in order to create an ethical corporate culture? Please explain your reasons."><textarea aria-label="Your answer to question 3" placeholder="Write your answer here."></textarea><div><span class="wc">0 words</span><button class="zbtn" type="button">Copy for feedback</button></div></div><h2 id="connect">How the answers connect</h2><details class="ansd"><summary>Open after you finish <span class="zi" lang="zh-Hant">寫完再看</span></summary><p>One company, several problems. Each answer fixes a different level, so do not repeat the same advice.<span class="zi" lang="zh-Hant">一家公司多個問題，每題修不同層面，建議不要重複。</span></p><div class="tbl"><table><thead><tr><th>Level<span class="zi" lang="zh-Hant">層面</span></th><th>Who<span class="zi" lang="zh-Hant">誰</span></th><th>First month<span class="zi" lang="zh-Hant">第一個月</span></th><th>By six months<span class="zi" lang="zh-Hant">半年內</span></th><th>Check<span class="zi" lang="zh-Hant">檢查</span></th></tr></thead><tbody><tr><td>Model (Q1)<span class="zi" lang="zh-Hant">模型</span></td><td>VW before 2015</td><td>Economic level only<span class="zi" lang="zh-Hant">只有經濟層</span></td><td>Legal and ethical failed<span class="zi" lang="zh-Hant">法律倫理失敗</span></td><td>Six years, 11 million cars</td></tr><tr><td>Stakeholders (Q2)<span class="zi" lang="zh-Hant">利害關係人</span></td><td>Everyone<span class="zi" lang="zh-Hant">所有人</span></td><td>Share price, recall<span class="zi" lang="zh-Hant">股價、召回</span></td><td>Fines, convictions<span class="zi" lang="zh-Hant">罰款、判刑</span></td><td>At least five groups</td></tr><tr><td>Culture (Q3)<span class="zi" lang="zh-Hant">文化</span></td><td>New CEO</td><td>Values, role model<span class="zi" lang="zh-Hant">價值、榜樣</span></td><td>Six elements, safe channel<span class="zi" lang="zh-Hant">六要素、安全管道</span></td><td>Reports and road tests</td></tr></tbody></table></div><p><b>What you can and cannot say</b><span class="zi" lang="zh-Hant">哪些能說、哪些不能說</span></p><div class="tbl"><table><thead><tr><th>The case says<span class="zi" lang="zh-Hant">個案有寫</span></th><th>You may infer<span class="zi" lang="zh-Hant">可推論（用 may）</span></th><th>Do not claim<span class="zi" lang="zh-Hant">不能斷定</span></th></tr></thead><tbody><tr><td>Engineers could not pass the tests and hid the devices.<span class="zi" lang="zh-Hant">過不了測試、刻意隱瞞</span></td><td>Pressure to meet targets may have driven the cheat.<span class="zi" lang="zh-Hant">業績壓力可能是原因</span></td><td>The CEO ordered the cheat.<span class="zi" lang="zh-Hant">CEO 下令作弊</span></td></tr><tr><td>Four former managers were convicted.<span class="zi" lang="zh-Hant">四位前經理被判刑</span></td><td>More than a few people knew.<span class="zi" lang="zh-Hant">不只少數人知道</span></td><td>Every manager knew.<span class="zi" lang="zh-Hant">所有經理都知道</span></td></tr><tr><td>The case does not mention ordinary employees.<span class="zi" lang="zh-Hant">沒提一般員工</span></td><td>They may feel ashamed or worry about jobs.<span class="zi" lang="zh-Hant">可能羞愧、擔心工作</span></td><td>Workers were laid off.<span class="zi" lang="zh-Hant">員工被裁員</span></td></tr></tbody></table></div></details>
+</article></main></div><script>(()=>{const b=document.getElementById('zBtn');b.onclick=()=>{const off=document.body.classList.toggle('nozh');b.classList.toggle('on',!off);b.setAttribute('aria-pressed',!off);b.textContent='中文 '+(off?'OFF':'ON')};const p=document.getElementById('pBtn');if(p){p.onclick=()=>{const on=document.body.classList.toggle('practice');p.classList.toggle('on',on);p.setAttribute('aria-pressed',on);p.textContent='Practice mode '+(on?'ON':'OFF');document.querySelectorAll('.pm.shown').forEach(e=>e.classList.remove('shown'))};document.addEventListener('click',e=>{const t=e.target.closest('.pm');if(t&&document.body.classList.contains('practice'))t.classList.toggle('shown')})}})()</script>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); all.textContent = open ? 'Hide all answers' : 'Show all answers';
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script><script>(()=>{document.querySelectorAll('.wb').forEach(w=>{const t=w.querySelector('textarea'),c=w.querySelector('.wc'),b=w.querySelector('button'),k=location.pathname.split('/').pop()+':'+w.dataset.q;
+const n=()=>{const m=t.value.trim();c.textContent=(m?m.split(/\s+/).length:0)+' words'};
+try{t.value=localStorage.getItem(k)||''}catch(e){}n();
+t.addEventListener('input',()=>{n();try{localStorage.setItem(k,t.value)}catch(e){}});
+b.addEventListener('click',()=>{const x=document.title+' | Q'+w.dataset.q+'\nQuestion: '+w.dataset.text+'\n\nMy answer:\n'+t.value;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy for feedback',1500)};
+const fb=()=>{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(ok,fb);else fb()})})})()</script></body></html>
