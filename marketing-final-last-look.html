@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Marketing Final · Read this before the exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky chapter rail; colors follow system appearance. */
+:root {
+  color-scheme: light;
+  --bg: var(--tone-fdf9f9); --panel: var(--tone-f8eef0); --paper: var(--tone-ffffff); --tint: var(--tone-fae9ed); --line: var(--tone-efdde2);
+  --fg: var(--tone-2f282b); --muted: var(--tone-7e6f74); --accent: var(--tone-c06c84); --accent-ink: var(--tone-9c4862);
+  --demand: var(--tone-3f5675); --supply: var(--tone-c06c84); --ext: var(--tone-6e3f55); --world: var(--tone-8a7a5c); --policy: var(--tone-3f7f7a);
+  --cs: var(--tone-a7cdb6); --ps: var(--tone-b2c4e3); --dwl: var(--tone-d9674f); --rev: var(--tone-e5c171); --rev2: var(--tone-f1dca8); --time: var(--tone-ddb3cb); --ts: var(--tone-bfdcc9);
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.75; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(var(--header-rgb), .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-inline: 16px; }
+.top-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+.brand small { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: .76rem; margin-left: 6px; letter-spacing: .06em; }
+.sessions { display: flex; gap: 4px; margin-left: auto; }
+.crumbs { font-size: .86rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-ink); } .crumbs span { color: var(--line); } .crumbs b { font-family: var(--serif); }
+.sessions a.pill { text-decoration: none; transition: border-color .15s, color .15s; }
+.sessions a.pill:hover, .sessions a.pill:focus-visible { border-color: var(--accent); color: var(--accent-ink); background: var(--tint); }
+.sessions .pill { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 4px 12px; border-radius: 999px; }
+.sessions .pill[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.sessions .pill.off { opacity: .5; cursor: not-allowed; }
+.toc-btn { display: none; font: 500 .85rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); border-radius: 8px; padding: 5px 12px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding-block: 34px 40px; font-size: .86rem; line-height: 1.5; }
+.rail .lbl { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail li a { display: block; padding: 4px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+.rail li a:hover { color: var(--fg); background: var(--tint); }
+.rail li.h3 a { padding-left: 22px; font-size: .8rem; }
+.rail li a.on { color: var(--accent-ink); background: var(--tint); font-weight: 500; }
+
+main { min-width: 0; padding-block: 30px 120px; }
+.doc { max-width: 780px; }
+.hero { padding-block: 8px 26px; border-bottom: 1px solid var(--line); }
+.kick { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; font-weight: 500; }
+.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.04rem; max-width: 62ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.doc h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.35; margin: 3.4rem 0 .3rem; text-wrap: balance; }
+.doc h3 { font-size: 1.1rem; line-height: 1.45; margin: 2.2rem 0 .5rem; color: var(--accent-ink); text-wrap: balance; }
+.sub { margin: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
+.doc p, .doc li { max-width: none; }
+.doc ul, .doc ol { padding-left: 1.25em; }
+.doc li { margin: .25rem 0; }
+.zh { display: inline-block; font-size: .78em; line-height: 1.3; color: var(--accent-ink); background: var(--tint); padding: 0 6px; border-radius: 4px; margin-left: 2px; vertical-align: 1px; font-weight: 500; }
+.hint { font-size: .9rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+.hint b { flex: none; font-size: .72rem; color: #FFFFFF; background: var(--accent); padding: 0 7px; border-radius: 4px; font-weight: 500; }
+.key { background: var(--tint); padding: 12px 16px; border-radius: 8px; font-weight: 500; }
+.note-small { font-size: .8rem; color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.pair > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.pair b { color: var(--accent-ink); }
+.pair p { margin: 4px 0 0; font-size: .92rem; }
+
+.matrix { display: grid; grid-template-columns: minmax(90px, .7fr) repeat(2, minmax(0, 1fr)); gap: 6px; margin: 1rem 0 1.2rem; font-size: .9rem; max-width: 620px; }
+.matrix .mh { font-weight: 700; font-size: .8rem; color: var(--muted); align-self: end; padding: 0 4px 2px; }
+.matrix .mh.side { align-self: center; }
+.matrix .cell { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-weight: 500; }
+.matrix .cell.hi { background: var(--tint); border-color: var(--accent); }
+.matrix small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: 2px; line-height: 1.45; }
+
+.map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 1rem 0; }
+.mcol { display: flex; flex-direction: column; gap: 8px; }
+.mbox { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; display: flex; flex-direction: column; gap: 2px; }
+.mbox b { font-size: .9rem; } .mbox span { color: var(--muted); } .mbox em { font-style: normal; color: var(--accent-ink); font-size: .78rem; font-weight: 500; }
+.mbox.good { border-color: var(--cs); } .mbox.ask { background: var(--tint); border-color: var(--accent); }
+.marrow { color: var(--accent); font-weight: 700; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.flow span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; line-height: 1.45; }
+.flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+.formula { font-family: var(--mono); font-size: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; line-height: 1.9; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
+.steps li { counter-increment: s; display: flex; gap: 10px; }
+.steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .75rem/22px var(--sans); text-align: center; margin-top: 3px; }
+.assign { margin: 1.6rem 0; border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.assign p { margin: 6px 0 0; font-size: .92rem; }
+
+.tbl { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.55; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--panel); font-weight: 700; }
+.doc tr:last-child td { border-bottom: 0; }
+.drill .ans { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+.drill .ans.shown { filter: none; user-select: auto; }
+
+.traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 1rem; }
+.traps > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; }
+.traps s { color: var(--muted); text-decoration-color: var(--dwl); }
+.traps p { margin: 6px 0 0; font-weight: 500; }
+
+.qa-tools { margin: .4rem 0 .8rem; }
+.qa-tools button { font: 500 .82rem var(--sans); border: 1px solid var(--accent); background: var(--paper); color: var(--accent-ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.qa summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: .93rem; list-style: none; display: flex; gap: 10px; }
+.qa summary::before { content: "Q"; color: var(--accent); font-weight: 700; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); }
+.qa details p { margin: 0; padding: 10px 14px 12px 36px; font-size: .9rem; }
+
+/* graphs */
+.graph { max-width: 900px; margin: 1.8rem 0 2.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; }
+.g-head h4 { font-family: var(--serif); font-size: 1.12rem; margin: 2px 0 2px; line-height: 1.45; }
+.g-head p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+.g-kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.g-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g-plot svg { width: 100%; height: auto; display: block; }
+.g-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.g-ctrl { display: flex; flex-direction: column; gap: 10px; }
+.sl label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.sl output { font-family: var(--mono); color: var(--fg); font-size: .8rem; }
+.sl input { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.g-btn { align-self: flex-start; font: 500 .8rem var(--sans); border: 1px solid var(--accent); color: var(--accent-ink); background: transparent; border-radius: 6px; padding: 4px 11px; cursor: pointer; }
+.g-btn:hover { background: var(--tint); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; align-self: flex-start; }
+.seg button { font: 500 .8rem var(--sans); border: 0; background: transparent; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--paper); }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--muted); }
+.chk input { accent-color: var(--accent); }
+.g-stats { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.st { display: flex; justify-content: space-between; gap: 10px; font-size: .8rem; line-height: 1.45; }
+.st dt { color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.st dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st.big dd { font-weight: 500; color: var(--accent-ink); font-size: .92rem; }
+.g-note { margin: 12px 0 0; padding: 9px 12px; background: var(--tint); border-radius: 6px; font-size: .85rem; line-height: 1.6; }
+
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; flex: none; }
+.sw.none { background: transparent; }
+.sw.a-cs { background: var(--cs); } .sw.a-ps { background: var(--ps); } .sw.a-ps2 { background: var(--ps); outline: 1px solid var(--demand); }
+.sw.a-dwl { background: repeating-linear-gradient(45deg, var(--dwl) 0 2px, transparent 2px 4px); outline: 1px solid var(--dwl); }
+.sw.a-rev { background: var(--rev); } .sw.a-rev2 { background: var(--rev2); } .sw.a-time { background: var(--time); } .sw.a-ts { background: var(--ts); }
+.sw.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+svg .ax { stroke: var(--muted); stroke-width: 1.2; }
+svg .axl { fill: var(--muted); font: 500 11px var(--sans); }
+svg .tk { fill: var(--muted); font: 500 10.5px var(--mono); }
+svg .gd { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+svg .cv { stroke-width: 2.6; fill: none; stroke-linecap: round; }
+svg .cv.dash { stroke-dasharray: 7 5; stroke-width: 2; }
+svg .cvl { font: 700 11.5px var(--sans); }
+svg .c-d { stroke: var(--demand); fill: var(--demand); } svg .c-s { stroke: var(--supply); fill: var(--supply); }
+svg .c-x { stroke: var(--ext); fill: var(--ext); } svg .c-w { stroke: var(--world); fill: var(--world); } svg .c-t { stroke: var(--policy); fill: var(--policy); }
+svg text.cvl { stroke: none; }
+svg .pt { fill: var(--paper); stroke: var(--fg); stroke-width: 2; }
+svg .ptl { fill: var(--fg); font: 700 11px var(--sans); }
+svg .atag { fill: var(--fg); font: 700 11px var(--sans); opacity: .8; }
+svg .a-cs { fill: var(--cs); fill-opacity: .6; } svg .a-ps { fill: var(--ps); fill-opacity: .6; }
+svg .a-ps2 { fill: var(--ps); fill-opacity: .95; } svg .a-ts { fill: var(--ts); fill-opacity: .6; }
+svg .a-dwl { fill: url(#dwlHatch); stroke: var(--dwl); stroke-width: 1.2; }
+svg .a-rev { fill: var(--rev); fill-opacity: .75; } svg .a-rev2 { fill: var(--rev2); fill-opacity: .8; } svg .a-time { fill: var(--time); fill-opacity: .65; }
+
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .a-prof { fill: var(--cs); fill-opacity: .75; } svg .a-loss { fill: var(--dwl); fill-opacity: .35; }
+.sw.a-prof { background: var(--cs); } .sw.a-loss { background: var(--dwl); opacity: .5; }
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tw-t { margin: 0 0 2px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.g-ctrl .g-btn + .g-btn { margin-top: -4px; }
+.graph.wide .g-body { grid-template-columns: minmax(0, 1fr); }
+.graph.wide .g-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .twin, .graph.wide .g-side { grid-template-columns: minmax(0, 1fr); } }
+svg polyline.cv { fill: none !important; }
+
+.graph { background: var(--paper); }
+.g-note { background: var(--tint); }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { display: none; position: fixed; inset: 64px 0 0 0; max-height: none; background: var(--bg); z-index: 15; padding: 20px 16px 60px; }
+  .rail.open { display: block; }
+  .toc-btn { display: inline-block; }
+  .g-body { grid-template-columns: minmax(0, 1fr); }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .marrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 560px) { .pair, .traps { grid-template-columns: minmax(0, 1fr); } }
+/* Management components */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+.tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tcard .tnum { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font: 700 .78rem/24px var(--sans); text-align: center; }
+.tcard p { margin: 0; color: var(--muted); font-size: .88rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tags span { font-size: .74rem; background: var(--tint); color: var(--accent-ink); padding: 1px 8px; border-radius: 999px; font-weight: 500; }
+.method, .loop, .cascade { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 1rem 0; font-size: .86rem; }
+.method span, .loop span, .cascade span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; line-height: 1.4; }
+.method span.hi { background: var(--tint); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.method i, .loop i, .cascade i { font-style: normal; color: var(--accent); font-weight: 700; }
+.loop i.back { font-size: 1.1rem; }
+.cascade { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cascade span:nth-of-type(2) { margin-left: 18px; } .cascade span:nth-of-type(3) { margin-left: 36px; } .cascade span:nth-of-type(4) { margin-left: 54px; }
+.cascade i:nth-of-type(1) { margin-left: 14px; } .cascade i:nth-of-type(2) { margin-left: 32px; } .cascade i:nth-of-type(3) { margin-left: 50px; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.four > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.four b { font-size: .9rem; color: var(--accent-ink); } .four p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+
+.ladder { display: grid; grid-template-columns: minmax(0, 1fr) 118px 118px; grid-template-rows: repeat(5, auto); gap: 5px 8px; margin: 1rem 0 .3rem; max-width: 640px; }
+.lv { grid-column: 1; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: .9rem; line-height: 1.35; }
+.lv small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.lv.l5 { grid-row: 1; margin-inline: 22%; } .lv.l4 { grid-row: 2; margin-inline: 16%; } .lv.l3 { grid-row: 3; margin-inline: 10%; } .lv.l2 { grid-row: 4; margin-inline: 5%; } .lv.l1 { grid-row: 5; }
+.lv.l5, .lv.l4 { background: var(--tone-f6e9f4); } .lv.l3 { background: var(--tint); } .lv.l2, .lv.l1 { background: var(--tone-eaf2ee); }
+.erg { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .84rem; text-align: center; padding: 6px; }
+.erg.g { grid-column: 2; grid-row: 1 / span 2; background: var(--tone-ebd7ea); color: var(--tone-6e3f6a); }
+.erg.r { grid-column: 3; grid-row: 2 / span 2; background: var(--tint); color: var(--accent-ink); }
+.erg.e { grid-column: 2; grid-row: 4 / span 2; background: var(--tone-d9ebe1); color: var(--tone-2f6b4f); }
+
+.mw { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 1.6rem 0 2rem; }
+.mw-body { margin-top: 10px; }
+.hz-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hz-t { margin: 0 0 6px; font-weight: 700; font-size: .88rem; } .hz-t small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-direction: column; gap: 5px; }
+.chip { display: flex; justify-content: space-between; gap: 10px; font: 500 .84rem var(--sans); text-align: left; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+.chip em { font-style: normal; font-size: .74rem; color: var(--muted); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] { border-color: var(--dwl); background: var(--tone-fcedea); }
+.hz-cols > div:first-child .chip[aria-pressed="true"] em { color: var(--tone-a8432f); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+.hz-cols > div:last-child .chip[aria-pressed="true"] em { color: var(--tone-2f6b4f); }
+.scale { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin-top: 18px; }
+.half { height: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; position: relative; overflow: hidden; }
+.half i { position: absolute; top: 0; bottom: 0; transition: width .25s; }
+.half.left i { right: 0; background: var(--dwl); } .half.right i { left: 0; background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .half i { transition: none; } }
+.zero { font: 700 .8rem var(--mono); color: var(--muted); }
+.scale-l { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+
+.kpi-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto minmax(0, .8fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 12px; font-size: .84rem; }
+.kpi-flow > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.45; }
+.kpi-flow > i { font-style: normal; color: var(--accent); font-weight: 700; align-self: center; }
+.kpi-flow b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi-flow p { margin: 3px 0 0; } .kpi-flow ul { margin: 3px 0 0; padding-left: 1.1em; }
+.kpi-flow .bad { border-color: var(--dwl); background: var(--tone-fcedea); } .kpi-flow .good { border-color: var(--tone-6fae8b); background: var(--tone-eaf5ee); }
+
+.cmp-sel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .84rem; color: var(--muted); }
+.cmp-sel select { font: 500 .88rem var(--sans); padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--fg); }
+table.cmp td:first-child { font-weight: 700; color: var(--muted); width: 22%; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: 500 .86rem var(--sans); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ev { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ev > div { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 10px; align-items: baseline; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; }
+.ev p { margin: 0; }
+.tag { font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); } .tag.ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); }
+.tag.maybe { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .tag.na { background: var(--tone-eee9eb); color: var(--muted); }
+.issue { margin-top: 12px; background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.issue p { margin: 4px 0 0; }
+
+.xgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.xgrid > div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 5px; font-size: .84rem; line-height: 1.4; }
+.xgrid small { color: var(--muted); font-size: .76rem; }
+.xgrid .ok, .xgrid .gap { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.xgrid .ok { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .xgrid .gap { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+
+@media (max-width: 760px) {
+  .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hz-cols { grid-template-columns: minmax(0, 1fr); }
+  .kpi-flow { grid-template-columns: minmax(0, 1fr); } .kpi-flow > i { transform: rotate(90deg); justify-self: center; }
+  .ev > div { grid-template-columns: minmax(0, 1fr); gap: 3px; } .ev .tag { justify-self: start; }
+  .ladder { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+}
+
+/* Session 4 + case page */
+.tcard small.dont { color: var(--muted); font-size: .78rem; border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 1rem; }
+.quotes q { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-style: italic; color: var(--muted); font-size: .9rem; }
+.six { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.six > div { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; line-height: 1.5; }
+.six > div > span { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent-ink); font: 700 .76rem/24px var(--sans); text-align: center; }
+a.cta { display: inline-block; background: var(--accent); color: #FFFFFF; text-decoration: none; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+a.cta:hover { background: var(--accent-ink); }
+blockquote.say { margin: .6rem 0; padding: 12px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; line-height: 1.7; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1rem 0; }
+.timeline > div { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: .88rem; line-height: 1.5; }
+.timeline time { font: 500 .76rem var(--mono); color: var(--accent-ink); display: block; }
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+.score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.score > div { border-radius: 10px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; border: 1px solid var(--line); }
+.score .up { background: var(--tone-eaf5ee); border-color: var(--tone-a9d3ba); } .score .down { background: var(--tone-fcedea); border-color: var(--tone-edc2b8); }
+.score b::after { margin-left: 6px; font-size: .78rem; } .score .up b::after { content: "improved"; color: var(--tone-2f6b4f); } .score .down b::after { content: "worse"; color: var(--tone-a8432f); }
+.score ul { margin: 6px 0 0; padding-left: 1.1em; }
+
+.jcm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.jdims { display: flex; flex-direction: column; gap: 8px; }
+.jd.g0 label span { color: var(--tone-6e3f6a); } .jd.g1 label span { color: var(--accent-ink); } .jd.g2 label span { color: var(--tone-2f6b4f); }
+.jstates { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.jst span { font-size: .8rem; font-weight: 500; }
+.jbar { height: 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 3px; }
+.jbar i { display: block; height: 100%; transition: width .25s; }
+.jst.g0 .jbar i { background: var(--tone-b98ab5); } .jst.g1 .jbar i { background: var(--accent); } .jst.g2 .jbar i { background: var(--tone-6fae8b); }
+@media (prefers-reduced-motion: reduce) { .jbar i { transition: none; } }
+.jout ul { margin: 8px 0 0; padding-left: 1.1em; font-size: .82rem; color: var(--muted); }
+.jlvl { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .86rem; }
+.jlvl.strong { background: var(--tone-e3f2e9); color: var(--tone-2f6b4f); } .jlvl.moderate { background: var(--tone-fbf0d9); color: var(--tone-8a6216); } .jlvl.weak { background: var(--tone-fce3dd); color: var(--tone-a8432f); }
+.jgns { margin-top: 14px; }
+
+.qz-item { font-size: 1rem; font-weight: 500; margin: 4px 0 12px; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opts.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+.qz-opts.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.qz-o { font: 500 .88rem var(--sans); background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.qz-o small { color: var(--muted); font-size: .74rem; font-weight: 400; }
+.qz-o:hover { border-color: var(--accent); }
+.qz-o.right { background: var(--tone-e3f2e9); border-color: var(--tone-6fae8b); } .qz-o.wrong { background: var(--tone-fce3dd); border-color: var(--dwl); }
+.qz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+.rsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.rsteps > div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; }
+.rsteps > div.g { background: var(--tint); border-color: var(--accent); }
+.rsteps b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rsteps p { margin: 4px 0 0; }
+.risk { font-size: .88rem; } .risk b { font-size: .72rem; color: #FFFFFF; background: var(--tone-b98a2e); padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.sayd summary { cursor: pointer; font-weight: 500; color: var(--accent-ink); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .quotes, .six, .timeline, .rsteps { grid-template-columns: minmax(0, 1fr); }
+  .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jcm { grid-template-columns: minmax(0, 1fr); }
+  .qz-opts.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.eq-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.eq-controls button,.eq-controls select{font:500 .86rem var(--sans);color:var(--accent-ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;cursor:pointer}.eq-controls button[aria-pressed="true"]{background:var(--tint);border-color:var(--accent)}.eq-result{background:var(--tint);border-radius:8px;padding:14px;min-height:100px}.eq-result p{margin:5px 0}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eq-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.eq-grid b{color:var(--accent-ink)}.eq-num{font:500 1.8rem var(--mono);display:block;color:var(--accent-ink)}.eq-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eq-map>div{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.eq-map p{margin:6px 0}body{margin:0}.hint span{min-width:0} @media(max-width:600px){.eq-grid,.eq-map{grid-template-columns:minmax(0,1fr)}.hint{flex-wrap:wrap}.mw{padding:14px}.doc{overflow-wrap:break-word}}
+
+#map + .sub + .three > .tcard > .zh, .three > .tcard > .zh { align-self: flex-start; }
+
+.qz-o:focus-visible,.qz-nav .g-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.qz-o[aria-disabled="true"]{cursor:default}
+
+.eq-route{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.eq-route figcaption{font-weight:600;color:var(--accent-ink);margin-bottom:14px}
+.eq-route-steps{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);align-items:stretch;gap:6px}
+.eq-route-steps>div{min-width:0;border-top:3px solid var(--accent);background:var(--bg);padding:12px 10px}
+.eq-step{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-bottom:5px}
+.eq-route-steps b{display:block;font-size:.9rem}.eq-route-steps p{font-size:.86rem;line-height:1.65;margin:8px 0;color:var(--muted)}
+.eq-route-steps a{display:block;font-size:.75rem;line-height:1.6}.eq-route-steps>i{align-self:center;font-style:normal;color:var(--accent)}
+.eq-route-result{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:10px;background:var(--tint);border-radius:7px;font-size:.86rem}
+@media(max-width:720px){.eq-route-steps{grid-template-columns:minmax(0,1fr);gap:5px}.eq-route-steps>i{text-align:center;transform:rotate(90deg)}.eq-route-steps>div{padding:10px 12px}}
+
+
+.doc a.case-text-link{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;font-weight:500}.doc a.case-text-link:hover{text-decoration-color:var(--accent-ink)}.doc a.case-text-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* System appearance only changes colors. Print retains the light palette. */
+:root {
+  --header-rgb: 253, 249, 249;
+  --tone-2f282b: #2f282b;
+  --tone-2f6b4f: #2f6b4f;
+  --tone-3f5675: #3f5675;
+  --tone-3f7f7a: #3f7f7a;
+  --tone-6e3f55: #6e3f55;
+  --tone-6e3f6a: #6e3f6a;
+  --tone-6fae8b: #6fae8b;
+  --tone-7e6f74: #7e6f74;
+  --tone-8a6216: #8a6216;
+  --tone-8a7a5c: #8a7a5c;
+  --tone-9c4862: #9c4862;
+  --tone-a7cdb6: #a7cdb6;
+  --tone-a8432f: #a8432f;
+  --tone-a9d3ba: #a9d3ba;
+  --tone-b2c4e3: #b2c4e3;
+  --tone-b98a2e: #b98a2e;
+  --tone-b98ab5: #b98ab5;
+  --tone-bfdcc9: #bfdcc9;
+  --tone-c06c84: #c06c84;
+  --tone-d9674f: #d9674f;
+  --tone-d9ebe1: #d9ebe1;
+  --tone-ddb3cb: #ddb3cb;
+  --tone-e3f2e9: #e3f2e9;
+  --tone-e5c171: #e5c171;
+  --tone-eaf2ee: #eaf2ee;
+  --tone-eaf5ee: #eaf5ee;
+  --tone-ebd7ea: #ebd7ea;
+  --tone-edc2b8: #edc2b8;
+  --tone-eee9eb: #eee9eb;
+  --tone-efdde2: #efdde2;
+  --tone-f1dca8: #f1dca8;
+  --tone-f6e9f4: #f6e9f4;
+  --tone-f8eef0: #f8eef0;
+  --tone-fae9ed: #fae9ed;
+  --tone-fbf0d9: #fbf0d9;
+  --tone-fce3dd: #fce3dd;
+  --tone-fcedea: #fcedea;
+  --tone-fdf9f9: #fdf9f9;
+  --tone-ffffff: #ffffff;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --header-rgb: 29, 24, 26;
+    --tone-2f282b: #EEE4E6;
+    --tone-2f6b4f: #A0D2B2;
+    --tone-3f5675: #93AECB;
+    --tone-3f7f7a: #8CC4BE;
+    --tone-6e3f55: #C9A3D6;
+    --tone-6e3f6a: #DAB3D6;
+    --tone-6fae8b: #8CC3A0;
+    --tone-7e6f74: #BEACB2;
+    --tone-8a6216: #E3C480;
+    --tone-8a7a5c: #C9B68C;
+    --tone-9c4862: #E6B3BE;
+    --tone-a7cdb6: #6E8C6B;
+    --tone-a8432f: #F0A48D;
+    --tone-a9d3ba: #669C7D;
+    --tone-b2c4e3: #667C96;
+    --tone-b98a2e: #D8B66B;
+    --tone-b98ab5: #BD99C1;
+    --tone-bfdcc9: #5F7A5C;
+    --tone-c06c84: #D79AA7;
+    --tone-d9674f: #E08A6F;
+    --tone-d9ebe1: #2C4135;
+    --tone-ddb3cb: #8C6680;
+    --tone-e3f2e9: #23372D;
+    --tone-e5c171: #C9A250;
+    --tone-eaf2ee: #29362F;
+    --tone-eaf5ee: #25372D;
+    --tone-ebd7ea: #413047;
+    --tone-edc2b8: #B77F70;
+    --tone-eee9eb: #30282D;
+    --tone-efdde2: #55424A;
+    --tone-f1dca8: #8F7A4A;
+    --tone-f6e9f4: #342938;
+    --tone-f8eef0: #2B2226;
+    --tone-fae9ed: #35272D;
+    --tone-fbf0d9: #3C3223;
+    --tone-fce3dd: #412B28;
+    --tone-fcedea: #382724;
+    --tone-fdf9f9: #1D181A;
+    --tone-ffffff: #241E21;
+  }
+}
+
+.six > div > p{flex:1;min-width:0;margin:0}.steps > li{align-items:flex-start}.steps > li > .step-copy{flex:1;min-width:0;margin:0}
+
+.zhp { color: var(--accent-ink); background: var(--tint); border-radius: 8px; padding: 10px 14px; font-size: .93rem; margin: .5rem 0 1rem; }
+.zi { display: block; color: var(--accent-ink); font-size: .86rem; margin-top: 3px; }
+body.nozh .zhp, body.nozh .zh, body.nozh .zi { display: none !important; }
+.zbtn { font: 500 .82rem var(--sans); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.zbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 1rem 0; }
+body.practice .pm { filter: blur(5px); cursor: pointer; user-select: none; transition: filter .2s; }
+body.practice .pm.shown { filter: none; }
+.pat { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: .5rem 0; }
+.pat .lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.pat .en { font-family: var(--serif); font-size: 1.02rem; }
+.blank { color: var(--accent-ink); font-weight: 700; }
+.ex { background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: .5rem 0 1rem; font-size: .95rem; }
+.ex b.lab { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: .8rem 0 1.2rem; }
+.kc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.kc h4 { margin: 0 0 4px; font-size: 1rem; }
+.kc h4 small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.kc .q { font-size: .9rem; color: var(--muted); margin: 0 0 6px; }
+.kc .say { font-family: var(--serif); margin: 6px 0 0; font-size: .97rem; }
+.kc .chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.kc .chips span { font-size: .8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 1px 9px; }
+.line3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+.line3 div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.line3 div b { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--accent-ink); }
+.line3 div span.k { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.drill li { margin: .6rem 0; }
+.drill .ans { display: block; margin-top: 4px; font-family: var(--serif); }
+@media (max-width: 700px) { .cards, .line3 { grid-template-columns: minmax(0, 1fr); } }
+
+
+.fwc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: .6rem 0 1.4rem; }
+.fwc .op { background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 0 0 10px; }
+.fwc .op .lab, .fwc .sec { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; display: block; margin-bottom: 2px; }
+.fwc .op .en { font-family: var(--serif); font-size: 1.02rem; }
+.fwc .sec { margin: 12px 0 4px; color: var(--muted); }
+.fwc ul { margin: 0; padding-left: 1.2em; }
+.fwc li { margin: .35rem 0; }
+.fwc li .en { font-family: var(--serif); }
+.fwc .about { margin: 0; }
+.fwc .trap { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.fwc .trap b { color: var(--dwl); }
+.src2 { font-size: .72rem; font-weight: 700; color: var(--paper); background: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+.skel { counter-reset: k; list-style: none; padding-left: 0 !important; }
+.skel li { counter-increment: k; position: relative; padding-left: 2.1em; margin: .6rem 0; }
+.skel li::before { content: counter(k); position: absolute; left: 0; top: .15em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem/1.5em var(--sans); text-align: center; }
+.tmpl { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: .6rem 0 1rem; }
+.tmpl h4 { margin: 0 0 6px; font-size: 1rem; color: var(--accent-ink); }
+.tmpl p { margin: .3rem 0; }
+.tmpl .en { font-family: var(--serif); }
+
+body.nozh .zi{display:none!important}.zi{font-family:var(--sans);font-weight:400}
+.tools{margin-bottom:4px}.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 20px 14px}
+.case h3{margin-top:.8rem}.qbox{background:var(--tint);border-radius:10px;padding:12px 16px}.qbox p{margin:.3rem 0}
+.stepl{font-weight:700;color:var(--accent-ink);margin:1.4rem 0 .4rem}
+details.ansd{background:var(--paper);border:1px solid var(--accent);border-radius:10px;margin:1rem 0;padding:0 16px}
+details.ansd summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0}
+details.ansd .en{font-family:var(--serif)}
+.src2,.skel li::before,.zbtn.on{color:var(--paper)!important}
+@media(max-width:560px){.doc th,.doc td{padding:8px 9px}}
+@media(max-width:900px){.rail{overflow:auto}}
+.lab2{display:inline-block;font:700 .72rem var(--sans);color:var(--accent-ink);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:6px}
+.as{font:700 .7rem var(--sans);color:var(--tone-8a6216);background:var(--tone-fbf0d9);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wb{margin:1rem 0}.wb textarea{width:100%;min-height:130px;font:400 1rem/1.7 var(--sans);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.wb div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.chain{background:var(--tint);border-radius:8px;padding:6px 12px;font-size:.92rem}@font-face{font-family:"LQ";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto");unicode-range:U+2018-201F,U+2026}
+@font-face{font-family:"LQS";src:local("Georgia"),local("Times New Roman"),local("Noto Serif");unicode-range:U+2018-201F,U+2026}
+:root{--sans:"LQ","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--serif:"LQS","Noto Serif TC","Songti TC",Georgia,serif}</style></head><body class="nozh"><header class="top"><div class="top-in"><nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Final exams</a><span>/</span><b>Marketing · Before the exam</b></nav><button aria-expanded="false" class="toc-btn" id="tocBtn" type="button">Contents</button><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="zbtn" id="zBtn" type="button" aria-pressed="false">中文 OFF</button></div></div></header>
+<div class="wrap"><aside class="rail" id="rail"><p class="lbl">Contents</p><ol id="toc"></ol></aside><main><article class="doc"><div class="hero"><p class="kick">Strategic Marketing · Final</p><h1>Read this before the exam</h1><p class="lead">One page: how to attack each question, which concept the question words point to, the go-to recommendation for every concept, and the mistakes that cost the most marks.<span class="zi" lang="zh-Hant">考前最後看這頁：每題怎麼下手、題目關鍵字對到哪個概念、每個概念的建議句，還有最常丟分的錯。</span></p></div>
+
+<h2 id="plan">The plan for every question</h2>
+<p>The questions name the topic on purpose. Marks come from answering every part, using two or three concepts, and backing each reason with a fact from the case.<span class="zi" lang="zh-Hant">題目會直接點出主題。分數在：每個小問都答、用兩三個概念、每個理由都有案例事實。</span></p>
+<div class="tmpl"><h4>Before writing (3 to 4 minutes)<span class="zi" lang="zh-Hant">動筆前（3 到 4 分鐘）</span></h4>
+<p><b>1. Read all five questions first,</b> then read the case. Mark useful lines with the question number (Q1, Q2) as you read.<span class="zi" lang="zh-Hant">先看五題題目再讀案例，邊讀邊在旁邊標題號。</span></p>
+<p><b>2. Write the checklist:</b> every part the question asks for. "Name the strategy / at least two reasons / handle last month's buyers" is three parts.<span class="zi" lang="zh-Hant">把題目要的每一個部分列成清單。</span></p>
+<p><b>3. Collect facts from the whole case,</b> not only the paragraph that looks related. Numbers first.<span class="zi" lang="zh-Hant">整篇案例都要掃，不只看那一段，數字優先。</span></p>
+<p><b>4. Write "so what" next to each fact,</b> then group facts with the same "so what". Each group is one reason.<span class="zi" lang="zh-Hant">每個事實寫「所以呢」，一樣的放一組，一組就是一個理由。</span></p>
+<pre style="margin:.4rem 0 0;font:500 .85rem var(--mono,monospace);white-space:pre-wrap">25% to 9% share  -> must cut
+420 angry / used -15%  -> trust
+30% will wait  -> wait</pre></div>
+<div class="tmpl"><h4>Writing (no word limit: more is fine if every sentence adds something new)<span class="zi" lang="zh-Hant">寫答案（沒有字數上限，每句都有新內容就可以多寫）</span></h4>
+<p><b>Strategy first:</b> "Tesla uses a skimming strategy." Name it in sentence one.<span class="zi" lang="zh-Hant">策略先寫：第一句就寫出策略名稱。</span></p>
+<p><b>Reason 1 + a case fact.</b><span class="zi" lang="zh-Hant">理由一＋一個案例事實。</span></p>
+<p><b>Reason 2 + a different case fact.</b><span class="zi" lang="zh-Hant">理由二＋另一個案例事實。</span></p>
+<p><b>Recommendation:</b> who does what, specifically. "Tesla should..."<span class="zi" lang="zh-Hant">建議：具體寫誰做什麼。</span></p>
+<p><b>Every extra part</b> the question names (the owners, "from now on", "two ideas").<span class="zi" lang="zh-Hant">題目點名的每個小問都要答（車主、從現在起、兩個點子）。</span></p>
+<p><b>Tick the checklist</b> before moving on.<span class="zi" lang="zh-Hant">策略名放第一句，兩個理由各配一個事實，具體建議，題目點名的小問都要答，最後打勾。</span></p></div>
+<p class="note-small">The exam is 3 hours for 4 to 5 questions: about 35 to 40 minutes each, with 10 minutes left to check. Longer answers are fine when the extra sentences add a third reason, another case fact, the other side, or how to measure results. Repeating a point adds time, not marks. If time runs out, write short answers to every part instead of a perfect answer to one part.<span class="zi" lang="zh-Hant">考試 3 小時、4 到 5 題：每題約 35 到 40 分鐘，留 10 分鐘檢查。多寫可以，只要多的句子是第三個理由、另一個案例事實、反方觀點或怎麼衡量結果。重複同一點只花時間不加分。時間不夠時，每個小問都簡短答，不要只把一個小問寫完美。</span></p>
+
+<h2 id="types">Strategy, effect, tool</h2>
+<p>Every concept is one of three types, and each type has its own place in the answer.<span class="zi" lang="zh-Hant">每個概念屬於三種之一，各放在答案的不同位置。</span></p>
+<div class="tbl"><table><thead><tr><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>What it is<span class="zi" lang="zh-Hant">是什麼</span></th><th>Where it goes<span class="zi" lang="zh-Hant">放在哪裡</span></th><th>Tesla Q1 example<span class="zi" lang="zh-Hant">Tesla Q1 例子</span></th></tr></thead><tbody>
+<tr><td><b>Strategy</b><span class="zi" lang="zh-Hant">策略</span></td><td>A direction the firm chooses, with a name<span class="zi" lang="zh-Hant">公司選的大方向，有名字</span></td><td>First sentence<span class="zi" lang="zh-Hant">第一句</span></td><td>Skimming<span class="zi" lang="zh-Hant">吸脂定價</span></td></tr>
+<tr><td><b>Effect</b><span class="zi" lang="zh-Hant">效果</span></td><td>What happens because of a choice<span class="zi" lang="zh-Hant">這個選擇造成的結果</span></td><td>Reasons<span class="zi" lang="zh-Hant">理由</span></td><td>Price signal: trust falls. Customers learn to wait.<span class="zi" lang="zh-Hant">價格訊號：信任下降、顧客學會等。</span></td></tr>
+<tr><td><b>Tool</b><span class="zi" lang="zh-Hant">工具</span></td><td>A specific action<span class="zi" lang="zh-Hant">具體動作</span></td><td>Recommendation<span class="zi" lang="zh-Hant">建議</span></td><td>No cash refund, free charging, 30-day price protection<span class="zi" lang="zh-Hant">不退現金、免費充電、30 天價格保護</span></td></tr>
+</tbody></table></div>
+<p>When a question says <b>"name the strategy"</b>, it wants the strategy row, never an effect.<span class="zi" lang="zh-Hant">題目說 name the strategy，就要寫策略名稱，不是效果。</span></p>
+
+<h2 id="map">All 29 concepts: 2 · 9 · 4 · 5 · 8 · 1</h2>
+<p>Order: check the market, walk through the 4Ps, then ask about ethics. Write these six group names on scrap paper first, then ask which group the question touches.<span class="zi" lang="zh-Hant">順序：先看市場，4P 走一遍，最後問道德。考試先在草稿紙寫六個組名。</span></p>
+<div class="tbl"><table><thead><tr><th>Group<span class="zi" lang="zh-Hant">組別</span></th><th>Concepts<span class="zi" lang="zh-Hant">概念</span></th></tr></thead><tbody>
+<tr><td><b>Market first (2)</b><span class="zi" lang="zh-Hant">先看市場（2）</span></td><td>Market size and access · Target and position (STP)<span class="zi" lang="zh-Hant">市場規模與接觸 · 目標客群與定位</span></td></tr>
+<tr><td><b>Product and brand (9)</b><span class="zi" lang="zh-Hant">產品與品牌（9）</span></td><td>Three product levels · Four product classes · Distinctive brand assets · Brand name · Rebranding vs repositioning · Who owns the brand · Line vs brand extension · Stretching up or down · New product: real benefit?<span class="zi" lang="zh-Hant">產品三層次 · 四種產品類別 · 獨特品牌資產 · 品牌名稱 · 改名 vs 重新定位 · 品牌歸誰 · 產品線延伸 vs 品牌延伸 · 往上或往下延伸 · 新產品有沒有真的好處</span></td></tr>
+<tr><td><b>Price (4)</b><span class="zi" lang="zh-Hant">價格（4）</span></td><td>Floor, ceiling and signal · Skimming vs penetration · Pricing several products · Price cuts and promotions<span class="zi" lang="zh-Hant">價格底線、上限與訊號 · 吸脂 vs 滲透 · 多產品定價 · 降價與促銷</span></td></tr>
+<tr><td><b>Place (5)</b><span class="zi" lang="zh-Hant">通路（5）</span></td><td>Intermediaries and channel conflict · Vertical integration vs outsourcing · Distribution intensity · Retail format, atmosphere and power · Grey market<span class="zi" lang="zh-Hant">中間商與通路衝突 · 垂直整合 vs 外包 · 通路密度 · 零售店型、氣氛與力量 · 灰色市場</span></td></tr>
+<tr><td><b>Promotion (8)</b><span class="zi" lang="zh-Hant">推廣（8）</span></td><td>Ad objective, push and pull · Appeal and presenter · Media, budget and measurement · IMC · Publicity, PR and crisis · Events and placement · Sales force · Direct marketing<span class="zi" lang="zh-Hant">廣告目標、推與拉 · 訴求與代言人 · 媒體、預算與衡量 · 整合行銷傳播 · 公關與危機 · 活動與置入 · 銷售團隊 · 直效行銷</span></td></tr>
+<tr><td><b>Ethics (1)</b><span class="zi" lang="zh-Hant">道德（1）</span></td><td>Ethics of consumption<span class="zi" lang="zh-Hant">消費倫理</span></td></tr>
+</tbody></table></div>
+
+<h2 id="product">Product and brand: question words to concept</h2>
+<div class="tbl"><table><thead><tr><th>Question says<span class="zi" lang="zh-Hant">題目出現</span></th><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>Go-to recommendation<span class="zi" lang="zh-Hant">建議句</span></th></tr></thead><tbody>
+<tr><td>market size, who wants it, can customers reach it<span class="zi" lang="zh-Hant">市場多大、誰要、顧客碰不碰得到</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Market size and access<span class="zi" lang="zh-Hant">市場規模與接觸</span></td><td>Launch only where target customers want it and can find and buy it.<span class="zi" lang="zh-Hant">只在目標顧客想要、而且找得到買得到的地方推出。</span></td></tr>
+<tr><td>who to target, how to position, perceptual map<span class="zi" lang="zh-Hant">賣給誰、怎麼定位、知覺圖</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Target and position (STP)<span class="zi" lang="zh-Hant">目標客群與定位</span></td><td>Pick one target group and one clear position, and make every 4P choice fit it.<span class="zi" lang="zh-Hant">選一群目標客、一個清楚定位，所有 4P 決定都要配合它。</span></td></tr>
+<tr><td>new product, which product to launch<span class="zi" lang="zh-Hant">新產品、推哪個產品</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>New product: real benefit?<span class="zi" lang="zh-Hant">新產品：有沒有真的好處</span></td><td>Launch only with a clear new benefit customers want, and test before scaling.<span class="zi" lang="zh-Hant">要有顧客想要的新好處才推，先測試再擴大。</span></td></tr>
+<tr><td>warranty, service, delivery, extras<span class="zi" lang="zh-Hant">保固、服務、配送、附加</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Three product levels (augmented)<span class="zi" lang="zh-Hant">產品三層次（附加層）</span></td><td>If the core product equals rivals', compete on service, warranty and delivery.<span class="zi" lang="zh-Hant">核心產品跟對手一樣時，就在服務、保固、配送上競爭。</span></td></tr>
+<tr><td>nobody knows it, bought often, compared first, people insist on it<span class="zi" lang="zh-Hant">沒人知道、常買、先比較、指定要</span></td><td>Effect<span class="zi" lang="zh-Hant">效果</span></td><td>Four product classes<span class="zi" lang="zh-Hant">四種產品類別</span></td><td>Convenience: sell everywhere. Shopping: help people compare. Specialty: few outlets, strong brand. Unsought: build awareness first.<span class="zi" lang="zh-Hant">便利品到處賣；選購品幫顧客比較；特殊品少通路、強品牌；未搜尋品先讓人知道。</span></td></tr>
+<tr><td>premium or cheaper version, same name<span class="zi" lang="zh-Hant">同名的高價或便宜版本</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Stretching up or down<span class="zi" lang="zh-Hant">往上或往下延伸</span></td><td>Down: separate name or limited outlets to protect the premium brand. Up: new name if the brand looks cheap.<span class="zi" lang="zh-Hant">往下：用別的名字或限通路保護高級品牌。往上：品牌顯得便宜就換新名字。</span></td></tr>
+<tr><td>new flavor or size / new category<span class="zi" lang="zh-Hant">新口味或尺寸／新品類</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Line vs brand extension<span class="zi" lang="zh-Hant">產品線延伸 vs 品牌延伸</span></td><td>Extend only where the brand's benefit still fits. Cut variants that only steal sales from each other.<span class="zi" lang="zh-Hant">品牌的好處還合得上才延伸，只會互搶銷量的版本要砍。</span></td></tr>
+<tr><td>new name, rebrand<span class="zi" lang="zh-Hant">新名字、改名</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Rebranding vs repositioning<span class="zi" lang="zh-Hant">改名 vs 重新定位</span></td><td>Fix the customer experience first. A new name alone changes nothing.<span class="zi" lang="zh-Hant">先改善顧客體驗，只換名字沒用。</span></td></tr>
+<tr><td>name in another country or language<span class="zi" lang="zh-Hant">名字在別的國家或語言</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Brand name<span class="zi" lang="zh-Hant">品牌名稱</span></td><td>Test the name in every target language before launch.<span class="zi" lang="zh-Hant">上市前在每個目標語言測試名字。</span></td></tr>
+<tr><td>logo, color, mascot, sound<span class="zi" lang="zh-Hant">logo、顏色、吉祥物、聲音</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Distinctive brand assets<span class="zi" lang="zh-Hant">獨特品牌資產</span></td><td>Keep and refresh the asset. Do not replace what customers recognize.<span class="zi" lang="zh-Hant">保留並更新資產，不要換掉顧客認得的東西。</span></td></tr>
+<tr><td>own-brand, private label, licensed, co-brand<span class="zi" lang="zh-Hant">自有品牌、授權、聯名</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Who owns the brand<span class="zi" lang="zh-Hant">品牌歸誰</span></td><td>Private label for everyday buys. Manufacturer brand or a separate premium name for gifts. Co-brand only if targets and quality match.<span class="zi" lang="zh-Hant">日常用品用自有品牌；送禮用製造商品牌或另取高級名字；客群和檔次合才聯名。</span></td></tr>
+</tbody></table></div>
+
+<h2 id="price">Price: question words to concept</h2>
+<div class="tbl"><table><thead><tr><th>Question says<span class="zi" lang="zh-Hant">題目出現</span></th><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>Go-to recommendation<span class="zi" lang="zh-Hant">建議句</span></th></tr></thead><tbody>
+<tr><td><b>pricing strategy, pricing approach, launch price</b><span class="zi" lang="zh-Hant">定價策略、定價做法、上市價</span></td><td><b>Strategy</b><span class="zi" lang="zh-Hant">策略</span></td><td><b>Skimming vs penetration</b><span class="zi" lang="zh-Hant">吸脂 vs 滲透定價</span></td><td>Skim when the product is new and hard to copy. Penetrate when rivals can copy fast or volume cuts cost.<span class="zi" lang="zh-Hant">新產品又難模仿就吸脂；對手很快能抄或量大能降成本就滲透。</span></td></tr>
+<tr><td>too cheap, quality doubts, what customers think it is worth<span class="zi" lang="zh-Hant">太便宜、懷疑品質、顧客覺得值多少</span></td><td>Effect<span class="zi" lang="zh-Hant">效果</span></td><td>Floor, ceiling and signal<span class="zi" lang="zh-Hant">價格底線、上限與訊號</span></td><td>Price inside the customer's reference range. Not so low that it signals poor quality.<span class="zi" lang="zh-Hant">價格放在顧客心中的參考範圍內，不要低到讓人覺得品質差。</span></td></tr>
+<tr><td>price cut, discount, buy one get one<span class="zi" lang="zh-Hant">降價、折扣、買一送一</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Price cuts and promotions<span class="zi" lang="zh-Hant">降價與促銷</span></td><td>Short, targeted promotions (new members, one-off events), not regular discounts that teach people to wait.<span class="zi" lang="zh-Hant">短期、有對象的促銷（新會員、一次性活動），不要固定折扣讓人學會等。</span></td></tr>
+<tr><td>main product and refills, bundle, extra option<span class="zi" lang="zh-Hant">主產品和耗材、組合、多一個選項</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Pricing several products<span class="zi" lang="zh-Hant">多產品定價</span></td><td>Main item low, refills high, or bundle. A decoy makes the target option look good.<span class="zi" lang="zh-Hant">主產品便宜、耗材貴，或做組合；加誘餌讓目標選項看起來划算。</span></td></tr>
+</tbody></table></div>
+<div class="g-note"><b>Spot the strategy:</b> did the price start high and come down (skimming), or start low to win buyers (penetration)? The case may never say the word. It describes the pattern.<span class="zi" lang="zh-Hant">高開往下＝吸脂，一開始就低＝滲透。案例不會寫名字，只會描述。</span></div>
+
+<h2 id="place">Place: question words to concept</h2>
+<div class="tbl"><table><thead><tr><th>Question says<span class="zi" lang="zh-Hant">題目出現</span></th><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>Go-to recommendation<span class="zi" lang="zh-Hant">建議句</span></th></tr></thead><tbody>
+<tr><td>where to sell, how many outlets, convenience stores<span class="zi" lang="zh-Hant">在哪賣、幾個點、便利商店</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Distribution intensity<span class="zi" lang="zh-Hant">通路密度</span></td><td>Intensive for everyday goods. Selective or exclusive for premium brands.<span class="zi" lang="zh-Hant">日常用品密集；高級品牌選擇性或獨家。</span></td></tr>
+<tr><td>dealers or own stores, do it ourselves, outsource, make or buy<span class="zi" lang="zh-Hant">經銷商或直營、自己做、外包、自製或外購</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Intermediaries + vertical integration<span class="zi" lang="zh-Hant">中間商＋垂直整合</span></td><td>Own what is strategic, controlled by a rival, or what nobody else does well. Outsource the rest with quality standards.<span class="zi" lang="zh-Hant">關鍵的、被對手掌握的、沒人做得好的自己做，其他外包並設品質標準。</span></td></tr>
+<tr><td>partners angry, online cheaper than stores<span class="zi" lang="zh-Hant">夥伴生氣、網路比店裡便宜</span></td><td>Effect<span class="zi" lang="zh-Hant">效果</span></td><td>Channel conflict<span class="zi" lang="zh-Hant">通路衝突</span></td><td>Different role, same price, shared benefit.<span class="zi" lang="zh-Hant">角色分開、價格一致、利益分享。</span></td></tr>
+<tr><td>store size, format, design, lighting, shelf space<span class="zi" lang="zh-Hant">店的大小、店型、設計、燈光、架位</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Retail format, atmosphere and power<span class="zi" lang="zh-Hant">零售店型、氣氛與力量</span></td><td>Match format and atmosphere to the target shopper. Build brand pull so retailers must stock you.<span class="zi" lang="zh-Hant">店型和氣氛配合目標顧客；做出品牌拉力，讓零售商非進貨不可。</span></td></tr>
+<tr><td>unofficial sellers, imports, traders<span class="zi" lang="zh-Hant">非官方賣家、進口、貿易商</span></td><td>Effect<span class="zi" lang="zh-Hant">效果</span></td><td>Grey market<span class="zi" lang="zh-Hant">灰色市場</span></td><td>Close the gap (price, model or availability). Warranty and service only through official sellers.<span class="zi" lang="zh-Hant">縮小缺口（價格、型號或買不買得到）；保固和服務只給官方通路。</span></td></tr>
+</tbody></table></div>
+<div class="g-note"><b>Channel levels:</b> manufacturer, wholesaler or distributor, retailer, consumer. Count only the middle ones. Conflict between two levels is vertical. Conflict inside one level is horizontal. Removing a middleman does not remove its work: storage, delivery and credit move to someone else.<span class="zi" lang="zh-Hant">不同層級吵＝垂直衝突，同一層互搶＝水平衝突。拿掉中間商，它的工作要有人接。</span></div>
+
+<h2 id="promotion">Promotion and ethics: question words to concept</h2>
+<div class="tbl"><table><thead><tr><th>Question says<span class="zi" lang="zh-Hant">題目出現</span></th><th>Type<span class="zi" lang="zh-Hant">類型</span></th><th>Concept<span class="zi" lang="zh-Hant">概念</span></th><th>Go-to recommendation<span class="zi" lang="zh-Hant">建議句</span></th></tr></thead><tbody>
+<tr><td>advertising objective<span class="zi" lang="zh-Hant">廣告目標</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Ad objective, push and pull<span class="zi" lang="zh-Hant">廣告目標、推與拉</span></td><td>Set one objective (awareness, trial or reminder) and measure that. If most people already know the brand, awareness is not the goal.<span class="zi" lang="zh-Hant">定一個目標（知名度、試用或提醒）並衡量它；大家都已經知道品牌，就不是要知名度。</span></td></tr>
+<tr><td>actor, celebrity, presenter, message<span class="zi" lang="zh-Hant">演員、名人、代言人、訊息</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Appeal and presenter<span class="zi" lang="zh-Hant">訴求與代言人</span></td><td>Choose a presenter who fits the product and is credible. Keep the product the hero.<span class="zi" lang="zh-Hant">選跟產品搭、可信的代言人，主角要是產品。</span></td></tr>
+<tr><td>budget, how to spend X baht, measure results<span class="zi" lang="zh-Hant">預算、X 泰銖怎麼花、衡量成效</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Media, budget and measurement<span class="zi" lang="zh-Hant">媒體、預算與衡量</span></td><td>Set the budget by objective and task. Use media you can measure, like cost per sale.<span class="zi" lang="zh-Hant">依目標和任務定預算，用能衡量的媒體，例如每筆成交成本。</span></td></tr>
+<tr><td>same message, campaign across channels<span class="zi" lang="zh-Hant">訊息一致、跨平台活動</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>IMC<span class="zi" lang="zh-Hant">整合行銷傳播</span></td><td>One theme across every channel.<span class="zi" lang="zh-Hant">所有管道同一個主題。</span></td></tr>
+<tr><td>rumor, protest, viral video, bad news<span class="zi" lang="zh-Hant">謠言、抗議、爆紅影片、負面新聞</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Publicity, PR and crisis<span class="zi" lang="zh-Hant">公關報導與危機</span></td><td>Respond fast with facts and independent proof. Never stay silent.<span class="zi" lang="zh-Hant">快速回應，用事實和第三方證據，不要沉默。</span></td></tr>
+<tr><td>sponsorship, event, test drive, placement<span class="zi" lang="zh-Hant">贊助、活動、試駕、置入</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Events and placement<span class="zi" lang="zh-Hant">活動與置入</span></td><td>Only events that fit the brand and audience, with a clear KPI before paying.<span class="zi" lang="zh-Hant">只贊助跟品牌和客群合的活動，付錢前先定 KPI。</span></td></tr>
+<tr><td>salespeople, organize, pay, commission<span class="zi" lang="zh-Hant">業務、組織、薪資、佣金</span></td><td>Strategy<span class="zi" lang="zh-Hant">策略</span></td><td>Sales force<span class="zi" lang="zh-Hant">銷售團隊</span></td><td>By customer for a few big accounts, by territory for many small ones. Pay so effort is rewarded, with no caps.<span class="zi" lang="zh-Hant">少數大客戶就按客戶分，很多小客戶就按地區分；薪資要獎勵努力，不設上限。</span></td></tr>
+<tr><td>direct mail, app, cost per sale<span class="zi" lang="zh-Hant">直郵、App、每筆成交成本</span></td><td>Tool<span class="zi" lang="zh-Hant">工具</span></td><td>Direct marketing<span class="zi" lang="zh-Hant">直效行銷</span></td><td>Target a narrower list and compare cost per sale with other channels.<span class="zi" lang="zh-Hant">縮小名單，跟其他管道比較每筆成交成本。</span></td></tr>
+<tr><td>bigger sizes, children, waste<span class="zi" lang="zh-Hant">加大份量、小孩、浪費</span></td><td>Effect<span class="zi" lang="zh-Hant">效果</span></td><td>Ethics of consumption<span class="zi" lang="zh-Hant">消費倫理</span></td><td>Say who is harmed and what changes: smaller or refill options, no targeting children.<span class="zi" lang="zh-Hant">說出傷害誰、要改什麼：小份量或補充包、不鎖定小孩。</span></td></tr>
+</tbody></table></div>
+<div class="g-note"><b>Sales force by customer:</b> one salesperson owns a key account, like Coca-Cola, and handles everything it buys. Deep relationship, but the person must know the whole product range.<span class="zi" lang="zh-Hant">顧客別：一個業務負責一個大客戶的全部採購。</span></div>
+
+<h2 id="patterns">Ready-made answer patterns</h2>
+<div class="tmpl"><h4>Customers hurt by a decision: Explain, Give, Prevent<span class="zi" lang="zh-Hant">決定讓顧客受傷：說明、給予、預防</span></h4>
+<p><b>Explain</b> openly why it happened. <b>Give</b> something worth a lot to customers but cheap for the firm (free service, longer warranty), not cash for everyone. <b>Prevent</b> it next time (announce changes, price protection).<span class="zi" lang="zh-Hant">說明原因，給附加價值不退現金，訂規則避免再發生。</span></p></div>
+<div class="tmpl"><h4>Make, own or deliver it ourselves?<span class="zi" lang="zh-Hant">要自己做、自己擁有、自己配送嗎？</span></h4>
+<p>Owning more of the chain is not always better, even with money: it adds fixed cost and reduces flexibility. Keep in-house what customers choose you for. Outsource the rest to specialists under clear standards, because customers still blame your brand when a partner fails.<span class="zi" lang="zh-Hant">有錢也不一定全部自己做。留下顧客選你的原因，其餘外包並設品質標準。</span></p></div>
+<div class="tmpl"><h4>Premium brand going cheaper or into convenience stores<span class="zi" lang="zh-Hant">高級品牌變便宜或進便利商店</span></h4>
+<p>Stretching down plus product class: a near-specialty brand sold cheaply everywhere starts to feel ordinary. Keep it the most premium option in its category, use limited editions or fewer outlets.<span class="zi" lang="zh-Hant">往下延伸＋產品類別：特殊品到處便宜賣就變普通。</span></p></div>
+<div class="tmpl"><h4>Private label for gifts<span class="zi" lang="zh-Hant">自有品牌當禮物</span></h4>
+<p>For gifts, the brand shows the receiver how much the giver cares. A store brand looks cheap, so use a separate premium name or keep manufacturer brands.<span class="zi" lang="zh-Hant">送禮時牌子就是心意，超市牌看起來便宜。</span></p></div>
+<div class="tmpl"><h4>Look at the other side<span class="zi" lang="zh-Hant">看反方</span></h4>
+<p>Before recommending, ask what supports the opposite choice. "The cut was probably needed, but the way it was done was wrong" shows judgment, and judgment is what earns the top marks.<span class="zi" lang="zh-Hant">先想反方理由，再下判斷，這是拿 A 的關鍵。</span></p></div>
+
+<h2 id="traps">Mistakes that cost the most marks</h2>
+<div class="tbl"><table><thead><tr><th>Mistake<span class="zi" lang="zh-Hant">錯誤</span></th><th>Fix<span class="zi" lang="zh-Hant">改法</span></th></tr></thead><tbody>
+<tr><td>Missing a part of the question<span class="zi" lang="zh-Hant">漏答題目的某一部分</span></td><td>Write the checklist at the top before anything else. Tick it at the end.<span class="zi" lang="zh-Hant">先在最上面寫清單，寫完打勾。</span></td></tr>
+<tr><td>Reasons with no numbers<span class="zi" lang="zh-Hant">理由沒有數字</span></td><td>Every reason gets one case fact. The case numbers are there to be used.<span class="zi" lang="zh-Hant">每個理由配一個案例事實，案例的數字就是要你用的。</span></td></tr>
+<tr><td>Misreading a fact (the grey-import cars cost <b>more</b> than official ones)<span class="zi" lang="zh-Hant">讀錯事實（平行輸入車其實比官方貴）</span></td><td>Reread the exact sentence before building a reason on it.<span class="zi" lang="zh-Hant">用一個事實當理由前，先重讀那一句。</span></td></tr>
+<tr><td>Using facts the case does not give<span class="zi" lang="zh-Hant">用了案例沒給的事實</span></td><td>Only case facts. Outside ideas go in the recommendation, not the evidence.<span class="zi" lang="zh-Hant">證據只用案例事實，自己的點子放在建議裡。</span></td></tr>
+<tr><td>Material from another question (showrooms in the grey-market answer)<span class="zi" lang="zh-Hant">寫到別題的內容（灰色市場題寫展示間）</span></td><td>Check: does this sentence answer <b>this</b> question?<span class="zi" lang="zh-Hant">檢查：這句有在回答這一題嗎？</span></td></tr>
+<tr><td>Writing in the order of the article<span class="zi" lang="zh-Hant">照文章順序寫</span></td><td>Collect facts from all paragraphs, group by "so what", write by reason.<span class="zi" lang="zh-Hant">從各段收集事實，依「所以呢」分組，照理由寫。</span></td></tr>
+<tr><td>Naming an effect when the question asks for a strategy<span class="zi" lang="zh-Hant">題目問策略卻寫效果</span></td><td>Strategy name first. Effects become reasons.<span class="zi" lang="zh-Hant">策略名稱先寫，效果拿來當理由。</span></td></tr>
+<tr><td>Saying the same point in two or three sentences<span class="zi" lang="zh-Hant">同一點講兩三句</span></td><td>One job per sentence. If a sentence has the same job as the last one, delete it.<span class="zi" lang="zh-Hant">一句一個工作，跟上一句工作一樣就刪掉。</span></td></tr>
+<tr><td>Vague recommendation: "focus on its key value"<span class="zi" lang="zh-Hant">建議太空泛</span></td><td>Name the action: what, who, how. "Tesla should give the 420 buyers two years of free charging."<span class="zi" lang="zh-Hant">寫出動作：做什麼、誰做、怎麼做。</span></td></tr>
+<tr><td>Two concepts mixed in one answer (channel conflict, then make or buy)<span class="zi" lang="zh-Hant">一題混兩個概念（通路衝突又跳到自製或外購）</span></td><td>Pick the concept that fits the question and go deep.<span class="zi" lang="zh-Hant">選最符合題目的概念，寫深。</span></td></tr>
+</tbody></table></div>
+
+<h2 id="sentences">Sentence bank</h2>
+<div class="tmpl">
+<p><b>Strategy:</b> This is a ___ problem. / Tesla uses a ___ strategy.<span class="zi" lang="zh-Hant">策略：這是 ___ 的問題。／Tesla 用的是 ___ 策略。</span></p>
+<p><b>Reason:</b> First, ___. In the case, ___ (number), so ___.<span class="zi" lang="zh-Hant">理由：第一，___。案例中 ___（數字），所以 ___。</span></p>
+<p><b>Second reason:</b> Second, ___. ___ (fact) shows that ___.<span class="zi" lang="zh-Hant">第二個理由：第二，___。___（事實）顯示 ___。</span></p>
+<p><b>Other side:</b> ___ may be right because ___, but the way it was done was wrong.<span class="zi" lang="zh-Hant">反方：___ 可能是對的，因為 ___，但做法錯了。</span></p>
+<p><b>Recommendation:</b> ___ should ___, because ___.<span class="zi" lang="zh-Hant">建議：___ 應該 ___，因為 ___。</span></p>
+<p><b>Rejecting an option:</b> ___ should not ___, because it would ___.<span class="zi" lang="zh-Hant">否定一個選項：___ 不應該 ___，因為會 ___。</span></p>
+<p><b>Future:</b> In future, ___ should ___.<span class="zi" lang="zh-Hant">未來：之後 ___ 應該 ___。</span></p>
+</div>
+<p class="note-small">Cut on sight: So..., I think..., which can make..., it can be a problem for... Start with the brand as the subject: "Starbucks should..."<span class="zi" lang="zh-Hant">看到就刪：So、I think、which can make、it can be a problem for。用品牌當主詞開頭。</span></p>
+
+<h2 id="last">Last 10 minutes before the exam</h2>
+<div class="tmpl">
+<p>1. Write the six groups and all 29 concepts from memory once.<span class="zi" lang="zh-Hant">1. 默寫六個組名和 29 個概念一次。</span></p>
+<p>2. Read the "Spot the strategy" note and the three patterns.<span class="zi" lang="zh-Hant">2. 看「判斷策略」提示和三個模板。</span></p>
+<p>3. Read the mistakes table.<span class="zi" lang="zh-Hant">3. 看錯誤表。</span></p>
+<p>4. Say the answer order out loud: checklist, facts, strategy, reason, reason, recommendation, extra parts, tick.<span class="zi" lang="zh-Hant">默寫 29 個概念一次，看策略判斷和三個模板，看錯誤表，念一次答題順序。</span></p>
+</div>
+<p class="note-small">Built from the playbook, the past midterm (Robinson) and practice answers on the Tesla mock. The go-to recommendations are standard textbook advice. If a playbook card says something different, follow the playbook.<span class="zi" lang="zh-Hant">根據 playbook、期中考考古題（Robinson）和 Tesla 模擬題的練習答案整理。建議句是一般教科書說法，和 playbook 不同時以 playbook 為準。</span></p>
+</article></main></div><script>(()=>{const b=document.getElementById('zBtn');b.onclick=()=>{const off=document.body.classList.toggle('nozh');b.classList.toggle('on',!off);b.setAttribute('aria-pressed',!off);b.textContent='中文 '+(off?'OFF':'ON')};})()</script>
+<script>
+(function () {
+  const toc = document.getElementById('toc'), rail = document.getElementById('rail');
+  const hs = [...document.querySelectorAll('.doc > h2, .doc > h3')];
+  hs.forEach(h => {
+    const li = document.createElement('li'); li.className = h.tagName.toLowerCase(); li.dataset.id = h.id;
+    const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.appendChild(a); toc.appendChild(li);
+  });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    toc.querySelectorAll('a.on').forEach(a => a.classList.remove('on'));
+    const a = toc.querySelector('li[data-id="' + e.target.id + '"] a'); if (a) a.classList.add('on');
+  }), { rootMargin: '-80px 0px -70% 0px' });
+  hs.forEach(h => spy.observe(h));
+
+  const tb = document.getElementById('tocBtn');
+  tb.addEventListener('click', () => { const o = rail.classList.toggle('open'); tb.setAttribute('aria-expanded', o); });
+  toc.addEventListener('click', e => { if (e.target.closest('a')) { rail.classList.remove('open'); tb.setAttribute('aria-expanded', false); } });
+
+  const all = document.getElementById('qaAll');
+  if (all) all.addEventListener('click', () => {
+    const ds = document.querySelectorAll('.qa details'), open = ![...ds].every(d => d.open);
+    ds.forEach(d => d.open = open); all.textContent = open ? 'Hide all answers' : 'Show all answers';
+  });
+  document.querySelectorAll('.drill .ans').forEach(s => s.addEventListener('click', () => s.classList.toggle('shown')));
+
+  if (window.EconWidgets) window.EconWidgets.mount(document);
+  if (window.MgmtWidgets) window.MgmtWidgets.mount(document);
+})();
+</script></body></html>
